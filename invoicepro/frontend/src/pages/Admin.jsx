@@ -1596,6 +1596,16 @@ export default function Admin() {
                             )}
                           </div>
                           <p className="mt-0.5 truncate text-xs font-bold text-slate-700">{user.name || 'Unnamed user'}</p>
+                          {user.linkedinUrl ? (
+                            <a
+                              href={user.linkedinUrl.startsWith('http') ? user.linkedinUrl : `https://${user.linkedinUrl}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+                            >
+                              <span>🔗 LinkedIn Profile ↗</span>
+                            </a>
+                          ) : null}
                           {user.phone ? (
                             <p className="mt-1 flex items-center gap-1 text-xs font-extrabold text-emerald-400">
                               <span>📱</span>

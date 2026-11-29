@@ -33,6 +33,7 @@ export default function Signup() {
     email: '',
     phone: '',
     password: '',
+    linkedinUrl: '',
     companyName: '',
     persona: 'freelancer',
     freelanceExperience: 'beginner'
@@ -99,17 +100,18 @@ export default function Signup() {
       return;
     }
 
-    let cleanPhoneDigits = (form.phone || '').replace(/\D/g, '');
-    if (cleanPhoneDigits.startsWith(countryCode)) {
-      cleanPhoneDigits = cleanPhoneDigits.slice(countryCode.length);
-    }
-    cleanPhoneDigits = cleanPhoneDigits.replace(/^0+/, '');
-    if (!cleanPhoneDigits || cleanPhoneDigits.length < 6) {
-      setError('Please provide a valid WhatsApp mobile number (minimum 6 digits).');
+    let rawLinkedin = (form.linkedinUrl || '').trim();
+    if (!rawLinkedin) {
+      setError('Please enter your LinkedIn profile link.');
       return;
     }
-
-    const fullPhone = `+${countryCode}${cleanPhoneDigits}`;
+    if (!/^https?:\/\//i.test(rawLinkedin)) {
+      rawLinkedin = `https://${rawLinkedin}`;
+    }
+    if (!/linkedin\.com\//i.test(rawLinkedin)) {
+      setError('Please enter a valid LinkedIn profile URL (e.g. https://linkedin.com/in/your-name).');
+      return;
+    }
 
     if (form.password.length < 8) {
       setError('Password must be at least 8 characters.');
@@ -117,13 +119,12 @@ export default function Signup() {
     }
 
     setLoading(true);
-    trackEvent('signup_submit', { method: 'email_and_phone' });
+    trackEvent('signup_submit', { method: 'email_and_linkedin' });
 
     try {
       const res = await api.post('/auth/signup', {
         ...form,
-        countryCode,
-        phone: fullPhone
+        linkedinUrl: rawLinkedin
       });
       setAuth(res.data.token, res.data.user);
       trackEvent('sign_up', {
@@ -256,40 +257,24 @@ export default function Signup() {
                   />
               </div>
 
-              {/* Mobile Number (WhatsApp) - Strictly Required */}
+              {/* LinkedIn Profile Link - Required */}
               <div className="space-y-1.5">
                   <div className="flex items-center justify-between ml-1">
                     <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">
-                      Mobile Number (WhatsApp) <span className="text-emerald-400 font-bold">*</span>
+                      LinkedIn Profile Link <span className="text-emerald-600 font-bold">*</span>
                     </p>
-                    <span className="text-[10px] font-bold text-emerald-400">Required</span>
+                    <span className="text-[10px] font-bold text-emerald-600">Required</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={countryCode}
-                      onChange={(e) => setCountryCode(e.target.value)}
-                      className="h-[46px] w-[120px] sm:w-[130px] shrink-0 px-2.5 bg-white border border-slate-200 focus:border-emerald-500 text-xs font-bold text-slate-900 rounded-xl cursor-pointer outline-none"
-                    >
-                      <option value="91" className="bg-white text-slate-900">🇮🇳 +91 (IN)</option>
-                      <option value="1" className="bg-white text-slate-900">🇺🇸 +1 (US)</option>
-                      <option value="44" className="bg-white text-slate-900">🇬🇧 +44 (UK)</option>
-                      <option value="971" className="bg-white text-slate-900">🇦🇪 +971 (UAE)</option>
-                      <option value="65" className="bg-white text-slate-900">🇸🇬 +65 (SG)</option>
-                      <option value="61" className="bg-white text-slate-900">🇦🇺 +61 (AU)</option>
-                      <option value="49" className="bg-white text-slate-900">🇩🇪 +49 (DE)</option>
-                    </select>
-                    <input
-                      type="tel"
-                      required
-                      autoComplete="tel"
-                      placeholder="Phone number"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 15) })}
-                      className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50 flex-1 min-w-0 font-bold tracking-wider"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="https://www.linkedin.com/in/your-name"
+                    value={form.linkedinUrl}
+                    onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
+                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-white font-medium"
+                  />
                   <p className="text-[11px] text-slate-600 ml-1">
-                    Used to send you payment alerts & direct WhatsApp invoice links.
+                    Used so we can view your profile and message you directly on LinkedIn.
                   </p>
               </div>
 

@@ -23,6 +23,12 @@ const userSchema = new mongoose.Schema({
         index: true
     },
 
+    linkedinUrl: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+
     welcomeMessageSent: {
         type: Boolean,
         default: false
