@@ -23,7 +23,6 @@ const Home = lazy(() => import('./pages/HomeClear'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
 const LinkedInPortfolio = lazy(() => import('./pages/LinkedInPortfolio'));
-const AgencyServices = lazy(() => import('./pages/AgencyServices'));
 const FeatureDetail = lazy(() => import('./pages/FeatureDetail'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Security = lazy(() => import('./pages/Security'));
@@ -33,18 +32,9 @@ const DigitalDeliveryPolicy = lazy(() => import('./pages/DigitalDeliveryPolicy')
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
 const ClientFlow = lazy(() => import('./pages/ClientFlow'));
-const GrowthPlan = lazy(() => import('./pages/GrowthPlan'));
-const ClientCoach = lazy(() => import('./pages/ClientCoach'));
-const LaunchCenter = lazy(() => import('./pages/LaunchCenter'));
 const ClientFinder = lazy(() => import('./pages/ClientFinder'));
-const SalesAgent = lazy(() => import('./pages/SalesAgent'));
-const OutboundAutopilot = lazy(() => import('./pages/OutboundAutopilot'));
-const BusinessAutopilot = lazy(() => import('./pages/BusinessAutopilot'));
 const ProfitTracker = lazy(() => import('./pages/ProfitTracker'));
 const ProposalWriter = lazy(() => import('./pages/ProposalWriter'));
-const TeamWorkspace = lazy(() => import('./pages/TeamWorkspace'));
-const TeamInvite = lazy(() => import('./pages/TeamInvite'));
-const OrganizationWorkspace = lazy(() => import('./pages/OrganizationWorkspace'));
 const LeadPipeline = lazy(() => import('./pages/LeadPipeline'));
 const CreateInvoice = lazy(() => import('./pages/CreateInvoice'));
 const InvoiceView = lazy(() => import('./pages/InvoiceView'));
@@ -314,7 +304,7 @@ export default function App() {
           path="/clientflow-ai-agency"
           element={
             <Suspense fallback={<RouteLoader />}>
-              <AgencyServices />
+              <Navigate to='/client-flow' replace />
             </Suspense>
           }
         />
@@ -499,7 +489,7 @@ export default function App() {
             <PrivateRoute>
               <ProRoute title="Freelancer Growth Plan unlocks after Pro payment">
                 <Suspense fallback={<RouteLoader />}>
-                  <GrowthPlan />
+                  <Navigate to='/client-flow' replace />
                 </Suspense>
               </ProRoute>
             </PrivateRoute>
@@ -512,7 +502,7 @@ export default function App() {
             <PrivateRoute>
               <ProRoute title="AI Client Coach unlocks after Pro payment">
                 <Suspense fallback={<RouteLoader />}>
-                  <ClientCoach />
+                  <Navigate to='/client-flow' replace />
                 </Suspense>
               </ProRoute>
             </PrivateRoute>
@@ -524,7 +514,7 @@ export default function App() {
           element={
             <PrivateRoute>
               <Suspense fallback={<RouteLoader />}>
-                <LaunchCenter />
+                <Navigate to='/client-flow' replace />
               </Suspense>
             </PrivateRoute>
           }
@@ -549,7 +539,7 @@ export default function App() {
             <PrivateRoute>
               <ProRoute title="AI Sales Agent unlocks after Pro payment">
                 <Suspense fallback={<RouteLoader />}>
-                  <SalesAgent />
+                  <Navigate to='/client-flow' replace />
                 </Suspense>
               </ProRoute>
             </PrivateRoute>
@@ -562,7 +552,7 @@ export default function App() {
             <PrivateRoute>
               <ProRoute title="AI Outbound Autopilot unlocks after Pro payment">
                 <Suspense fallback={<RouteLoader />}>
-                  <OutboundAutopilot />
+                  <Navigate to='/client-flow' replace />
                 </Suspense>
               </ProRoute>
             </PrivateRoute>
@@ -575,7 +565,7 @@ export default function App() {
             <PrivateRoute>
               <ProRoute title="Business Autopilot unlocks after Pro payment">
                 <Suspense fallback={<RouteLoader />}>
-                  <BusinessAutopilot />
+                  <Navigate to='/client-flow' replace />
                 </Suspense>
               </ProRoute>
             </PrivateRoute>
@@ -626,7 +616,7 @@ export default function App() {
           element={
             <PrivateRoute>
               <Suspense fallback={<RouteLoader />}>
-                <TeamWorkspace />
+                <Navigate to='/client-flow' replace />
               </Suspense>
             </PrivateRoute>
           }
@@ -637,7 +627,7 @@ export default function App() {
           element={
             <PrivateRoute>
               <Suspense fallback={<RouteLoader />}>
-                <TeamWorkspace />
+                <Navigate to='/client-flow' replace />
               </Suspense>
             </PrivateRoute>
           }
@@ -648,7 +638,7 @@ export default function App() {
           element={
             <PrivateRoute>
               <Suspense fallback={<RouteLoader />}>
-                <OrganizationWorkspace />
+                <Navigate to='/client-flow' replace />
               </Suspense>
             </PrivateRoute>
           }
@@ -658,7 +648,7 @@ export default function App() {
           path="/team-invite/:token"
           element={
             <Suspense fallback={<RouteLoader />}>
-              <TeamInvite />
+              <Navigate to='/client-flow' replace />
             </Suspense>
           }
         />
