@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Invoice = require('../models/Invoice');
 const RecurringInvoice = require('../models/RecurringInvoice');
 const User = require('../models/User');
