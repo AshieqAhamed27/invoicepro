@@ -762,61 +762,6 @@ export default function Settings() {
                   <p className="mt-1.5 text-xs text-slate-600">The assistant will introduce itself and respond to this name.</p>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <input
-                    type="checkbox"
-                    id="voiceEnabled"
-                    checked={form.voiceEnabled}
-                    onChange={(e) => setForm((p) => ({ ...p, voiceEnabled: e.target.checked }))}
-                    className="h-4 w-4 rounded border-slate-300 bg-white text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <label htmlFor="voiceEnabled" className="text-sm font-semibold text-slate-900 cursor-pointer">
-                    Enable spoken voice replies (Assistant speaks answers aloud when you talk)
-                  </label>
-                </div>
-
-                {/* Voice Selection with Live Audio Preview */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs font-bold text-slate-800 uppercase tracking-wider block">
-                      Assistant Voice Accent & Persona
-                    </label>
-                    {form.voiceName && (
-                      <button
-                        type="button"
-                        onClick={() => handleTestVoice(form.voiceName)}
-                        className="text-xs font-bold text-amber-700 hover:text-amber-800 transition flex items-center gap-1"
-                      >
-                        <span>🔊</span>
-                        <span>Test Voice</span>
-                      </button>
-                    )}
-                  </div>
-                  <select
-                    name="voiceName"
-                    value={form.voiceName || ''}
-                    onChange={(e) => {
-                      const v = e.target.value;
-                      setForm((p) => ({ ...p, voiceName: v }));
-                      if (v) handleTestVoice(v);
-                    }}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  >
-                    <option value="" className="bg-white text-slate-900">Default Assistant Voice (JARVIS British / System)</option>
-                    {systemVoices
-                      .filter((v) => v.lang.startsWith('en'))
-                      .concat(systemVoices.filter((v) => !v.lang.startsWith('en')).slice(0, 5))
-                      .map((voice) => (
-                        <option key={voice.voiceURI || voice.name} value={voice.voiceURI || voice.name} className="bg-white text-slate-900">
-                          {voice.name} ({voice.lang})
-                        </option>
-                      ))}
-                  </select>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Choose from British (JARVIS), US (Claude), or any system voice installed in your browser.
-                  </p>
-                </div>
-
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="text-xs font-bold text-slate-800 dark:text-zinc-400 uppercase tracking-wider mb-2 block">
