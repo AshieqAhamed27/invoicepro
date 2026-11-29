@@ -22,7 +22,7 @@ const recurringInvoiceSchema = new mongoose.Schema({
 
     frequency: {
         type: String,
-        enum: ['weekly', 'monthly'],
+        enum: ['weekly', 'biweekly', 'monthly', 'yearly'],
         required: true
     },
 

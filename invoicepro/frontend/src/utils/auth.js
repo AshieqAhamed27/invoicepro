@@ -14,6 +14,11 @@ export const getUser = () => {
   }
 };
 
+export const getAccountId = (user = getUser()) => {
+  const id = user?._id || user?.id || user?.email;
+  return id ? String(id).trim() : '';
+};
+
 export const getToken = () => localStorage.getItem('token');
 
 const isTokenExpired = (token) => {
@@ -48,10 +53,10 @@ export const updateUser = (updatedFields) => {
 
 export const clearAuth = () => {
   try {
-    const user = getUser();
-    if (user?._id) {
-      localStorage.removeItem(`cf_profit_tracker_${user._id}`);
-      sessionStorage.removeItem(`cf_flow_memory_${user._id}`);
+    const accountId = getAccountId();
+    if (accountId) {
+      localStorage.removeItem(`cf_profit_tracker_${accountId}`);
+      sessionStorage.removeItem(`cf_flow_memory_${accountId}`);
     }
   } catch {}
   localStorage.removeItem('token');

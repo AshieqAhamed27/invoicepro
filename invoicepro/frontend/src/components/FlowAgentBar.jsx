@@ -74,7 +74,8 @@ export default function FlowAgentBar({
   const [draftActionLoading, setDraftActionLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const memoryKey = user?._id ? `cf_flow_memory_${user._id}` : 'cf_flow_memory';
+  const accountId = user?._id || user?.id || user?.email || '';
+  const memoryKey = accountId ? `cf_flow_memory_${accountId}` : 'cf_flow_memory';
 
   // Conversational Multi-Turn Memory (Scoped to active user)
   const [chatMemory, setChatMemory] = useState(() => {

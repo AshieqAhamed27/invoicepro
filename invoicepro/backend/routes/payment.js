@@ -1068,18 +1068,16 @@ router.post('/public/verify', async(req, res) => {
             return res.json({ message: 'Already paid', status: 'paid' });
         }
 
-        if (!razorpay_payment_id) {
-            return res.status(400).json({ message: 'Payment ID is required.' });
+        if (!razorpay_payment_id || !razorpay_order_id || !razorpay_signature) {
+            return res.status(400).json({ message: 'Order ID, payment ID, and signature are required.' });
         }
 
-        // Prevent payment replay on invoices
-        const existingInvoiceWithPayment = await Invoice.findOne({
-            'paymentLink.paymentId': razorpay_payment_id,
-            _id: { $ne: invoice._id }
-        });
-        if (existingInvoiceWithPayment) {
-            return res.status(400).json({ message: 'This payment has already been credited to another invoice.' });
-        }
+        // Compute net payable balance (after TDS)
+        const grossAmount = Number(invoice.total || invoice.amount || 0);
+        const tdsAmount = Number(invoice.tdsAmount || 0);
+        const netPayable = Math.max(0, Number((grossAmount - tdsAmount).toFixed(2)));
+        const expectedPaise = Math.round((netPayable > 0 ? netPayable : grossAmount) * 100);
+        const invCurrency = String(invoice.currency || 'INR').toUpperCase();
 
         if (process.env.PAYMENT_SIMULATION !== 'true') {
             if (!process.env.RAZORPAY_KEY_SECRET) {
@@ -1088,40 +1086,86 @@ router.post('/public/verify', async(req, res) => {
 
             const shasum = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET);
             shasum.update(`${razorpay_order_id}|${razorpay_payment_id}`);
-            if (shasum.digest('hex') !== razorpay_signature) return res.status(400).json({ message: 'Verification failed' });
+            if (shasum.digest('hex') !== razorpay_signature) {
+                return res.status(400).json({ message: 'Verification failed' });
+            }
 
-            // Validate that order genuinely corresponds to this invoice, amount and currency
             const authHeader = getRazorpayAuthHeader();
-            if (authHeader && razorpay_order_id) {
-                try {
-                    const orderRes = await requestRazorpay({
-                        path: `/v1/orders/${razorpay_order_id}`,
-                        method: 'GET',
-                        authHeader
-                    });
-                    if (orderRes.ok && orderRes.body) {
-                        const notesInvoiceId = orderRes.body.notes?.invoiceId || orderRes.body.receipt;
-                        if (notesInvoiceId && String(notesInvoiceId) !== String(invoice._id)) {
-                            return res.status(400).json({ message: 'Payment order does not match this invoice.' });
-                        }
-                        const orderCurrency = String(orderRes.body.currency || '').toUpperCase();
-                        const invCurrency = String(invoice.currency || 'INR').toUpperCase();
-                        if (orderCurrency && orderCurrency !== invCurrency) {
-                            return res.status(400).json({ message: `Payment currency (${orderCurrency}) does not match invoice (${invCurrency}).` });
-                        }
-                        const orderAmount = Number(orderRes.body.amount || 0);
-                        const expectedPaise = Math.round(Number(invoice.amount || 0) * 100);
-                        if (orderAmount < expectedPaise) {
-                            return res.status(400).json({ message: 'Payment amount does not fully cover the invoice balance.' });
-                        }
-                    }
-                } catch (orderErr) {
-                    console.warn('[Payment] Could not verify public invoice order with provider:', orderErr.message);
-                }
+            if (!authHeader) {
+                return res.status(500).json({ message: 'Razorpay credentials not configured' });
+            }
+
+            let orderRes;
+            let paymentRes;
+            try {
+                [orderRes, paymentRes] = await Promise.all([
+                    requestRazorpay({ path: `/v1/orders/${razorpay_order_id}`, method: 'GET', authHeader }),
+                    requestRazorpay({ path: `/v1/payments/${razorpay_payment_id}`, method: 'GET', authHeader })
+                ]);
+            } catch (providerErr) {
+                return res.status(502).json({ message: 'Could not verify payment with provider. Please try again.' });
+            }
+
+            if (!orderRes?.ok || !orderRes?.body || !paymentRes?.ok || !paymentRes?.body) {
+                return res.status(400).json({ message: 'Provider order or payment lookup failed.' });
+            }
+
+            const orderBody = orderRes.body;
+            const paymentBody = paymentRes.body;
+
+            const notesInvoiceId = orderBody.notes?.invoiceId || orderBody.receipt || paymentBody.notes?.invoiceId;
+            if (!notesInvoiceId || String(notesInvoiceId) !== String(invoice._id)) {
+                return res.status(400).json({ message: 'Payment order does not match this invoice.' });
+            }
+
+            if (String(paymentBody.order_id || '') !== String(razorpay_order_id)) {
+                return res.status(400).json({ message: 'Payment does not belong to the expected order.' });
+            }
+
+            if (String(paymentBody.status || '').toLowerCase() !== 'captured') {
+                return res.status(400).json({ message: `Payment is not captured (status: ${paymentBody.status || 'unknown'}).` });
+            }
+
+            const orderCurrency = String(orderBody.currency || '').toUpperCase();
+            const paymentCurrency = String(paymentBody.currency || '').toUpperCase();
+            if (orderCurrency !== invCurrency || paymentCurrency !== invCurrency) {
+                return res.status(400).json({ message: `Payment currency (${paymentCurrency || orderCurrency}) does not match invoice (${invCurrency}).` });
+            }
+
+            const paidPaise = Number(paymentBody.amount || 0);
+            if (paidPaise < expectedPaise) {
+                return res.status(400).json({ message: 'Payment amount does not fully cover the invoice balance.' });
             }
         }
 
-        await markInvoicePaidFromPayment(invoice, {
+        // Atomic claim to prevent concurrent double-crediting or payment replay
+        const claimed = await Invoice.findOneAndUpdate(
+            {
+                _id: invoice._id,
+                status: { $ne: 'paid' },
+                'paymentLink.paymentId': { $ne: razorpay_payment_id }
+            },
+            {
+                $set: {
+                    status: 'paid',
+                    paidAt: new Date(),
+                    'paymentLink.status': 'paid',
+                    'paymentLink.paymentId': razorpay_payment_id,
+                    'paymentLink.paidAt': new Date()
+                }
+            },
+            { new: true }
+        ).populate('user', 'companyName name email');
+
+        if (!claimed) {
+            const latest = await Invoice.findById(invoice._id);
+            if (latest?.status === 'paid') {
+                return res.json({ message: 'Already paid', status: 'paid' });
+            }
+            return res.status(400).json({ message: 'This payment has already been credited.' });
+        }
+
+        await markInvoicePaidFromPayment(claimed, {
             paymentId: razorpay_payment_id
         });
         res.json({ message: 'Success', status: 'paid' });
@@ -1152,7 +1196,7 @@ router.post('/razorpay/verify', protect, async(req, res) => {
             shasum.update(`${razorpay_order_id}|${razorpay_payment_id}`);
             if (shasum.digest('hex') !== razorpay_signature) return res.status(400).json({ message: 'Verification failed' });
 
-            // Fetch order from Razorpay to verify genuine plan and owning user
+            // Fetch order from Razorpay to verify genuine plan, owning user, amount, and currency
             let orderVerified = false;
             const authHeader = getRazorpayAuthHeader();
             if (authHeader && razorpay_order_id) {
@@ -1163,16 +1207,26 @@ router.post('/razorpay/verify', protect, async(req, res) => {
                         authHeader
                     });
                     if (orderRes.ok && orderRes.body) {
-                        // Order MUST belong to this user account
                         const orderUserId = orderRes.body.notes?.userId;
                         if (!orderUserId || String(orderUserId) !== String(req.user._id)) {
                             return res.status(403).json({ message: 'Payment order does not belong to this account.' });
                         }
                         const orderPlan = normalizePlan(orderRes.body.notes?.plan);
-                        if (orderPlan) {
-                            verifiedPlan = orderPlan;
-                            orderVerified = true;
+                        if (!orderPlan) {
+                            return res.status(400).json({ message: 'Order does not contain a valid plan.' });
                         }
+                        const orderMarket = normalizeMarket(orderRes.body.notes?.market);
+                        const expectedCurrency = orderMarket === 'global' ? DEFAULT_GLOBAL_CURRENCY : 'INR';
+                        const expectedPaise = Math.round(getPlanAmount(orderPlan, 0, orderMarket) * 100);
+                        const orderCurrency = String(orderRes.body.currency || '').toUpperCase();
+                        if (orderCurrency && orderCurrency !== expectedCurrency) {
+                            return res.status(400).json({ message: 'Payment currency mismatch.' });
+                        }
+                        if (Number(orderRes.body.amount || 0) < expectedPaise) {
+                            return res.status(400).json({ message: 'Payment amount is less than plan price.' });
+                        }
+                        verifiedPlan = orderPlan;
+                        orderVerified = true;
                     }
                 } catch (orderErr) {
                     console.warn('[Payment] Could not fetch Razorpay order for plan verification:', orderErr.message);
@@ -1184,21 +1238,28 @@ router.post('/razorpay/verify', protect, async(req, res) => {
             }
         }
 
-        // Atomic lock using findOneAndUpdate to prevent simultaneous race conditions
+        // Atomic plan activation + payment ID recording in one operation so partial failure never locks out retries
+        const now = new Date();
+        const expiresAt = getFallbackExpiry(verifiedPlan);
         const user = await User.findOneAndUpdate(
             { _id: req.user._id, processedPaymentIds: { $ne: razorpay_payment_id } },
-            { $addToSet: { processedPaymentIds: razorpay_payment_id } },
+            {
+                $addToSet: { processedPaymentIds: razorpay_payment_id },
+                $set: {
+                    plan: 'pro',
+                    planType: verifiedPlan,
+                    planExpiresAt: expiresAt,
+                    subscriptionProvider: 'razorpay',
+                    subscriptionStatus: 'one_time_payment',
+                    lastPaymentAt: now
+                }
+            },
             { new: true }
         );
         if (!user) {
             return res.status(400).json({ message: 'This payment has already been processed or applied.' });
         }
 
-        await setUserPlan(user, verifiedPlan, {
-            subscriptionProvider: 'razorpay',
-            subscriptionStatus: 'one_time_payment',
-            lastPaymentAt: new Date()
-        });
         res.json({ message: 'Success', user: serializeUser(user), plan: verifiedPlan });
     } catch (err) { res.status(500).json({ message: 'Server error' }); }
 });
@@ -1688,8 +1749,11 @@ const syncSubscriptionFromWebhook = async(event, subscriptionEntity, paymentEnti
             new Date(user.planExpiresAt) <= new Date();
 
         if (isCurrentOrNewer) {
+            const candidateExpiry = subscription.currentEnd || getFallbackExpiry(normalizedPlan);
+            const existingExpiry = user.planExpiresAt ? new Date(user.planExpiresAt) : null;
+            const finalExpiry = existingExpiry && existingExpiry > candidateExpiry ? existingExpiry : candidateExpiry;
             await setUserPlan(user, normalizedPlan, {
-                expiresAt: subscription.currentEnd || getFallbackExpiry(normalizedPlan),
+                expiresAt: finalExpiry,
                 subscriptionId: subscription.providerSubscriptionId,
                 subscriptionProvider: 'razorpay',
                 subscriptionStatus: status || 'active',
@@ -1786,20 +1850,26 @@ router.post('/webhook', async (req, res) => {
                 const normalizedPlan = normalizePlan(notes.plan);
                 if (normalizedPlan) {
                     const paymentId = paymentEntity?.id || payload?.payment?.entity?.id;
-                    const u = await User.findById(notes.userId);
-                    if (u) {
-                        const isDuplicate = paymentId && u.processedPaymentIds && u.processedPaymentIds.includes(paymentId);
-                        if (!isDuplicate) {
-                            if (paymentId) {
-                                if (!u.processedPaymentIds) u.processedPaymentIds = [];
-                                u.processedPaymentIds.push(paymentId);
-                            }
-                            await setUserPlan(u, normalizedPlan, {
-                                subscriptionStatus: notes.checkoutType === 'one_time' || planDetails[normalizedPlan].checkoutType === 'one_time' ? 'one_time_payment' : 'webhook_payment',
-                                lastPaymentAt: new Date()
-                            });
+                    const now = new Date();
+                    const expiresAt = getFallbackExpiry(normalizedPlan);
+                    const subStatus = notes.checkoutType === 'one_time' || planDetails[normalizedPlan].checkoutType === 'one_time' ? 'one_time_payment' : 'webhook_payment';
+                    const query = paymentId
+                        ? { _id: notes.userId, processedPaymentIds: { $ne: paymentId } }
+                        : { _id: notes.userId };
+                    const update = {
+                        $set: {
+                            plan: 'pro',
+                            planType: normalizedPlan,
+                            planExpiresAt: expiresAt,
+                            subscriptionProvider: 'razorpay',
+                            subscriptionStatus: subStatus,
+                            lastPaymentAt: now
                         }
+                    };
+                    if (paymentId) {
+                        update.$addToSet = { processedPaymentIds: paymentId };
                     }
+                    await User.findOneAndUpdate(query, update, { new: true });
                 }
             }
             if (notes?.agencySetupId && isValidObjectId(notes.agencySetupId)) {

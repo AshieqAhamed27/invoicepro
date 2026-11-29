@@ -420,11 +420,13 @@ export default function ClientFinder() {
         const serverLeads = Array.isArray(res.data?.leads) ? res.data.leads.slice(0, 12) : [];
 
         setSavedLeads((prev) => {
-          // Preserve local leads that haven't synced yet or failed upload so they don't disappear
-          const localOnly = (prev || []).filter(
-            (local) => !serverLeads.some((srv) => (srv._id && srv._id === local._id) || (srv.businessName && srv.businessName === local.businessName))
+          // Preserve ONLY explicitly unsynced local leads so deleted server leads stay deleted
+          // and unsynced leads are never silently dropped when serverLeads has 12 items
+          const unsyncedLocal = (prev || []).filter(
+            (local) => (local.syncStatus === 'unsynced' || local.unsynced === true) &&
+              !serverLeads.some((srv) => (srv._id && srv._id === local._id))
           );
-          const merged = [...serverLeads, ...localOnly].slice(0, 12);
+          const merged = [...unsyncedLocal, ...serverLeads.slice(0, Math.max(0, 12 - unsyncedLocal.length))];
           try {
             localStorage.setItem(activeAccountKey, JSON.stringify(merged));
           } catch { }

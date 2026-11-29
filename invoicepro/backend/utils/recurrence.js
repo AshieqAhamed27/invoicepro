@@ -49,7 +49,15 @@ const computeNextRunAt = ({ from, frequency, interval, dayOfMonth }) => {
         return addDays(from, safeInterval * 7);
     }
 
+    if (frequency === 'biweekly') {
+        return addDays(from, safeInterval * 14);
+    }
+
     const dom = dayOfMonth || from.getUTCDate();
+    if (frequency === 'yearly') {
+        return addMonthsPreserveDayUTC(from, safeInterval * 12, dom);
+    }
+
     return addMonthsPreserveDayUTC(from, safeInterval, dom);
 };
 

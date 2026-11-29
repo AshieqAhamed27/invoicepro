@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import useDocumentMeta from '../utils/useDocumentMeta';
 import api from '../utils/api';
-import { getUser, formatCurrency as formatDocCurrency } from '../utils/auth';
+import { getAccountId, getUser, formatCurrency as formatDocCurrency } from '../utils/auth';
 
 const FX_RATES_TO_INR = { INR: 1, USD: 85, EUR: 92, GBP: 108, CAD: 62, AUD: 56, SGD: 63, AED: 23 };
 
@@ -81,7 +81,7 @@ export default function ProfitTracker() {
   const urlInvoiceId = searchParams.get('invoiceId');
 
   const user = getUser();
-  const userId = user?._id || 'anon';
+  const userId = getAccountId(user) || 'guest';
   const storageKey = `cf_profit_tracker_${userId}`;
 
   const [invoices, setInvoices] = useState([]);

@@ -1159,8 +1159,8 @@ router.post('/:id/billing/verify', protect, async(req, res) => {
             });
         }
 
-        // Verify order corresponds to the organization's expected order
-        if (organization.billing?.providerOrderId && organization.billing.providerOrderId !== razorpay_order_id) {
+        // Require a matching persisted order created by /:id/billing/order
+        if (!organization.billing?.providerOrderId || organization.billing.providerOrderId !== razorpay_order_id) {
             return res.status(400).json({ message: 'Payment order does not match current organization billing order.' });
         }
 
@@ -1182,22 +1182,45 @@ router.post('/:id/billing/verify', protect, async(req, res) => {
         }
 
         const now = new Date();
+        const paymentId = razorpay_payment_id || `pay_sim_org_${razorpay_order_id}`;
         const billing = calculateSeatBilling(organization);
-        organization.billing.status = 'active';
-        organization.billing.providerOrderId = razorpay_order_id;
-        organization.billing.providerPaymentId = razorpay_payment_id || `pay_sim_org_${Date.now()}`;
-        organization.billing.activatedAt = organization.billing.activatedAt || now;
-        organization.billing.currentPeriodStart = now;
-        organization.billing.currentPeriodEnd = addDays(now, billing.cycle === 'yearly' ? 365 : 30);
-        organization.billing.lastCalculatedAt = now;
+        const periodEnd = addDays(now, billing.cycle === 'yearly' ? 365 : 30);
 
-        addAuditLog(organization, req.user, role, {
+        // Atomic update prevents concurrent/duplicate confirmations from restarting the paid period
+        const updatedOrg = await Organization.findOneAndUpdate(
+            {
+                _id: organization._id,
+                'billing.providerOrderId': razorpay_order_id,
+                'billing.providerPaymentId': { $ne: paymentId }
+            },
+            {
+                $set: {
+                    'billing.status': 'active',
+                    'billing.providerOrderId': razorpay_order_id,
+                    'billing.providerPaymentId': paymentId,
+                    'billing.activatedAt': organization.billing.activatedAt || now,
+                    'billing.currentPeriodStart': now,
+                    'billing.currentPeriodEnd': periodEnd,
+                    'billing.lastCalculatedAt': now
+                }
+            },
+            { new: true }
+        );
+
+        if (!updatedOrg) {
+            return res.json({
+                organization: await serializeOrganization(organization, req.user),
+                message: 'This payment has already been credited to organization billing.'
+            });
+        }
+
+        addAuditLog(updatedOrg, req.user, role, {
             action: 'organization.billing_paid',
             label: `Seat billing paid for ${billing.billableSeats} seats`,
             targetType: 'billing',
             targetId: razorpay_order_id,
             details: {
-                paymentId: razorpay_payment_id || '',
+                paymentId,
                 amount: billing.cycleTotal,
                 currency: billing.currency,
                 cycle: billing.cycle,
@@ -1205,10 +1228,10 @@ router.post('/:id/billing/verify', protect, async(req, res) => {
             }
         });
 
-        await organization.save();
+        await updatedOrg.save();
 
         res.json({
-            organization: await serializeOrganization(organization, req.user),
+            organization: await serializeOrganization(updatedOrg, req.user),
             message: 'Enterprise seat billing is active for this cycle.'
         });
     } catch (err) {

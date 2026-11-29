@@ -117,38 +117,63 @@ const getInvoiceDocumentMatch = (documentType) => (
         : { documentType: { $ne: 'proposal' } }
 );
 
-// Generate billing document number resilient against race conditions
+const DocumentCounterSchema = new mongoose.Schema({
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    prefix: { type: String, required: true },
+    seq: { type: Number, default: 0 }
+});
+DocumentCounterSchema.index({ user: 1, prefix: 1 }, { unique: true });
+const DocumentCounter = mongoose.models.DocumentCounter || mongoose.model('DocumentCounter', DocumentCounterSchema);
+
+// Generate billing document number atomically, resilient against simultaneous manual & recurring creation
 const generateDocumentNumber = async(userId, documentType = 'invoice') => {
     const prefix = isProposalDocument(documentType) ? 'PRO' : 'INV';
 
-    // Scan existing documents for this user and prefix to find highest numerical suffix
-    const existingDocs = await Invoice.find({
-        user: userId,
-        ...getInvoiceDocumentMatch(documentType),
-        invoiceNumber: new RegExp(`^${prefix}-\\d+`)
-    }).select('invoiceNumber').lean();
+    // Ensure counter is seeded at least at the highest existing number for this user + prefix
+    let counter = await DocumentCounter.findOne({ user: userId, prefix }).lean();
+    if (!counter) {
+        const existingDocs = await Invoice.find({
+            user: userId,
+            ...getInvoiceDocumentMatch(documentType),
+            invoiceNumber: new RegExp(`^${prefix}-\\d+`)
+        }).select('invoiceNumber').lean();
 
-    let maxNum = 0;
-    for (const doc of existingDocs) {
-        const m = (doc.invoiceNumber || '').match(/(\d+)$/);
-        if (m) {
-            const num = parseInt(m[1], 10);
-            if (!isNaN(num) && num > maxNum) maxNum = num;
+        let maxNum = 0;
+        for (const doc of existingDocs) {
+            const m = (doc.invoiceNumber || '').match(/(\d+)$/);
+            if (m) {
+                const num = parseInt(m[1], 10);
+                if (!isNaN(num) && num > maxNum) maxNum = num;
+            }
+        }
+
+        try {
+            await DocumentCounter.findOneAndUpdate(
+                { user: userId, prefix },
+                { $setOnInsert: { seq: maxNum } },
+                { upsert: true, new: true }
+            );
+        } catch (err) {
+            // Ignore duplicate key race during initial seed
+            if (err?.code !== 11000) throw err;
         }
     }
 
-    let nextNum = maxNum + 1;
-    let candidate = `${prefix}-${String(nextNum).padStart(4, '0')}`;
-
-    // Loop check ensuring candidate does not collide with concurrent records
-    let exists = await Invoice.exists({ user: userId, invoiceNumber: candidate });
-    while (exists) {
-        nextNum += 1;
-        candidate = `${prefix}-${String(nextNum).padStart(4, '0')}`;
-        exists = await Invoice.exists({ user: userId, invoiceNumber: candidate });
+    // Atomically increment and reserve the next number
+    for (let attempt = 0; attempt < 20; attempt++) {
+        counter = await DocumentCounter.findOneAndUpdate(
+            { user: userId, prefix },
+            { $inc: { seq: 1 } },
+            { upsert: true, new: true }
+        );
+        const candidate = `${prefix}-${String(counter.seq).padStart(4, '0')}`;
+        const exists = await Invoice.exists({ user: userId, invoiceNumber: candidate });
+        if (!exists) {
+            return candidate;
+        }
     }
 
-    return candidate;
+    return `${prefix}-${Date.now().toString().slice(-6)}`;
 };
 
 const generateInvoiceNumber = (userId) => generateDocumentNumber(userId, 'invoice');
@@ -587,7 +612,7 @@ router.post('/', protect, async(req, res) => {
             const frequency = String(recurring.frequency || 'monthly').toLowerCase();
             const interval = Math.max(1, Number(recurring.interval || 1));
 
-            if (!['weekly', 'monthly'].includes(frequency)) {
+            if (!['weekly', 'biweekly', 'monthly', 'yearly'].includes(frequency)) {
                 recurringError = 'Invalid recurring frequency';
             } else {
                 const startDate = parseDateInput(recurring.startDate) || invoice.date || new Date();

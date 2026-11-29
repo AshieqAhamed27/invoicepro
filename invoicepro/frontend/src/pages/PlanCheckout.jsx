@@ -80,7 +80,7 @@ const planData = {
     id: 'founder90',
     label: 'Founder 90-Day Pass',
     badge: 'SAVE 40% (₹299/mo)',
-    price: { INR: '₹899', USD: '$16' },
+    price: { INR: '₹799', USD: '$19' },
     period: 'one-time payment (90 days access)',
     description: 'Exclusive 90-day access for early adopters. Enjoy 3 full months of full workspace capabilities with a single low payment.',
     features: [
