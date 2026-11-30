@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import FlowAgentBar from '../components/FlowAgentBar';
 import api from '../utils/api';
 import { getUser, hasProAccess } from '../utils/auth';
 import useDocumentMeta from '../utils/useDocumentMeta';
@@ -240,15 +239,6 @@ export default function ClientFlow() {
       <Navbar />
 
       <main className="container-custom py-6 sm:py-8 md:py-10">
-
-        {/* ─── Co-Pilot Agent Command Bar ─── */}
-        <FlowAgentBar
-          user={user}
-          onInvoiceCreated={loadFlow}
-          onHighlightOverdue={handleHighlightOverdue}
-          onNavigate={(path) => navigate(path)}
-          onGoalUpdated={loadFlow}
-        />
 
         {/* ─── 1. Pro Upgrade Card for Non-Pro ─── */}
         {!isPro ? (
