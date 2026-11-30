@@ -34,35 +34,11 @@ const productSettings = [
     to: '#assistant-settings'
   },
   {
-    label: 'Growth Plan',
-    title: 'Freelancer Stability System',
-    detail: 'Turns a monthly income goal into daily leads, proposals, price upgrades, recurring client offers, and retention messages.',
-    status: 'Pro',
-    to: '/growth-plan',
-    requiresPro: true
-  },
-  {
     label: 'Client Growth',
     title: 'Client Finder + Lead Pipeline',
     detail: 'Find real prospects, save leads, prepare follow-ups, and convert accepted work into invoices.',
     status: 'Pro',
     to: '/client-finder',
-    requiresPro: true
-  },
-  {
-    label: 'Sales Agent',
-    title: 'AI SDR & Sales Automation Agent',
-    detail: 'Ranks today’s leads, proposal follow-ups, and payment collection actions with copy-ready sales messages.',
-    status: 'Pro',
-    to: '/sales-agent',
-    requiresPro: true
-  },
-  {
-    label: 'Outbound',
-    title: 'AI Outbound Agency Autopilot',
-    detail: 'Turn a service offer into search links, daily outreach tasks, scripts, follow-ups, and proposal actions.',
-    status: 'Pro',
-    to: '/outbound-autopilot',
     requiresPro: true
   },
   {
@@ -74,35 +50,12 @@ const productSettings = [
     requiresPro: true
   },
   {
-    label: 'Close',
-    title: 'AI Deal Closure Room',
-    detail: 'Create a trust pack, buyer FAQ, objection replies, close score, and next-step message before invoicing.',
-    status: 'Pro',
-    to: '/deal-room',
-    requiresPro: true
-  },
-  {
-    label: 'Workroom',
-    title: 'Client Workroom',
-    detail: 'Manage scope, milestones, files, delivery proof, collaborators, invoices, and payment follow-up in one client workspace.',
-    status: 'Pro',
-    to: '/client-workroom',
-    requiresPro: true
-  },
-  {
     label: 'Recurring Revenue',
     title: 'Monthly Client System',
-    detail: 'Manage repeat billing ideas and recurring client opportunities from one place.',
+    detail: 'Manage repeat billing and recurring client schedules from one place.',
     status: 'Pro',
     to: '/recurring',
     requiresPro: true
-  },
-  {
-    label: 'Trust Center',
-    title: 'Company Setup Checklist',
-    detail: 'Review launch readiness, policies, business registration notes, payments, and product operations.',
-    status: 'Free',
-    to: '/launch'
   }
 ];
 
@@ -113,11 +66,6 @@ const automationSettings = [
     state: 'Enabled'
   },
   {
-    title: 'Freelancer Growth Plan',
-    detail: 'Calculates stability score, monthly income path, daily lead target, price upgrade, recurring client chances, and retention prompts.',
-    state: 'Enabled'
-  },
-  {
     title: 'Smart Payment Follow-up',
     detail: 'Unpaid invoices are ranked by urgency and WhatsApp messages are prepared for manual sending.',
     state: 'Enabled'
@@ -125,26 +73,6 @@ const automationSettings = [
   {
     title: 'Lead Follow-up Reminders',
     detail: 'Lead pipeline keeps 1 day, 3 day, and 7 day follow-up tasks visible to the user.',
-    state: 'Enabled'
-  },
-  {
-    title: 'AI Sales Agent',
-    detail: 'Daily SDR plan chooses who to message, what proposal to push, and which invoice to collect.',
-    state: 'Enabled'
-  },
-  {
-    title: 'AI Client Coach',
-    detail: 'Creates client-finding steps, talk scripts, objection replies, closing actions, and payment messages.',
-    state: 'Enabled'
-  },
-  {
-    title: 'Deal Closure Room',
-    detail: 'Turns a warm client into a trust pack, objection replies, buyer FAQ, and close-ready next action.',
-    state: 'Enabled'
-  },
-  {
-    title: 'Client Workroom',
-    detail: 'Keeps client scope, milestones, proof links, delivery notes, collaborator roles, invoice, and payment follow-up visible.',
     state: 'Enabled'
   },
   {
