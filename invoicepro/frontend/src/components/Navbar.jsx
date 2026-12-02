@@ -147,7 +147,7 @@ export default function Navbar() {
           />
         </NavLink>
 
-        <div className="hidden min-w-0 items-center gap-1.5 text-sm xl:flex">
+        <div className="hidden min-w-0 items-center gap-1 text-sm xl:flex">
           {!loggedIn ? (
             <>
               <NavLink to="/" className={(state) => `rounded-lg border px-3 py-2 font-semibold ${navClass(state)}`}>
@@ -175,17 +175,17 @@ export default function Navbar() {
           ) : (
             <>
               {primaryAppLinks.map((link) => (
-                <NavLink key={link.to} to={link.to} className={(state) => `rounded-lg border px-3 py-2 font-bold text-sm tracking-wide ${navClass(state)}`}>
+                <NavLink key={link.to} to={link.to} className={(state) => `whitespace-nowrap shrink-0 rounded-lg border px-2.5 py-1.5 font-bold text-xs lg:text-sm ${navClass(state)}`}>
                   {link.label}
                 </NavLink>
               ))}
 
               {/* ─── Compact More Tools Dropdown (Keeps Header Minimal) ─── */}
-              <div className="relative" ref={toolsRef}>
+              <div className="relative shrink-0" ref={toolsRef}>
                 <button
                   type="button"
                   onClick={() => setToolsDropdownOpen((v) => !v)}
-                  className={`rounded-lg border px-3 py-2 font-bold text-sm flex items-center gap-1 transition ${
+                  className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 font-bold text-xs lg:text-sm flex items-center gap-1 transition ${
                     location.pathname === '/profit-tracker' || location.pathname === '/client-finder'
                       ? 'text-indigo-600 bg-indigo-50 border-indigo-200'
                       : 'text-slate-600 border-transparent hover:text-slate-950 hover:bg-slate-100/80'
@@ -217,23 +217,23 @@ export default function Navbar() {
                 )}
               </div>
 
-              <NavLink to="/settings" className={(state) => `rounded-lg border px-3 py-2 font-bold text-sm ${navClass(state)}`}>
+              <NavLink to="/settings" className={(state) => `whitespace-nowrap shrink-0 rounded-lg border px-2.5 py-1.5 font-bold text-xs lg:text-sm ${navClass(state)}`}>
                 Settings
               </NavLink>
               {isAdmin && (
                 <NavLink
                   to="/admin"
-                  className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-black uppercase tracking-widest text-amber-900 hover:bg-amber-100"
+                  className="whitespace-nowrap shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-amber-900 hover:bg-amber-100"
                 >
                   Admin
                 </NavLink>
               )}
               {!isPro ? (
-                <NavLink to="/payments" className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-3.5 py-2 text-xs font-black uppercase tracking-wider text-slate-950 shadow-sm hover:from-amber-300 hover:to-yellow-300 transition">
-                  Upgrade Pro (₹499)
+                <NavLink to="/payments" className="whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-slate-950 shadow-sm hover:from-amber-300 hover:to-yellow-300 transition">
+                  Upgrade Pro
                 </NavLink>
               ) : (
-                <span className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-emerald-800">
+                <span className="whitespace-nowrap shrink-0 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-800">
                   {planLabel}
                 </span>
               )}
@@ -242,11 +242,11 @@ export default function Navbar() {
                 onClick={cycleTheme}
                 aria-label={`Switch theme (current: ${themePref})`}
                 title={`Theme: ${themePref} (click to switch)`}
-                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
               >
                 {themeBadgeLabel}
               </button>
-              <button type="button" onClick={handleLogout} className="btn btn-secondary text-xs py-2 px-3">
+              <button type="button" onClick={handleLogout} className="whitespace-nowrap shrink-0 btn btn-secondary text-xs py-1.5 px-2.5">
                 Logout
               </button>
             </>
