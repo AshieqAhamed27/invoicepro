@@ -240,6 +240,63 @@ export default function ClientFlow() {
 
       <main className="container-custom py-6 sm:py-8 md:py-10">
 
+        {/* ─── Stage 2: "What do you need to do today?" 4-Choice Quick Start ─── */}
+        <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-indigo-700">Quick Start</p>
+              <h2 className="text-lg sm:text-xl font-black text-slate-900">What do you need to do today?</h2>
+            </div>
+            <span className="text-xs font-semibold text-slate-500">0% commission — client money goes straight to your bank</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button
+              type="button"
+              onClick={() => navigate('/create-invoice')}
+              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:border-indigo-300 hover:bg-indigo-50/60"
+            >
+              <span className="text-xl">🧾</span>
+              <div>
+                <p className="text-sm font-black text-slate-900">Send an invoice</p>
+                <p className="text-xs text-slate-600 mt-0.5">Create a GST invoice with UPI QR</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={handleHighlightOverdue}
+              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:border-amber-300 hover:bg-amber-50/60"
+            >
+              <span className="text-xl">⏰</span>
+              <div>
+                <p className="text-sm font-black text-slate-900">Chase a payment</p>
+                <p className="text-xs text-slate-600 mt-0.5">Send a polite reminder link</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/proposal-writer')}
+              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:border-sky-300 hover:bg-sky-50/60"
+            >
+              <span className="text-xl">📝</span>
+              <div>
+                <p className="text-sm font-black text-slate-900">Send a proposal</p>
+                <p className="text-xs text-slate-600 mt-0.5">Draft scope & price with AI</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/recurring')}
+              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:border-emerald-300 hover:bg-emerald-50/60"
+            >
+              <span className="text-xl">🔄</span>
+              <div>
+                <p className="text-sm font-black text-slate-900">Manage recurring</p>
+                <p className="text-xs text-slate-600 mt-0.5">Set up repeat monthly billing</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
         {/* ─── 1. Pro Upgrade Card for Non-Pro ─── */}
         {!isPro ? (
           <div className="mb-8 overflow-hidden rounded-2xl border border-indigo-200 dark:border-indigo-500/20 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-indigo-500/10 p-5 shadow-sm relative">
