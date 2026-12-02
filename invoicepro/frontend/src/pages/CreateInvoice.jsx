@@ -344,30 +344,13 @@ export default function CreateInvoice() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 p-1 bg-slate-200/70 rounded-2xl self-start sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() => setDocType('invoice')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                    docType === 'invoice'
-                      ? 'bg-white text-slate-950 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  📄 Invoice
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDocType('proposal')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                    docType === 'proposal'
-                      ? 'bg-white text-slate-950 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  📝 Proposal
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/proposal-writer')}
+                className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:text-indigo-700 hover:border-indigo-300 transition shadow-sm self-start sm:self-auto"
+              >
+                📝 Need a proposal? Open AI Proposal Writer →
+              </button>
             </div>
 
             {/* AI AUTO-FILL BOX */}
