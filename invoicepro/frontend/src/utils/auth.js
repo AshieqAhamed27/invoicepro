@@ -131,9 +131,9 @@ export const getFreeAccessState = (user = getUser()) => {
     };
   }
 
-  const startedAt = parseDate(user?.freeAccessStartedAt || user?.createdAt);
+  const startedAt = parseDate(user?.freeAccessStartedAt);
   const configuredExpiry = parseDate(user?.freeAccessExpiresAt);
-  const provisional = FREE_FULL_ACCESS_ENABLED && user && !startedAt && !configuredExpiry;
+  const provisional = false;
   const expiresAt = configuredExpiry || (startedAt ? new Date(startedAt.getTime() + FREE_FULL_ACCESS_DAYS * DAY_MS) : null);
   const daysLeft = expiresAt ? Math.ceil((expiresAt.getTime() - Date.now()) / DAY_MS) : FREE_FULL_ACCESS_DAYS;
   const active = Boolean(
