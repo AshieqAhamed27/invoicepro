@@ -565,13 +565,12 @@ router.post(
 
             if (!name ||
                 !normalizedEmail ||
-                !cleanedPhone ||
                 !password
             ) {
                 return res
                     .status(400)
                     .json({
-                        message: 'Please provide your name, email, WhatsApp mobile number, and password. Both email and mobile are required.'
+                        message: 'Please provide your name, email, and password.'
                     });
             }
 
@@ -581,11 +580,13 @@ router.post(
                 });
             }
 
-            const digitsOnly = cleanedPhone.replace(/\D/g, '');
-            if (digitsOnly.length < 10) {
-                return res.status(400).json({
-                    message: 'Please provide a valid 10-digit WhatsApp mobile number.'
-                });
+            if (cleanedPhone) {
+                const digitsOnly = cleanedPhone.replace(/\D/g, '');
+                if (digitsOnly.length < 10) {
+                    return res.status(400).json({
+                        message: 'Please provide a valid 10-digit mobile number.'
+                    });
+                }
             }
 
             if (String(password).length < 8) {
@@ -605,7 +606,7 @@ router.post(
                 await User.findOne({
                     $or: [
                         { email: normalizedEmail },
-                        { phone: cleanedPhone }
+                        ...(cleanedPhone ? [{ phone: cleanedPhone }] : [])
                     ]
                 });
 
