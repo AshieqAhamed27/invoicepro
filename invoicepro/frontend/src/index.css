@@ -44,29 +44,68 @@
     --motion-medium: 260ms;
     --motion-slow: 620ms;
     --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    
-    /* Vibrant, luminous SaaS palette */
-    --accent: #4f46e5;         /* indigo-600 */
-    --accent-soft: #6366f1;    /* indigo-500 */
-    --accent-dim: rgba(79, 70, 229, 0.08);
-    --accent-emerald: #10b981; /* emerald-500 */
-    --accent-amber: #f59e0b;   /* amber-500 */
-    
-    /* Bright canvas layers */
-    --bg-base: #f8fafc;        /* slate-50 */
-    --bg-layer: #ffffff;       /* pure crisp white */
-    --bg-layer2: #f1f5f9;      /* slate-100 */
-    
-    --text-primary: #0f172a;   /* slate-900 obsidian */
-    --text-secondary: #475569; /* slate-600 */
-    --text-muted: #94a3b8;     /* slate-400 */
-    
-    --premium-border: rgba(226, 232, 240, 0.85); /* slate-200 */
-    --premium-border-strong: rgba(203, 213, 225, 1); /* slate-300 */
-    --premium-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+
+    /* Light Semantic Palette */
+    --cf-page: #F8FAFC;
+    --cf-surface: #FFFFFF;
+    --cf-subtle: #F1F5F9;
+    --cf-input: #FFFFFF;
+    --cf-text: #0F172A;
+    --cf-text-secondary: #475569;
+    --cf-text-muted: #64748B;
+    --cf-border: #CBD5E1;
+    --cf-primary: #4338CA;
+    --cf-primary-hover: #3730A3;
+    --cf-primary-text: #FFFFFF;
+    --cf-success: #047857;
+    --cf-warning: #92400E;
+    --cf-danger: #B91C1C;
+
+    --accent: #4338CA;
+    --accent-soft: #6366F1;
+    --accent-dim: rgba(67, 56, 202, 0.08);
+    --accent-emerald: #047857;
+    --accent-amber: #92400E;
+
+    --bg-base: var(--cf-page);
+    --bg-layer: var(--cf-surface);
+    --bg-layer2: var(--cf-subtle);
+
+    --text-primary: var(--cf-text);
+    --text-secondary: var(--cf-text-secondary);
+    --text-muted: var(--cf-text-muted);
+
+    --premium-border: rgba(203, 213, 225, 0.9);
+    --premium-border-strong: rgba(148, 163, 184, 1);
+    --premium-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.94));
     --premium-glass-warm: linear-gradient(135deg, rgba(254, 243, 199, 0.5), rgba(255, 255, 255, 0.95));
-    --surface-glow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 12px 28px -6px rgba(15, 23, 42, 0.06);
-    --surface-glow-strong: 0 20px 40px -10px rgba(79, 70, 229, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04);
+    --surface-glow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 24px -6px rgba(15, 23, 42, 0.06);
+    --surface-glow-strong: 0 20px 40px -10px rgba(67, 56, 202, 0.14), 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.dark {
+    --cf-page: #0B1220;
+    --cf-surface: #111C2E;
+    --cf-subtle: #1B293E;
+    --cf-input: #0F192A;
+    --cf-text: #F1F5F9;
+    --cf-text-secondary: #CBD5E1;
+    --cf-text-muted: #94A3B8;
+    --cf-border: #475569;
+    --cf-primary: #A5B4FC;
+    --cf-primary-hover: #818CF8;
+    --cf-primary-text: #111827;
+    --cf-success: #6EE7B7;
+    --cf-warning: #FCD34D;
+    --cf-danger: #FCA5A5;
+
+    --accent: #A5B4FC;
+    --accent-soft: #818CF8;
+    --accent-dim: rgba(165, 180, 252, 0.12);
+    --premium-border: rgba(71, 85, 105, 0.75);
+    --premium-border-strong: rgba(100, 116, 139, 0.9);
+    --surface-glow: 0 4px 20px rgba(2, 6, 23, 0.45);
+    --surface-glow-strong: 0 18px 40px rgba(2, 6, 23, 0.65);
 }
 
 * {
@@ -85,12 +124,13 @@ html {
 }
 
 body {
-    @apply bg-[#f8fafc] text-slate-900 font-sans antialiased;
+    @apply font-sans antialiased;
     font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
     line-height: 1.5;
     overflow-x: hidden;
     position: relative;
-    color: #0f172a;
+    background-color: var(--cf-page);
+    color: var(--cf-text);
     min-width: 320px;
 }
 
@@ -493,11 +533,17 @@ select option:disabled {
 
     /* Cards */
     .card {
-        @apply border border-slate-200 rounded-xl p-5 text-slate-900 bg-white shadow-sm;
+        @apply rounded-xl p-5 shadow-sm;
+        background-color: var(--cf-surface);
+        color: var(--cf-text);
+        border: 1px solid var(--cf-border);
         box-shadow: var(--surface-glow);
     }
     .surface {
-        @apply border border-slate-200 rounded-xl text-slate-900 bg-white shadow-sm;
+        @apply rounded-xl shadow-sm;
+        background-color: var(--cf-surface);
+        color: var(--cf-text);
+        border: 1px solid var(--cf-border);
         box-shadow: var(--surface-glow);
     }
     /* Utilities */
@@ -865,8 +911,8 @@ select option:disabled {
 /* Clean layout & typography baselines */
 .premium-page {
     min-height: 100vh;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--cf-page);
+    color: var(--cf-text);
     overflow-x: hidden;
 }
 

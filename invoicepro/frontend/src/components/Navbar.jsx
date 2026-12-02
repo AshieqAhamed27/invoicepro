@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { clearAuth, isLoggedIn, getUser, hasProAccess, getPlanLabel, setPostLoginRedirect } from '../utils/auth';
+import { getThemePreference, initTheme, setTheme } from '../utils/theme';
 import BrandLogo from './BrandLogo';
 
 // ─── Core Navigation Links for Freelancers ───
@@ -17,7 +18,26 @@ export default function Navbar() {
   const loggedIn = isLoggedIn();
   const [menuOpen, setMenuOpen] = useState(false);
   const [toolsDropdownOpen, setToolsDropdownOpen] = useState(false);
+  const [themePref, setThemePref] = useState(() => getThemePreference());
   const toolsRef = useRef(null);
+
+  useEffect(() => {
+    initTheme();
+    const onThemeChange = (e) => {
+      if (e?.detail?.preference) setThemePref(e.detail.preference);
+    };
+    window.addEventListener('theme-change', onThemeChange);
+    return () => window.removeEventListener('theme-change', onThemeChange);
+  }, []);
+
+  const cycleTheme = () => {
+    const order = ['light', 'dark', 'system'];
+    const next = order[(order.indexOf(themePref) + 1) % order.length];
+    setTheme(next);
+    setThemePref(next);
+  };
+
+  const themeBadgeLabel = themePref === 'dark' ? '🌙 Dark' : themePref === 'light' ? '☀️ Light' : '💻 System';
   const user = getUser();
   const isAdmin = user?.role === 'admin';
   const isPro = hasProAccess(user);
@@ -113,7 +133,7 @@ export default function Navbar() {
         </div>
       )}
       <nav className="sticky top-0 z-50 px-2 pb-0 pt-[max(0.55rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
-      <div className="container-custom flex h-14 min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white/85 px-3 shadow-sm backdrop-blur-xl sm:h-16 sm:rounded-2xl sm:px-5 lg:px-6">
+      <div className="container-custom flex h-14 min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white/85 dark:bg-[#111C2E]/90 px-3 shadow-sm backdrop-blur-xl sm:h-16 sm:rounded-2xl sm:px-5 lg:px-6">
         <NavLink
           to="/"
           onClick={closeMenu}
@@ -217,6 +237,15 @@ export default function Navbar() {
                   {planLabel}
                 </span>
               )}
+              <button
+                type="button"
+                onClick={cycleTheme}
+                aria-label={`Switch theme (current: ${themePref})`}
+                title={`Theme: ${themePref} (click to switch)`}
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                {themeBadgeLabel}
+              </button>
               <button type="button" onClick={handleLogout} className="btn btn-secondary text-xs py-2 px-3">
                 Logout
               </button>
