@@ -184,7 +184,7 @@ export default function HomeClear() {
         : 'Your free access has ended. Review plans when you are ready.';
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
       {/* Background Aurora Radiant Glow Orbs */}
       <div className="aurora-mesh" aria-hidden="true">
         <div className="aurora-orb-1" />
