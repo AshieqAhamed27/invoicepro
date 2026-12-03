@@ -749,9 +749,9 @@ export default function HomeClear() {
 
             <div className="mt-12 grid gap-8 md:grid-cols-2 max-w-4xl">
               {/* Free Trial Card */}
-              <div className="rounded-3xl border border-slate-200 dark:border-[#38383F] bg-[#fbfbfe] p-8 shadow-sm flex flex-col justify-between">
+              <div className="rounded-3xl border border-slate-200 dark:border-[#38383F] bg-[#fbfbfe] dark:bg-[#1A1A1E] p-8 shadow-sm flex flex-col justify-between">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-slate-200 text-slate-700 dark:text-[#C4C4CC] text-[10px] font-black uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-slate-200 dark:bg-[#242429] text-slate-700 dark:text-[#C4C4CC] text-[10px] font-black uppercase tracking-wider">
                     Free Trial
                   </span>
                   <h3 className="mt-4 text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0</h3>
