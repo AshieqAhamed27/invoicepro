@@ -168,15 +168,6 @@ export default function Navbar() {
               <NavLink to="/login" className={(state) => `rounded-lg border px-3 py-2 font-semibold ${navClass(state)}`}>
                 Login
               </NavLink>
-              <button
-                type="button"
-                onClick={cycleTheme}
-                aria-label={`Switch theme (current: ${themePref})`}
-                title={`Theme: ${themePref} (click to switch)`}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
-              >
-                {themeBadgeLabel}
-              </button>
               <button type="button" onClick={openStartFree} className="btn btn-primary py-2 px-4 text-xs uppercase tracking-wider">
                 Start 30 Days Free
               </button>
@@ -246,15 +237,6 @@ export default function Navbar() {
                   {planLabel}
                 </span>
               )}
-              <button
-                type="button"
-                onClick={cycleTheme}
-                aria-label={`Switch theme (current: ${themePref})`}
-                title={`Theme: ${themePref} (click to switch)`}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-[#242429] dark:hover:bg-slate-700 transition"
-              >
-                {themeBadgeLabel}
-              </button>
               <button type="button" onClick={handleLogout} className="whitespace-nowrap shrink-0 btn btn-secondary text-xs py-1.5 px-2.5">
                 Logout
               </button>
