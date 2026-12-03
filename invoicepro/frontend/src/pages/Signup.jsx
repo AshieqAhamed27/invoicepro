@@ -152,16 +152,16 @@ export default function Signup() {
            <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-emerald-50 blur-[140px] pointer-events-none" />
           
            <div className="max-w-xl relative">
-              <div className="mb-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200">
+              <div className="mb-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#242429] border border-slate-200 dark:border-[#38383F]">
                  <span className="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                 <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">Set up your billing workspace</p>
+                 <p className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">Set up your billing workspace</p>
               </div>
 
               <h1 className="mb-6 text-4xl font-black leading-none tracking-tight xl:text-5xl">
                 Start finding clients <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-white">and getting paid faster.</span>
               </h1>
 
-              <p className="mb-12 text-lg text-slate-600 font-medium leading-relaxed">
+              <p className="mb-12 text-lg text-slate-600 dark:text-[#C4C4CC] font-medium leading-relaxed">
                 Create your India-ready workspace to manage leads, proposals, invoices,
                 Razorpay or UPI collection, and daily follow-ups from day one.
               </p>
@@ -174,12 +174,12 @@ export default function Signup() {
                   { t: 'Support when you need it', d: `Reach us at ${SUPPORT_EMAIL} if you need help getting set up.` }
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-5 transition-transform hover:translate-x-2 duration-300">
-                     <div className="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+                     <div className="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-[#242429] border border-slate-200 dark:border-[#38383F] flex items-center justify-center shrink-0">
                         <svg className="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                      </div>
                      <div>
-                        <p className="font-bold text-slate-900 text-base leading-none mb-1">{item.t}</p>
-                        <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">{item.d}</p>
+                        <p className="font-bold text-slate-900 dark:text-[#F4F4F5] text-base leading-none mb-1">{item.t}</p>
+                        <p className="text-xs text-slate-500 dark:text-[#A1A1AA] font-bold uppercase tracking-widest">{item.d}</p>
                      </div>
                   </div>
                 ))}
@@ -190,10 +190,10 @@ export default function Signup() {
         <section className="reveal mx-auto w-full max-w-xl lg:max-w-none">
           <div className="premium-panel p-6 sm:p-10 lg:p-12">
             <div className="mb-10">
-              <h2 className="text-3xl font-black text-slate-900 leading-none mb-3">
+              <h2 className="text-3xl font-black text-slate-900 dark:text-[#F4F4F5] leading-none mb-3">
                 Create Account.
               </h2>
-              <p className="text-sm font-medium text-slate-600">
+              <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
                 No credit card required. Not limited to U.S. or Canada-only workflows.
               </p>
             </div>
@@ -214,7 +214,7 @@ export default function Signup() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Full Name</p>
+                    <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Full Name</p>
                     <input
                       type="text"
                       required
@@ -222,18 +222,18 @@ export default function Signup() {
                       placeholder="Jane Doe"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50"
+                      className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619]"
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Company</p>
+                    <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Company</p>
                     <input
                       type="text"
                       autoComplete="organization"
                       placeholder="Optional"
                       value={form.companyName}
                       onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                      className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50"
+                      className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619]"
                     />
                 </div>
               </div>
@@ -241,10 +241,10 @@ export default function Signup() {
               {/* Email Address - Strictly Required */}
               <div className="space-y-1.5">
                   <div className="flex items-center justify-between ml-1">
-                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
                       Email Address <span className="text-emerald-400 font-bold">*</span>
                     </p>
-                    <span className="text-[10px] font-bold text-slate-600">Required</span>
+                    <span className="text-[10px] font-bold text-slate-600 dark:text-[#C4C4CC]">Required</span>
                   </div>
                   <input
                     type="email"
@@ -253,14 +253,14 @@ export default function Signup() {
                     placeholder="name@company.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50 font-medium"
+                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619] font-medium"
                   />
               </div>
 
               {/* LinkedIn Profile Link - Required */}
               <div className="space-y-1.5">
                   <div className="flex items-center justify-between ml-1">
-                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
                       LinkedIn Profile Link <span className="text-emerald-600 font-bold">*</span>
                     </p>
                     <span className="text-[10px] font-bold text-emerald-600">Required</span>
@@ -271,9 +271,9 @@ export default function Signup() {
                     placeholder="https://www.linkedin.com/in/your-name"
                     value={form.linkedinUrl}
                     onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
-                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-white font-medium"
+                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-white dark:bg-[#1A1A1E] font-medium"
                   />
-                  <p className="text-[11px] text-slate-600 ml-1">
+                  <p className="text-[11px] text-slate-600 dark:text-[#C4C4CC] ml-1">
                     Used so we can view your profile and message you directly on LinkedIn.
                   </p>
               </div>
@@ -281,10 +281,10 @@ export default function Signup() {
               {/* Role Selection */}
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between ml-1">
-                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">
+                  <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
                     Who are you? <span className="text-emerald-400 font-bold">*</span>
                   </p>
-                  <span className="text-[10px] font-bold text-slate-600">Customizes your workspace</span>
+                  <span className="text-[10px] font-bold text-slate-600 dark:text-[#C4C4CC]">Customizes your workspace</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {[
@@ -300,12 +300,12 @@ export default function Signup() {
                       onClick={() => setForm({ ...form, persona: role.id })}
                       className={`flex flex-col items-start p-2.5 rounded-xl border text-left transition ${
                         form.persona === role.id
-                          ? 'border-emerald-400/60 bg-emerald-50 text-slate-900 shadow-sm ring-1 ring-emerald-400/30'
-                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-200 hover:text-zinc-200'
+                          ? 'border-emerald-400/60 bg-emerald-50 text-slate-900 dark:text-[#F4F4F5] shadow-sm ring-1 ring-emerald-400/30'
+                          : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-600 dark:text-[#C4C4CC] hover:border-slate-200 dark:border-[#38383F] hover:text-zinc-200'
                       }`}
                     >
                       <span className="text-xs font-black">{role.label}</span>
-                      <span className="text-[9px] font-medium text-slate-600 mt-0.5">{role.desc}</span>
+                      <span className="text-[9px] font-medium text-slate-600 dark:text-[#C4C4CC] mt-0.5">{role.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -314,7 +314,7 @@ export default function Signup() {
               {/* Conditional Freelance Experience */}
               {form.persona === 'freelancer' && (
                 <div className="space-y-2 rounded-xl border border-sky-200 bg-sky-400/[0.04] p-3 animate-fadeIn">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-sky-700">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-sky-700 dark:text-sky-300">
                     Freelance Experience Level
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -330,12 +330,12 @@ export default function Signup() {
                         onClick={() => setForm({ ...form, freelanceExperience: exp.id })}
                         className={`flex items-center justify-between p-2 rounded-lg border text-left transition ${
                           form.freelanceExperience === exp.id
-                            ? 'border-sky-400/60 bg-sky-50 text-slate-900 ring-1 ring-sky-400/30'
-                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-200 hover:text-zinc-200'
+                            ? 'border-sky-400/60 bg-sky-50 text-slate-900 dark:text-[#F4F4F5] ring-1 ring-sky-400/30'
+                            : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-600 dark:text-[#C4C4CC] hover:border-slate-200 dark:border-[#38383F] hover:text-zinc-200'
                         }`}
                       >
                         <span className="text-[11px] font-bold">{exp.label}</span>
-                        <span className="text-[9px] font-medium text-slate-600">{exp.sub}</span>
+                        <span className="text-[9px] font-medium text-slate-600 dark:text-[#C4C4CC]">{exp.sub}</span>
                       </button>
                     ))}
                   </div>
@@ -343,7 +343,7 @@ export default function Signup() {
               )}
 
               <div className="space-y-1.5">
-                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Password</p>
+                  <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Password</p>
                   <input
                     type="password"
                     required
@@ -351,7 +351,7 @@ export default function Signup() {
                     placeholder="8+ characters"
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50"
+                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619]"
                   />
               </div>
 
@@ -364,18 +364,18 @@ export default function Signup() {
               </button>
             </form>
 
-            <div className="mt-10 pt-8 border-t border-slate-200 text-center">
-              <p className="text-sm font-medium text-slate-600">
+            <div className="mt-10 pt-8 border-t border-slate-200 dark:border-[#38383F] text-center">
+              <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
                 Already have a workspace?{' '}
-                <Link to="/login" className="font-black text-amber-700 hover:text-indigo-700 transition-colors">
+                <Link to="/login" className="font-black text-amber-700 dark:text-[#FCD34D] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors">
                   Sign in here
                 </Link>
               </p>
-              <p className="mt-4 text-xs font-medium text-slate-500">
+              <p className="mt-4 text-xs font-medium text-slate-500 dark:text-[#A1A1AA]">
                 By creating an account, you agree to our{' '}
-                <Link to="/terms" className="text-slate-600 hover:text-indigo-700 transition-colors">Terms</Link>
+                <Link to="/terms" className="text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors">Terms</Link>
                 {' '}and{' '}
-                <Link to="/privacy" className="text-slate-600 hover:text-indigo-700 transition-colors">Privacy Policy</Link>.
+                <Link to="/privacy" className="text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors">Privacy Policy</Link>.
               </p>
             </div>
           </div>

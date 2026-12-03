@@ -248,36 +248,36 @@ export default function CreateInvoice() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 font-sans">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#161619] text-slate-900 dark:text-[#F4F4F5] pb-20 font-sans">
       <Navbar />
 
       <main className="max-w-3xl mx-auto px-4 pt-8 sm:pt-12">
         {/* SUCCESS CARD (Shown immediately when invoice is created - NO CONFUSING REDIRECT) */}
         {createdInvoice ? (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-emerald-100 text-center animate-fade-in">
+          <div className="bg-white dark:bg-[#1A1A1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-emerald-100 text-center animate-fade-in">
             <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-black">
               ✓
             </div>
 
-            <span className="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-black uppercase tracking-wider rounded-full mb-3 border border-emerald-200">
+            <span className="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 dark:text-[#6EE7B7] text-xs font-black uppercase tracking-wider rounded-full mb-3 border border-emerald-200">
               Invoice #{createdInvoice.invoiceNumber} Ready!
             </span>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F4F4F5] mb-2">
               Invoice Created Successfully
             </h1>
 
-            <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
-              Total <strong className="text-slate-900 font-bold">{currency} {total.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong> for <strong className="text-slate-900 font-bold">{clientName}</strong>. Your client can scan the UPI QR code or pay via bank transfer.
+            <p className="text-sm text-slate-600 dark:text-[#C4C4CC] max-w-md mx-auto mb-6">
+              Total <strong className="text-slate-900 dark:text-[#F4F4F5] font-bold">{currency} {total.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong> for <strong className="text-slate-900 dark:text-[#F4F4F5] font-bold">{clientName}</strong>. Your client can scan the UPI QR code or pay via bank transfer.
             </p>
 
             {/* Link Box */}
-            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-6 flex flex-col sm:flex-row items-center gap-3">
+            <div className="bg-slate-50 dark:bg-[#161619] rounded-2xl p-4 border border-slate-200 dark:border-[#38383F] mb-6 flex flex-col sm:flex-row items-center gap-3">
               <input
                 type="text"
                 readOnly
                 value={publicPayUrl}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 font-mono select-all focus:outline-none"
+                className="w-full bg-white dark:bg-[#1A1A1E] border border-slate-200 dark:border-[#38383F] rounded-xl px-4 py-2.5 text-xs text-slate-700 dark:text-[#C4C4CC] font-mono select-all focus:outline-none"
               />
               <button
                 type="button"
@@ -323,7 +323,7 @@ export default function CreateInvoice() {
                 setItems([{ name: '', price: '' }]);
                 setAiPrompt('');
               }}
-              className="text-xs font-bold text-slate-500 hover:text-slate-800 uppercase tracking-widest"
+              className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA] hover:text-slate-800 dark:text-[#F4F4F5] uppercase tracking-widest"
             >
               + Create Another Invoice
             </button>
@@ -334,10 +334,10 @@ export default function CreateInvoice() {
             {/* Title & Document Mode Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+                <h1 className="text-3xl font-black text-slate-900 dark:text-[#F4F4F5] tracking-tight">
                   {docType === 'proposal' ? 'Create Proposal / Quote' : 'Create Invoice'}
                 </h1>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-slate-500 dark:text-[#A1A1AA] mt-1">
                   {docType === 'proposal'
                     ? 'Send professional proposals with project scope. Clients review and accept with 1 click.'
                     : 'Clients scan your UPI QR to pay directly into your bank account. Zero platform cut.'}
@@ -347,7 +347,7 @@ export default function CreateInvoice() {
               <button
                 type="button"
                 onClick={() => navigate('/proposal-writer')}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:text-indigo-700 hover:border-indigo-300 transition shadow-sm self-start sm:self-auto"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] text-xs font-bold text-slate-700 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] hover:border-indigo-300 transition shadow-sm self-start sm:self-auto"
               >
                 📝 Need a proposal? Open AI Proposal Writer →
               </button>
@@ -357,9 +357,9 @@ export default function CreateInvoice() {
             <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-200/80 rounded-2xl p-5 shadow-sm">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-base">✨</span>
-                <h3 className="text-sm font-bold text-slate-900">Let AI Write the Invoice (Optional)</h3>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F4F4F5]">Let AI Write the Invoice (Optional)</h3>
               </div>
-              <p className="text-xs text-slate-600 mb-3">
+              <p className="text-xs text-slate-600 dark:text-[#C4C4CC] mb-3">
                 Just type what you did in simple words. AI will automatically fill in client name, price, and dates for you!
               </p>
               <form onSubmit={handleAiAutoFill} className="flex flex-col sm:flex-row gap-2.5">
@@ -368,12 +368,12 @@ export default function CreateInvoice() {
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder="e.g. Website design for Rahul, ₹15,000, due in 7 days"
-                  className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="flex-1 bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
                 <button
                   type="submit"
                   disabled={aiLoading}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shrink-0 active:scale-95 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 dark:text-[#F4F4F5] font-black text-xs uppercase tracking-wider rounded-xl transition-all shrink-0 active:scale-95 disabled:opacity-50"
                 >
                   {aiLoading ? 'Auto-Filling...' : '🪄 Auto-Fill'}
                 </button>
@@ -381,13 +381,13 @@ export default function CreateInvoice() {
             </div>
 
             {/* FORM CARD */}
-            <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <form onSubmit={handleSubmit} className="bg-white dark:bg-[#1A1A1E] rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-[#38383F] space-y-6">
               {/* Section 1: Client Details */}
               <div>
-                <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 mb-4">1. Client Details</h3>
+                <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC] mb-4">1. Client Details</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1.5">
                       Client Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -396,11 +396,11 @@ export default function CreateInvoice() {
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1.5">
                       Client Email
                     </label>
                     <input
@@ -408,12 +408,12 @@ export default function CreateInvoice() {
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="e.g. rahul@example.com"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900"
                     />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-bold text-slate-700">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
                         Client WhatsApp (Optional)
                       </label>
                       <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -425,7 +425,7 @@ export default function CreateInvoice() {
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="e.g. 9876543210"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -434,11 +434,11 @@ export default function CreateInvoice() {
               {/* Section 2: Items / Services Billed */}
               <div className="pt-4 border-t border-slate-100">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-600">2. Service & Pricing</h3>
+                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">2. Service & Pricing</h3>
                   <button
                     type="button"
                     onClick={addItem}
-                    className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+                    className="text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-[#6EE7B7] flex items-center gap-1"
                   >
                     + Add Another Item
                   </button>
@@ -453,11 +453,11 @@ export default function CreateInvoice() {
                         value={item.name}
                         onChange={(e) => handleItemChange(index, 'name', e.target.value)}
                         placeholder="Service name (e.g. Social Media Management, Logo Design)"
-                        className="flex-1 min-w-0 bg-white sm:bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900 font-medium"
+                        className="flex-1 min-w-0 bg-white dark:bg-[#1A1A1E] sm:bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900 font-medium"
                       />
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 sm:w-44 flex rounded-xl border border-slate-300 bg-white sm:bg-slate-50 focus-within:ring-2 focus-within:ring-slate-900 focus-within:bg-white overflow-hidden shrink-0">
-                          <span className="px-3 py-2.5 bg-slate-100 border-r border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 min-w-[44px]">
+                        <div className="flex-1 sm:w-44 flex rounded-xl border border-slate-300 dark:border-[#71717A] bg-white dark:bg-[#1A1A1E] sm:bg-slate-50 dark:bg-[#161619] focus-within:ring-2 focus-within:ring-slate-900 focus-within:bg-white dark:bg-[#1A1A1E] overflow-hidden shrink-0">
+                          <span className="px-3 py-2.5 bg-slate-100 dark:bg-[#242429] border-r border-slate-200 dark:border-[#38383F] text-slate-700 dark:text-[#C4C4CC] text-xs font-bold flex items-center justify-center shrink-0 min-w-[44px]">
                             {currency === 'INR' ? '₹' : currency}
                           </span>
                           <input
@@ -468,14 +468,14 @@ export default function CreateInvoice() {
                             value={item.price}
                             onChange={(e) => handleItemChange(index, 'price', e.target.value)}
                             placeholder="0"
-                            className="w-full bg-transparent px-3 py-2.5 text-sm text-slate-900 focus:outline-none font-bold"
+                            className="w-full bg-transparent px-3 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none font-bold"
                           />
                         </div>
                         {items.length > 1 && (
                           <button
                             type="button"
                             onClick={() => removeItem(index)}
-                            className="text-slate-600 hover:text-rose-500 p-2 text-lg leading-none shrink-0"
+                            className="text-slate-600 dark:text-[#C4C4CC] hover:text-rose-500 p-2 text-lg leading-none shrink-0"
                             title="Remove item"
                           >
                             ✕
@@ -489,12 +489,12 @@ export default function CreateInvoice() {
 
               {/* Section 3: Payment & Due Date */}
               <div className="pt-4 border-t border-slate-100">
-                <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 mb-4">3. Payout & Due Date</h3>
+                <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC] mb-4">3. Payout & Due Date</h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   {/* Your UPI ID */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1">
                       Your UPI ID for Collection <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -503,7 +503,7 @@ export default function CreateInvoice() {
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
                       placeholder="e.g. yourname@okhdfcbank or 9876543210@paytm"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-bold focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900 font-mono"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] font-bold focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900 font-mono"
                     />
                     <p className="text-[11px] text-emerald-600 font-medium mt-1">
                       ✓ Clients scan the invoice QR to pay directly into this UPI ID.
@@ -512,14 +512,14 @@ export default function CreateInvoice() {
 
                   {/* Currency */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Currency</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1">Currency</label>
                     <select
                       value={currency}
                       onChange={(e) => setCurrency(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-bold focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-sm transition"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] font-bold focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-sm transition"
                     >
                       {currencyOptions.map((opt) => (
-                        <option key={opt.code} value={opt.code} className="text-slate-900 bg-white">
+                        <option key={opt.code} value={opt.code} className="text-slate-900 dark:text-[#F4F4F5] bg-white dark:bg-[#1A1A1E]">
                           {opt.label}
                         </option>
                       ))}
@@ -529,41 +529,41 @@ export default function CreateInvoice() {
 
                 {/* Due Date & Quick Buttons */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Payment Due Date</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1.5">Payment Due Date</label>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                     <input
                       type="date"
                       required
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="w-full sm:w-auto bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900 font-bold"
+                      className="w-full sm:w-auto bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900 font-bold"
                     />
                     <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => setQuickDueDays(0)}
-                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all text-center"
+                        className="px-3.5 py-2 bg-slate-100 dark:bg-[#242429] hover:bg-slate-200 text-slate-700 dark:text-[#C4C4CC] rounded-lg text-xs font-bold transition-all text-center"
                       >
                         Due Today
                       </button>
                       <button
                         type="button"
                         onClick={() => setQuickDueDays(7)}
-                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all text-center"
+                        className="px-3.5 py-2 bg-slate-100 dark:bg-[#242429] hover:bg-slate-200 text-slate-700 dark:text-[#C4C4CC] rounded-lg text-xs font-bold transition-all text-center"
                       >
                         In 7 Days
                       </button>
                       <button
                         type="button"
                         onClick={() => setQuickDueDays(15)}
-                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all text-center"
+                        className="px-3.5 py-2 bg-slate-100 dark:bg-[#242429] hover:bg-slate-200 text-slate-700 dark:text-[#C4C4CC] rounded-lg text-xs font-bold transition-all text-center"
                       >
                         In 15 Days
                       </button>
                       <button
                         type="button"
                         onClick={() => setQuickDueDays(30)}
-                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all text-center"
+                        className="px-3.5 py-2 bg-slate-100 dark:bg-[#242429] hover:bg-slate-200 text-slate-700 dark:text-[#C4C4CC] rounded-lg text-xs font-bold transition-all text-center"
                       >
                         In 30 Days
                       </button>
@@ -578,7 +578,7 @@ export default function CreateInvoice() {
                   <button
                     type="button"
                     onClick={() => setShowTax(!showTax)}
-                    className="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1.5"
+                    className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA] hover:text-slate-800 dark:text-[#F4F4F5] flex items-center gap-1.5"
                   >
                     <span>{showTax ? '▼' : '▶'}</span>
                     <span>{showTax ? 'Hide GST / Tax' : '+ Add GST / Tax (Optional)'}</span>
@@ -587,15 +587,15 @@ export default function CreateInvoice() {
                   <button
                     type="button"
                     onClick={() => setNotes(notes ? '' : 'Payment via UPI or Bank Transfer. Thank you for your business!')}
-                    className="text-xs font-bold text-slate-500 hover:text-slate-800"
+                    className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA] hover:text-slate-800 dark:text-[#F4F4F5]"
                   >
                     {notes ? 'Clear Notes' : '+ Add Notes (Optional)'}
                   </button>
                 </div>
 
                 {showTax && (
-                  <div className="mt-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 max-w-xs">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">GST Rate (%)</label>
+                  <div className="mt-4 p-4 bg-slate-50 dark:bg-[#161619] rounded-2xl border border-slate-200 dark:border-[#38383F] max-w-xs">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1">GST Rate (%)</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="number"
@@ -604,22 +604,22 @@ export default function CreateInvoice() {
                         value={gstRate}
                         onChange={(e) => setGstRate(e.target.value)}
                         placeholder="18"
-                        className="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-bold focus:outline-none"
+                        className="w-24 bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-[#F4F4F5] font-bold focus:outline-none"
                       />
-                      <span className="text-xs text-slate-500 font-medium">% (splits into CGST + SGST)</span>
+                      <span className="text-xs text-slate-500 dark:text-[#A1A1AA] font-medium">% (splits into CGST + SGST)</span>
                     </div>
                   </div>
                 )}
 
                 {notes !== '' && (
                   <div className="mt-4">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Invoice Notes / Bank Details</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1">Invoice Notes / Bank Details</label>
                     <textarea
                       rows="2"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="e.g. Bank: HDFC, A/C: 1234567890, IFSC: HDFC0001234"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-slate-900"
+                      className="w-full bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:bg-white dark:bg-[#1A1A1E] focus:ring-2 focus:ring-slate-900"
                     />
                   </div>
                 )}
@@ -634,9 +634,9 @@ export default function CreateInvoice() {
                         type="checkbox"
                         checked={isRecurring}
                         onChange={(e) => setIsRecurring(e.target.checked)}
-                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4"
+                        className="rounded border-slate-300 dark:border-[#71717A] text-indigo-600 focus:ring-indigo-500 h-4 w-4"
                       />
-                      <span className="text-xs font-bold text-slate-700">🔄 Make this a Recurring Retainer Schedule</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">🔄 Make this a Recurring Retainer Schedule</span>
                     </label>
                   </div>
                   {isRecurring && (
@@ -645,7 +645,7 @@ export default function CreateInvoice() {
                       <select
                         value={recurringFrequency}
                         onChange={(e) => setRecurringFrequency(e.target.value)}
-                        className="bg-white border border-indigo-200 rounded-xl px-3 py-1.5 font-bold text-slate-900 focus:outline-none"
+                        className="bg-white dark:bg-[#1A1A1E] border border-indigo-200 rounded-xl px-3 py-1.5 font-bold text-slate-900 dark:text-[#F4F4F5] focus:outline-none"
                       >
                         <option value="weekly">Weekly</option>
                         <option value="biweekly">Every 2 Weeks (Bi-weekly)</option>
@@ -659,14 +659,14 @@ export default function CreateInvoice() {
               )}
 
               {/* Total & Submit Button */}
-              <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="pt-6 border-t border-slate-200 dark:border-[#38383F] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-slate-600 font-bold">Total Amount</p>
-                  <p className="text-2xl sm:text-3xl font-black text-slate-900">
+                  <p className="text-xs uppercase tracking-wider text-slate-600 dark:text-[#C4C4CC] font-bold">Total Amount</p>
+                  <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">
                     {currency === 'INR' ? '₹' : currency} {total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </p>
                   {taxAmount > 0 && (
-                    <p className="text-[11px] text-slate-500">Includes {taxAmount.toLocaleString('en-IN', { minimumFractionDigits: 2 })} GST</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#A1A1AA]">Includes {taxAmount.toLocaleString('en-IN', { minimumFractionDigits: 2 })} GST</p>
                   )}
                 </div>
 

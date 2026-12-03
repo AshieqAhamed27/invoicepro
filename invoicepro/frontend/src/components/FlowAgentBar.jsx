@@ -444,7 +444,7 @@ export default function FlowAgentBar({
               e.preventDefault();
               handleExecuteCommand(input, { isVoiceInput: false });
             }}
-            className="mt-3.5 flex items-center rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white p-1.5 focus-within:border-indigo-500 dark:focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-indigo-500/15 dark:focus-within:ring-cyan-500/25 transition shadow-inner"
+            className="mt-3.5 flex items-center rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white dark:bg-[#1A1A1E] p-1.5 focus-within:border-indigo-500 dark:focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-indigo-500/15 dark:focus-within:ring-cyan-500/25 transition shadow-inner"
           >
             <span className="pl-3 pr-1 text-indigo-500 dark:text-cyan-400 shrink-0 text-sm">
               ⚡
@@ -466,7 +466,7 @@ export default function FlowAgentBar({
                   className={`flex h-9 w-9 items-center justify-center rounded-xl transition active:scale-95 ${
                     isListening
                       ? 'bg-red-500 text-white shadow-md shadow-red-500/30 animate-pulse'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-300 hover:bg-slate-200/60 dark:hover:bg-slate-100'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-300 hover:bg-slate-200/60 dark:hover:bg-slate-100 dark:bg-[#242429]'
                   }`}
                   title={isListening ? 'Listening... tap to stop' : 'Speak a command'}
                   aria-label="Toggle voice"
@@ -506,7 +506,7 @@ export default function FlowAgentBar({
                 key={idx}
                 type="button"
                 onClick={() => handleExecuteCommand(chip.cmd, { isVoiceInput: false })}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/40 px-3 py-1 font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:border-indigo-200 dark:hover:bg-indigo-50 hover:text-indigo-700 dark:hover:text-cyan-200 transition shrink-0 whitespace-nowrap"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/40 px-3 py-1 font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:border-indigo-200 dark:hover:bg-indigo-50 hover:text-indigo-700 dark:text-[#C7D2FE] dark:hover:text-cyan-200 transition shrink-0 whitespace-nowrap"
               >
                 {chip.label}
               </button>
@@ -523,7 +523,7 @@ export default function FlowAgentBar({
               <button
                 type="button"
                 onClick={() => setErrorMsg('')}
-                className="text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-indigo-700 p-1 text-xs transition"
+                className="text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-indigo-700 dark:text-[#C7D2FE] p-1 text-xs transition"
               >
                 ✕
               </button>
@@ -533,14 +533,14 @@ export default function FlowAgentBar({
 
         {/* ─── 4. INTEGRATED JARVIS MISSION READOUT (Seamlessly docked inside HUD) ─── */}
         {activeTelemetry && (
-          <div className="border-t border-slate-200 bg-slate-50 p-4 sm:p-5 text-slate-900 animate-fade-in relative overflow-hidden">
+          <div className="border-t border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4 sm:p-5 text-slate-900 dark:text-[#F4F4F5] animate-fade-in relative overflow-hidden">
             {/* Subtle Cyber Grid Glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-100/60 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 text-xs">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-[#38383F] text-xs">
               <div className="flex items-center gap-2">
                 <span className="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse" />
-                <span className="text-[10px] sm:text-[11px] font-black font-mono uppercase tracking-widest text-indigo-700">
+                <span className="text-[10px] sm:text-[11px] font-black font-mono uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE]">
                   FLOW ASSISTANT // {activeTelemetry.isVoice ? 'VOICE COMMAND' : 'CONSOLE COMMAND'}
                 </span>
               </div>
@@ -555,7 +555,7 @@ export default function FlowAgentBar({
                       speakAloud(activeTelemetry.reply);
                     }
                   }}
-                  className="rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:text-indigo-700 bg-white border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5"
+                  className="rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] bg-white dark:bg-[#1A1A1E] border border-slate-200 dark:border-[#38383F] hover:bg-slate-100 dark:bg-[#242429] transition flex items-center gap-1.5"
                   title={isSpeaking ? 'Mute voice' : 'Play audio'}
                 >
                   <span>{isSpeaking ? '⏹️' : '🔊'}</span>
@@ -568,7 +568,7 @@ export default function FlowAgentBar({
                     stopSpeaking();
                     setActiveTelemetry(null);
                   }}
-                  className="rounded-lg px-2 py-1 text-[11px] font-bold text-slate-600 hover:text-indigo-700 transition hover:bg-slate-100"
+                  className="rounded-lg px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition hover:bg-slate-100 dark:bg-[#242429]"
                   title="Dismiss readout"
                 >
                   ✕
@@ -578,7 +578,7 @@ export default function FlowAgentBar({
 
             {/* Guaranteed High-Contrast Pure White Text Readout */}
             <div className="py-1">
-              <p className="text-sm sm:text-base font-medium text-slate-900 leading-relaxed tracking-wide">
+              <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-[#F4F4F5] leading-relaxed tracking-wide">
                 {activeTelemetry.reply}
               </p>
             </div>
@@ -593,7 +593,7 @@ export default function FlowAgentBar({
                 <button
                   type="button"
                   onClick={scrollToLedger}
-                  className="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-4 py-1.5 transition shadow-md active:scale-95"
+                  className="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 dark:text-[#F4F4F5] font-black text-xs px-4 py-1.5 transition shadow-md active:scale-95"
                 >
                   View in Ledger ↓
                 </button>
@@ -610,7 +610,7 @@ export default function FlowAgentBar({
                 <button
                   type="button"
                   onClick={() => onNavigate && onNavigate(activeTelemetry.action.path)}
-                  className="rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs px-4 py-1.5 transition shadow-md active:scale-95"
+                  className="rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 dark:text-[#F4F4F5] font-black text-xs px-4 py-1.5 transition shadow-md active:scale-95"
                 >
                   Launch Now →
                 </button>
@@ -623,7 +623,7 @@ export default function FlowAgentBar({
       {/* ─── 5. 🔒 100% USER PERMISSION HOLOGRAPHIC DRAFT CARD ─── */}
       {activeDraft && (
         <div className="mt-4 overflow-hidden rounded-3xl border border-indigo-300 dark:border-cyan-500/40 bg-white dark:bg-gradient-to-b dark:from-slate-900/98 dark:to-slate-950 p-4 sm:p-6 shadow-2xl backdrop-blur-2xl animate-fade-in">
-          <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-200 pb-4">
+          <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-200 dark:border-[#38383F] pb-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 dark:border-indigo-200 bg-indigo-50 dark:bg-indigo-50 px-3 py-0.5 text-xs font-black text-indigo-700 dark:text-cyan-300">
                 🔒 Ready for Your Authorization
@@ -635,7 +635,7 @@ export default function FlowAgentBar({
             <button
               type="button"
               onClick={() => setActiveDraft(null)}
-              className="rounded-full border border-slate-200 dark:border-slate-200 bg-slate-50 dark:bg-slate-100 p-2 text-slate-600 hover:text-slate-600 dark:hover:text-indigo-700 transition"
+              className="rounded-full border border-slate-200 dark:border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-slate-100 dark:bg-[#242429] p-2 text-slate-600 dark:text-[#C4C4CC] hover:text-slate-600 dark:text-[#C4C4CC] dark:hover:text-indigo-700 dark:text-[#C7D2FE] transition"
               title="Close draft"
             >
               ✕
@@ -643,18 +643,18 @@ export default function FlowAgentBar({
           </div>
 
           <div className="my-4 sm:my-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 bg-slate-50 dark:bg-slate-50 p-3.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600">Client</span>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-slate-50 dark:bg-[#161619] p-3.5">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#C4C4CC]">Client</span>
               <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white truncate">{activeDraft.clientName || 'N/A'}</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 bg-slate-50 dark:bg-slate-50 p-3.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600">Subtotal</span>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-slate-50 dark:bg-[#161619] p-3.5">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#C4C4CC]">Subtotal</span>
               <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white truncate">
                 {formatCurrency(activeDraft.totals?.subtotal || activeDraft.amount, activeDraft.currency)}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 bg-slate-50 dark:bg-slate-50 p-3.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600">GST Rate</span>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-slate-50 dark:bg-[#161619] p-3.5">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#C4C4CC]">GST Rate</span>
               <p className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400 truncate">
                 {activeDraft.totals?.taxRate > 0
                   ? `${activeDraft.totals.taxRate}% (+${formatCurrency(activeDraft.totals.tax, activeDraft.currency)})`
@@ -669,7 +669,7 @@ export default function FlowAgentBar({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-200 dark:border-[#38383F]">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               🔒 100% Permission Safe: Nothing is added to your database until you click confirm.
             </p>
@@ -677,7 +677,7 @@ export default function FlowAgentBar({
               <button
                 type="button"
                 onClick={() => setActiveDraft(null)}
-                className="w-full sm:w-auto rounded-2xl border border-slate-200 dark:border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-100 transition"
+                className="w-full sm:w-auto rounded-2xl border border-slate-200 dark:border-slate-200 dark:border-[#38383F] px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:bg-[#242429] dark:hover:bg-slate-100 dark:bg-[#242429] transition"
               >
                 Dismiss
               </button>
@@ -685,7 +685,7 @@ export default function FlowAgentBar({
                 type="button"
                 onClick={handleConfirmCreateInvoice}
                 disabled={draftActionLoading}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-900 px-6 py-2.5 text-xs font-black shadow-lg shadow-emerald-500/25 transition hover:scale-105 active:scale-95 disabled:opacity-50"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-900 dark:text-[#F4F4F5] px-6 py-2.5 text-xs font-black shadow-lg shadow-emerald-500/25 transition hover:scale-105 active:scale-95 disabled:opacity-50"
               >
                 {draftActionLoading ? 'Authorizing...' : '✅ Confirm & Create Invoice'}
               </button>
@@ -716,7 +716,7 @@ export default function FlowAgentBar({
               <button
                 type="button"
                 onClick={() => shareWhatsApp(createdInvoice)}
-                className="flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs px-4 py-2 transition shadow-md active:scale-95"
+                className="flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 dark:text-[#F4F4F5] font-black text-xs px-4 py-2 transition shadow-md active:scale-95"
               >
                 <span>📱</span>
                 <span>Send WhatsApp</span>
@@ -728,7 +728,7 @@ export default function FlowAgentBar({
                   navigator.clipboard.writeText(url);
                   alert('Public invoice link copied to clipboard!');
                 }}
-                className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-200 bg-slate-100 dark:bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-100 text-slate-700 dark:text-white font-bold text-xs px-3.5 py-2 transition"
+                className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-200 dark:border-[#38383F] bg-slate-100 dark:bg-slate-100 dark:bg-[#242429] hover:bg-slate-200 dark:hover:bg-slate-100 dark:bg-[#242429] text-slate-700 dark:text-white font-bold text-xs px-3.5 py-2 transition"
               >
                 <span>📋</span>
                 <span>Copy Link</span>

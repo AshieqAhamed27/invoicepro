@@ -36,7 +36,7 @@ export default function HowToCreateInvoiceIndia() {
     );
 
     return (
-        <div className="premium-page min-h-screen text-slate-900">
+        <div className="premium-page min-h-screen text-slate-900 dark:text-[#F4F4F5]">
             <Navbar />
 
             <main className="container-custom py-16 max-w-3xl">
@@ -45,7 +45,7 @@ export default function HowToCreateInvoiceIndia() {
                     How to Create Invoice in India (2026 Guide)
                 </h1>
 
-                <p className="mt-4 text-slate-600">
+                <p className="mt-4 text-slate-600 dark:text-[#C4C4CC]">
                     Creating a professional invoice is important for freelancers and businesses in India.
                     This guide explains how to create GST invoices and get paid faster.
                 </p>
@@ -53,35 +53,35 @@ export default function HowToCreateInvoiceIndia() {
                 <h2 className="mt-10 text-2xl font-bold">
                     1. Add Business and Client Details
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                     Include your business name, GST number, and client details clearly.
                 </p>
 
                 <h2 className="mt-10 text-2xl font-bold">
                     2. Include GST and Invoice Number
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                     Every invoice should have GST fields and a unique invoice number.
                 </p>
 
                 <h2 className="mt-10 text-2xl font-bold">
                     3. Add Payment Options
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                     Use UPI or Razorpay to collect payments easily.
                 </p>
 
                 <h2 className="mt-10 text-2xl font-bold">
                     4. Use an Invoice Tool
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                     Tools like ClientFlow AI help automate invoice creation and payment tracking.
                 </p>
                 <section className="mt-12">
                     <h2 className="text-2xl font-bold">
                         Why Use an Invoice Generator in India?
                     </h2>
-                    <p className="mt-3 text-slate-600">
+                    <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                         Using an invoice generator helps businesses and freelancers create professional invoices quickly.
                         It ensures proper GST formatting, improves payment collection, and reduces manual errors.
                     </p>
@@ -89,7 +89,7 @@ export default function HowToCreateInvoiceIndia() {
                     <h2 className="mt-10 text-2xl font-bold">
                         Benefits of ClientFlow AI
                     </h2>
-                    <p className="mt-3 text-slate-600">
+                    <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
                         ClientFlow AI allows you to create invoices, send payment links, track payments,
                         and manage recurring billing from one place. It is designed for Indian freelancers,
                         agencies, and consultants.

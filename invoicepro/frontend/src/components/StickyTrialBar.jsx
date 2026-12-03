@@ -44,13 +44,13 @@ export default function StickyTrialBar() {
         }}
       >
         <div className="min-w-0">
-          <p className="text-sm font-black text-slate-900 truncate">Start your 30-day free trial</p>
-          <p className="text-xs font-medium text-slate-600 truncate">No card required. Full access.</p>
+          <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5] truncate">Start your 30-day free trial</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-[#C4C4CC] truncate">No card required. Full access.</p>
         </div>
         <button
           type="button"
           onClick={handleClick}
-          className="shrink-0 rounded-lg bg-yellow-300 px-5 py-2.5 text-xs font-black uppercase text-slate-950 transition hover:bg-yellow-200 active:scale-[0.97]"
+          className="shrink-0 rounded-lg bg-yellow-300 px-5 py-2.5 text-xs font-black uppercase text-slate-950 dark:text-[#F4F4F5] transition hover:bg-yellow-200 active:scale-[0.97]"
         >
           Start Free
         </button>

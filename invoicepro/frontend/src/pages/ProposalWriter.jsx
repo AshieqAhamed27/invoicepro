@@ -173,19 +173,19 @@ export default function ProposalWriter() {
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1">
               <span className="h-2 w-2 rounded-full bg-sky-300" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-700">AI Proposal & RFP Writing Agent</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-700 dark:text-sky-300">AI Proposal & RFP Writing Agent</span>
             </div>
-            <h1 className="max-w-4xl text-4xl font-black leading-none tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl text-4xl font-black leading-none tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-5xl lg:text-6xl">
               Write stronger proposals and RFP responses in minutes.
             </h1>
-            <p className="mt-5 max-w-3xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-3xl text-base font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-lg">
               Turn client requirements into executive summary, scope, timeline, pricing, risks, questions, and a ready proposal draft for ClientFlow AI.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Best For</p>
-            <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">
+          <div className="rounded-3xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">Best For</p>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
               Freelancers, agencies, consultants, developers, designers, marketers, and service businesses responding to client briefs or formal RFPs.
             </p>
           </div>
@@ -194,18 +194,18 @@ export default function ProposalWriter() {
         <section className="grid gap-8">
           <div className="reveal reveal-delay-1 premium-panel p-5 sm:p-8">
             <div className="mb-8">
-              <h2 className="text-2xl font-black text-slate-900">Proposal Inputs</h2>
-              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-500">Use real client details for better output</p>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">Proposal Inputs</h2>
+              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">Use real client details for better output</p>
             </div>
 
             <div className="grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Type</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Type</span>
                   <select
                     value={form.proposalType}
                     onChange={(event) => handleChange('proposalType', event.target.value)}
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
                   >
                     <option value="Service Proposal">Service Proposal</option>
                     <option value="RFP Response">RFP Response</option>
@@ -215,11 +215,11 @@ export default function ProposalWriter() {
                 </label>
 
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Tone</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Tone</span>
                   <select
                     value={form.tone}
                     onChange={(event) => handleChange('tone', event.target.value)}
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
                   >
                     <option value="professional">Professional</option>
                     <option value="friendly">Friendly</option>
@@ -230,96 +230,96 @@ export default function ProposalWriter() {
               </div>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Client Name</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Client Name</span>
                 <input
                   value={form.clientName}
                   onChange={(event) => handleChange('clientName', event.target.value)}
                   placeholder="Acme Technologies"
-                  className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                 />
               </label>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Client Email</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Client Email</span>
                 <input
                   value={form.clientEmail}
                   onChange={(event) => handleChange('clientEmail', event.target.value)}
                   placeholder="client@example.com"
-                  className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                 />
               </label>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Industry</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Industry</span>
                   <input
                     value={form.clientIndustry}
                     onChange={(event) => handleChange('clientIndustry', event.target.value)}
                     placeholder="Healthcare, coaching, SaaS..."
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                   />
                 </label>
 
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Project Title</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Project Title</span>
                   <input
                     value={form.projectTitle}
                     onChange={(event) => handleChange('projectTitle', event.target.value)}
                     placeholder="Website redesign project"
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                   />
                 </label>
               </div>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Services</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Services</span>
                 <input
                   value={form.services}
                   onChange={(event) => handleChange('services', event.target.value)}
                   placeholder="Discovery, design, development, payment setup..."
-                  className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                 />
               </label>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Client Goal</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Client Goal</span>
                 <input
                   value={form.goals}
                   onChange={(event) => handleChange('goals', event.target.value)}
                   placeholder="More enquiries, better conversion, faster payment..."
-                  className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                 />
               </label>
 
               <div className="grid gap-5 sm:grid-cols-3">
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Timeline</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Timeline</span>
                   <input
                     value={form.timeline}
                     onChange={(event) => handleChange('timeline', event.target.value)}
                     placeholder="3 weeks"
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                   />
                 </label>
 
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Budget</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Budget</span>
                   <input
                     type="number"
                     min="0"
                     value={form.budget}
                     onChange={(event) => handleChange('budget', event.target.value)}
                     placeholder="25000"
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-bold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition"
                   />
                 </label>
 
                 <label className="grid gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Currency</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Currency</span>
                   <select
                     value={form.currency}
                     onChange={(event) => handleChange('currency', event.target.value)}
-                    className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
+                    className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] px-4 py-3 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition cursor-pointer"
                   >
                     {currencyOptions.map((curr) => <option key={curr} value={curr}>{curr}</option>)}
                   </select>
@@ -327,29 +327,29 @@ export default function ProposalWriter() {
               </div>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Project Brief</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Project Brief</span>
                 <textarea
                   value={form.projectBrief}
                   onChange={(event) => handleChange('projectBrief', event.target.value)}
                   placeholder="Describe what the client asked for, pain points, preferred approach, deadlines..."
                   rows="4"
-                  className="w-full rounded-xl bg-white border border-slate-300 p-4 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 min-h-[120px] resize-none transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] p-4 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 min-h-[120px] resize-none transition"
                 />
               </label>
 
               <label className="grid gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Paste RFP Text (Optional)</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Paste RFP Text (Optional)</span>
                 <textarea
                   value={form.rfpText}
                   onChange={(event) => handleChange('rfpText', event.target.value)}
                   placeholder="Paste RFP requirements, evaluation criteria, scope, or client email..."
                   rows="5"
-                  className="w-full rounded-xl bg-white border border-slate-300 p-4 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 min-h-[140px] resize-none transition"
+                  className="w-full rounded-xl bg-white dark:bg-[#1A1A1E] border border-slate-300 dark:border-[#71717A] p-4 text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 min-h-[140px] resize-none transition"
                 />
               </label>
 
               {error && (
-                <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-700">
+                <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-700 dark:text-[#FCA5A5]">
                   {error}
                 </div>
               )}
@@ -368,9 +368,9 @@ export default function ProposalWriter() {
           <div className="reveal reveal-delay-2 space-y-8">
             {!proposal ? (
               <div className="premium-panel p-8 text-center sm:p-12">
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">No Proposal Yet</p>
-                <h2 className="mt-3 text-3xl font-black text-slate-900">Fill the inputs and generate a client-ready proposal.</h2>
-                <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-600">
+                <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">No Proposal Yet</p>
+                <h2 className="mt-3 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">Fill the inputs and generate a client-ready proposal.</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                   The output will include proposal sections, RFP response structure, pricing, questions, follow-up text, and a ready proposal draft.
                 </p>
               </div>
@@ -379,23 +379,23 @@ export default function ProposalWriter() {
                 <section className="premium-panel p-5 sm:p-8">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-sky-700">{proposal.proposalType}</p>
-                      <h2 className="mt-2 text-3xl font-black text-slate-900">{proposal.title}</h2>
-                      <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{proposal.executiveSummary}</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-sky-700 dark:text-sky-300">{proposal.proposalType}</p>
+                      <h2 className="mt-2 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{proposal.title}</h2>
+                      <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.executiveSummary}</p>
                     </div>
 
                     <div className="grid shrink-0 gap-3 sm:grid-cols-2 lg:w-64 lg:grid-cols-1">
                       <button
                         type="button"
                         onClick={createProposalDraft}
-                        className="rounded-2xl bg-white px-5 py-4 text-xs font-black uppercase tracking-widest text-black hover:bg-yellow-200"
+                        className="rounded-2xl bg-white dark:bg-[#1A1A1E] px-5 py-4 text-xs font-black uppercase tracking-widest text-black hover:bg-yellow-200"
                       >
                         Create Proposal
                       </button>
                       <button
                         type="button"
                         onClick={() => copyText('full-proposal', sectionText(proposal))}
-                        className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-xs font-black uppercase tracking-widest text-slate-900 hover:bg-slate-100"
+                        className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-5 py-4 text-xs font-black uppercase tracking-widest text-slate-900 dark:text-[#F4F4F5] hover:bg-slate-100 dark:bg-[#242429]"
                       >
                         {copied === 'full-proposal' ? 'Copied' : 'Copy All'}
                       </button>
@@ -405,22 +405,22 @@ export default function ProposalWriter() {
 
                 <section className="grid gap-5 lg:grid-cols-2">
                   <article className="premium-panel p-5 sm:p-8">
-                    <h3 className="text-xl font-black text-slate-900">Problem</h3>
-                    <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600">{proposal.problemStatement}</p>
+                    <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Problem</h3>
+                    <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.problemStatement}</p>
                   </article>
                   <article className="premium-panel p-5 sm:p-8">
-                    <h3 className="text-xl font-black text-slate-900">Solution</h3>
-                    <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600">{proposal.proposedSolution}</p>
+                    <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Solution</h3>
+                    <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.proposedSolution}</p>
                   </article>
                 </section>
 
                 <section className="premium-panel p-5 sm:p-8">
-                  <h3 className="text-xl font-black text-slate-900">Scope of Work</h3>
+                  <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Scope of Work</h3>
                   <div className="mt-5 grid gap-4 lg:grid-cols-2">
                     {(proposal.scopeItems || []).map((item) => (
-                      <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                        <p className="text-sm font-black text-slate-900">{item.title}</p>
-                        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">{item.detail}</p>
+                      <div key={item.title} className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+                        <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{item.title}</p>
+                        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{item.detail}</p>
                       </div>
                     ))}
                   </div>
@@ -428,14 +428,14 @@ export default function ProposalWriter() {
 
                 <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
                   <div className="premium-panel p-5 sm:p-8">
-                    <h3 className="text-xl font-black text-slate-900">Timeline</h3>
-                    <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50">
+                    <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Timeline</h3>
+                    <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619]">
                       {(proposal.timeline || []).map((item) => (
                         <div key={`${item.phase}-${item.duration}`} className="grid gap-2 p-5 sm:grid-cols-[7rem_minmax(0,1fr)]">
                           <p className="text-[10px] font-black uppercase tracking-widest text-purple-300">{item.phase}</p>
                           <div>
-                            <p className="text-sm font-black text-slate-900">{item.duration}</p>
-                            <p className="mt-1 text-sm font-medium leading-relaxed text-slate-600">{item.work}</p>
+                            <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{item.duration}</p>
+                            <p className="mt-1 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{item.work}</p>
                           </div>
                         </div>
                       ))}
@@ -443,19 +443,19 @@ export default function ProposalWriter() {
                   </div>
 
                   <div className="premium-panel p-5 sm:p-8">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Pricing</p>
-                    <p className="mt-3 text-4xl font-black text-slate-900">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">Pricing</p>
+                    <p className="mt-3 text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">
                       {formatMoney(proposal.pricing?.total, proposal.pricing?.currency)}
                     </p>
                     <div className="mt-5 grid gap-3">
                       {(proposal.pricing?.breakdown || []).map((item) => (
-                        <div key={item.label} className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                          <span className="text-xs font-bold text-slate-600">{item.label}</span>
-                          <span className="text-sm font-black text-slate-900">{formatMoney(item.amount, proposal.pricing?.currency)}</span>
+                        <div key={item.label} className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-4 py-3">
+                          <span className="text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{item.label}</span>
+                          <span className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{formatMoney(item.amount, proposal.pricing?.currency)}</span>
                         </div>
                       ))}
                     </div>
-                    <p className="mt-5 text-xs font-medium leading-relaxed text-slate-600">{proposal.pricing?.paymentTerms}</p>
+                    <p className="mt-5 text-xs font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.pricing?.paymentTerms}</p>
                   </div>
                 </section>
 
@@ -466,10 +466,10 @@ export default function ProposalWriter() {
                     { title: 'Discovery Questions', items: proposal.discoveryQuestions || [] }
                   ].map((group) => (
                     <article key={group.title} className="premium-panel p-5 sm:p-8">
-                      <h3 className="text-lg font-black text-slate-900">{group.title}</h3>
+                      <h3 className="text-lg font-black text-slate-900 dark:text-[#F4F4F5]">{group.title}</h3>
                       <div className="mt-5 grid gap-3">
                         {group.items.map((item) => (
-                          <div key={item} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium leading-relaxed text-slate-600">
+                          <div key={item} className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                             {item}
                           </div>
                         ))}
@@ -479,12 +479,12 @@ export default function ProposalWriter() {
                 </section>
 
                 <section className="premium-panel p-5 sm:p-8">
-                  <h3 className="text-xl font-black text-slate-900">Risks and Mitigation</h3>
+                  <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Risks and Mitigation</h3>
                   <div className="mt-5 grid gap-4 lg:grid-cols-2">
                     {(proposal.risks || []).map((item) => (
-                      <div key={item.risk} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                        <p className="text-sm font-black text-amber-700">{item.risk}</p>
-                        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">{item.mitigation}</p>
+                      <div key={item.risk} className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+                        <p className="text-sm font-black text-amber-700 dark:text-[#FCD34D]">{item.risk}</p>
+                        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{item.mitigation}</p>
                       </div>
                     ))}
                   </div>
@@ -493,30 +493,30 @@ export default function ProposalWriter() {
                 <section className="grid gap-5 lg:grid-cols-2">
                   <article className="premium-panel p-5 sm:p-8">
                     <div className="mb-4 flex items-center justify-between gap-4">
-                      <h3 className="text-xl font-black text-slate-900">Closing Message</h3>
+                      <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Closing Message</h3>
                       <button
                         type="button"
                         onClick={() => copyText('closing', proposal.closingMessage)}
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-700 hover:bg-slate-100"
+                        className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-700 dark:text-[#C4C4CC] hover:bg-slate-100 dark:bg-[#242429]"
                       >
                         {copied === 'closing' ? 'Copied' : 'Copy'}
                       </button>
                     </div>
-                    <p className="text-sm font-medium leading-relaxed text-slate-600">{proposal.closingMessage}</p>
+                    <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.closingMessage}</p>
                   </article>
 
                   <article className="premium-panel p-5 sm:p-8">
                     <div className="mb-4 flex items-center justify-between gap-4">
-                      <h3 className="text-xl font-black text-slate-900">Follow-up Message</h3>
+                      <h3 className="text-xl font-black text-slate-900 dark:text-[#F4F4F5]">Follow-up Message</h3>
                       <button
                         type="button"
                         onClick={() => copyText('follow-up', proposal.followUpMessage)}
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-700 hover:bg-slate-100"
+                        className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-700 dark:text-[#C4C4CC] hover:bg-slate-100 dark:bg-[#242429]"
                       >
                         {copied === 'follow-up' ? 'Copied' : 'Copy'}
                       </button>
                     </div>
-                    <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-slate-600">{proposal.followUpMessage}</p>
+                    <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{proposal.followUpMessage}</p>
                   </article>
                 </section>
               </>

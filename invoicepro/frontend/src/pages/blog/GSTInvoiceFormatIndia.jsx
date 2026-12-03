@@ -36,7 +36,7 @@ export default function GSTInvoiceFormatIndia() {
   );
 
   return (
-    <div className="premium-page min-h-screen text-slate-900">
+    <div className="premium-page min-h-screen text-slate-900 dark:text-[#F4F4F5]">
       <Navbar />
 
       <main className="container-custom py-16 max-w-3xl">
@@ -45,7 +45,7 @@ export default function GSTInvoiceFormatIndia() {
           GST Invoice Format for Freelancers in India (2026)
         </h1>
 
-        <p className="mt-4 text-slate-600">
+        <p className="mt-4 text-slate-600 dark:text-[#C4C4CC]">
           If you're a freelancer in India, creating a GST-compliant invoice is important.
           This guide explains the correct invoice format and required fields.
         </p>
@@ -53,7 +53,7 @@ export default function GSTInvoiceFormatIndia() {
         <h2 className="mt-10 text-2xl font-bold">
           Required Fields in GST Invoice
         </h2>
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
           A GST invoice must include invoice number, date, supplier details,
           GSTIN, client details, item description, tax breakdown, and total amount.
         </p>
@@ -61,14 +61,14 @@ export default function GSTInvoiceFormatIndia() {
         <h2 className="mt-10 text-2xl font-bold">
           GST Invoice Example
         </h2>
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
           A typical invoice includes line items, CGST and SGST or IGST, and total payable amount.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold">
           How to Create GST Invoice Easily
         </h2>
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
           Instead of manual work, you can use tools like ClientFlow AI to generate GST invoices
           and send payment links instantly.
         </p>
@@ -76,7 +76,7 @@ export default function GSTInvoiceFormatIndia() {
         <h2 className="mt-10 text-2xl font-bold">
           Accept Payments via UPI or Razorpay
         </h2>
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-slate-600 dark:text-[#C4C4CC]">
           After creating invoice, share link and collect payments using UPI apps or Razorpay checkout.
         </p>
 

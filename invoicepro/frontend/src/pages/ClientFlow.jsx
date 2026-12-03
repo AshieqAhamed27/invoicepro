@@ -384,7 +384,7 @@ export default function ClientFlow() {
             <button
               type="button"
               onClick={() => navigate('/settings')}
-              className="px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white font-bold text-xs uppercase tracking-wider transition"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:text-[#F4F4F5] dark:hover:text-white font-bold text-xs uppercase tracking-wider transition"
             >
               ⚙️ Settings
             </button>
@@ -444,7 +444,7 @@ export default function ClientFlow() {
                     setChecklistDismissed(next);
                     localStorage.setItem(`cf_checklist_dismissed_${getAccountKey()}`, String(next));
                   }}
-                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-white underline ml-2 transition"
+                  className="text-[11px] font-bold text-slate-500 dark:text-[#A1A1AA] hover:text-slate-800 dark:text-zinc-400 dark:hover:text-white underline ml-2 transition"
                 >
                   {checklistDismissed ? 'Show Checklist' : 'Dismiss'}
                 </button>
@@ -539,7 +539,7 @@ export default function ClientFlow() {
                       <button
                         type="button"
                         onClick={() => navigate('/settings')}
-                        className="text-[11px] font-bold text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-white"
+                        className="text-[11px] font-bold text-slate-500 dark:text-[#A1A1AA] hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-white"
                       >
                         Or configure Bank / IFSC in Settings ➔
                       </button>
@@ -612,7 +612,7 @@ export default function ClientFlow() {
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
                       : counts.invoices > 0
                       ? 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300 animate-pulse'
-                      : 'bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-400'
+                      : 'bg-slate-200 text-slate-700 dark:text-[#C4C4CC] dark:bg-zinc-800 dark:text-zinc-400'
                   }`}>
                     {Boolean(counts.invoices > 0 && invoiceShared) ? 'Step 3: Done ✓' : counts.invoices > 0 ? 'Step 3: Ready to Send!' : 'Step 3: Locked'}
                   </span>
@@ -639,7 +639,7 @@ export default function ClientFlow() {
                         <button
                           type="button"
                           onClick={() => sendInvoiceWhatsAppChaser(recentInvoices[0])}
-                          className="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm"
+                          className="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 dark:text-[#F4F4F5] font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm"
                           title="Open WhatsApp with polite note & payment link"
                         >
                           <span>📱 WhatsApp</span>
@@ -682,7 +682,7 @@ export default function ClientFlow() {
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] sm:text-xs">
               <span className="text-emerald-700 dark:text-emerald-400 font-bold truncate">{counts.paidInvoices} paid</span>
-              <button onClick={() => navigate('/create-invoice')} className="text-slate-500 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white transition font-medium shrink-0 ml-1">Invoices →</button>
+              <button onClick={() => navigate('/create-invoice')} className="text-slate-500 dark:text-[#A1A1AA] hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white transition font-medium shrink-0 ml-1">Invoices →</button>
             </div>
           </div>
 
@@ -724,7 +724,7 @@ export default function ClientFlow() {
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] sm:text-xs">
               <span className="text-indigo-700 dark:text-indigo-300 font-bold truncate">{counts.acceptedProposals} won</span>
-              <button onClick={() => navigate('/proposal-writer')} className="text-slate-500 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white transition font-medium shrink-0 ml-1">Draft →</button>
+              <button onClick={() => navigate('/proposal-writer')} className="text-slate-500 dark:text-[#A1A1AA] hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white transition font-medium shrink-0 ml-1">Draft →</button>
             </div>
           </div>
 
@@ -782,7 +782,7 @@ export default function ClientFlow() {
             </div>
           ) : (
             <>
-              <div className="text-[11px] font-bold text-slate-500 sm:hidden mb-2">
+              <div className="text-[11px] font-bold text-slate-500 dark:text-[#A1A1AA] sm:hidden mb-2">
                 ← Swipe table sideways to view actions →
               </div>
               <div className="overflow-x-auto">
@@ -813,7 +813,7 @@ export default function ClientFlow() {
                           <td className="py-3.5 px-3 font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
                             #{inv.invoiceNumber || 'INV'}
                             {isHighlighted && (
-                              <span className="ml-2 inline-flex items-center gap-1 rounded-md bg-amber-500 text-slate-950 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider">
+                              <span className="ml-2 inline-flex items-center gap-1 rounded-md bg-amber-500 text-slate-950 dark:text-[#F4F4F5] px-2 py-0.5 text-[9px] font-black uppercase tracking-wider">
                                 ⚡ Follow Up
                               </span>
                             )}
@@ -837,7 +837,7 @@ export default function ClientFlow() {
                             <button
                               type="button"
                               onClick={() => copyInvoicePublicLink(inv)}
-                              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 text-[11px] font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white transition"
+                              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 text-[11px] font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:text-[#F4F4F5] dark:hover:text-white transition"
                               title="Copy public link to share with client"
                             >
                               {copiedInvoiceId === inv._id ? 'Copied! ✓' : 'Copy Link 🔗'}
@@ -847,7 +847,7 @@ export default function ClientFlow() {
                               <button
                                 type="button"
                                 onClick={() => sendInvoiceWhatsAppChaser(inv)}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black uppercase tracking-wider transition shadow-sm"
+                                className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 dark:text-[#F4F4F5] text-[11px] font-black uppercase tracking-wider transition shadow-sm"
                                 title="Send friendly payment reminder on WhatsApp"
                               >
                                 💬 Remind
@@ -905,7 +905,7 @@ export default function ClientFlow() {
               <button
                 type="button"
                 onClick={copyDirectProfile}
-                className="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-black text-[11px] uppercase tracking-wider hover:bg-sky-400 transition"
+                className="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 dark:text-[#F4F4F5] font-black text-[11px] uppercase tracking-wider hover:bg-sky-400 transition"
               >
                 {copiedLink ? 'Copied! ✓' : 'Copy Link'}
               </button>

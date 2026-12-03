@@ -12,7 +12,7 @@ const oauthProviders = [
     label: 'GitHub',
     shortLabel: 'G',
     clientId: (import.meta.env.VITE_GITHUB_CLIENT_ID || '').trim(),
-    className: 'hover:border-slate-200 hover:bg-slate-100'
+    className: 'hover:border-slate-200 dark:border-[#38383F] hover:bg-slate-100 dark:bg-[#242429]'
   },
   {
     id: 'microsoft',
@@ -160,9 +160,9 @@ export default function AuthProviderButtons({
               key={provider.id}
               type="button"
               onClick={() => startOAuthLogin(provider.id)}
-              className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm font-black text-slate-900 transition ${provider.className}`}
+              className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-3 py-3 text-sm font-black text-slate-900 dark:text-[#F4F4F5] transition ${provider.className}`}
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-xs">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-xs">
                 {provider.shortLabel}
               </span>
               <span>{provider.label}</span>
@@ -172,9 +172,9 @@ export default function AuthProviderButtons({
       )}
 
       <div className="mt-8 flex items-center gap-4">
-        <span className="h-px flex-1 bg-slate-100" />
-        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">{dividerLabel}</span>
-        <span className="h-px flex-1 bg-slate-100" />
+        <span className="h-px flex-1 bg-slate-100 dark:bg-[#242429]" />
+        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">{dividerLabel}</span>
+        <span className="h-px flex-1 bg-slate-100 dark:bg-[#242429]" />
       </div>
     </div>
   );

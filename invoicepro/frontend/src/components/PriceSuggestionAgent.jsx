@@ -8,7 +8,7 @@ const formatMoney = (amount) =>
   })}`;
 
 const optionClass =
-  'input bg-white border-slate-300 py-3 text-xs font-semibold text-slate-900';
+  'input bg-white dark:bg-[#1A1A1E] border-slate-300 dark:border-[#71717A] py-3 text-xs font-semibold text-slate-900 dark:text-[#F4F4F5]';
 
 const getAiSourceLabel = (source) => {
   if (source === 'anthropic') return 'Anthropic Claude + ClientFlow AI rules';
@@ -98,19 +98,19 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
 
   return (
     <section className="premium-panel overflow-hidden">
-      <div className="border-b border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <div className="border-b border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5 sm:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5">
               <span className="h-2 w-2 rounded-full bg-yellow-400" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">
+              <p className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">
                 AI Price Suggestion
               </p>
             </div>
-            <h2 className="mt-4 text-2xl font-black tracking-tight text-slate-900">
+            <h2 className="mt-4 text-2xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5]">
               Get a realistic market range for your service.
             </h2>
-            <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-slate-600">
+            <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
               Estimate a fair INR range, package options, and strategy tips before you quote the client.
             </p>
           </div>
@@ -121,17 +121,17 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
         <div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2">
-              <p className="ml-1 text-[10px] font-black uppercase tracking-widest text-slate-500">Service</p>
+              <p className="ml-1 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">Service</p>
               <input
                 value={form.serviceName}
                 onChange={(e) => setForm({ ...form, serviceName: e.target.value })}
                 placeholder="Website design, logo design, SEO audit, consulting..."
-                className="input bg-slate-50 border-slate-200 py-4"
+                className="input bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] py-4"
               />
             </div>
 
             <div className="space-y-1.5">
-              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800">Client Type</p>
+              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Client Type</p>
               <select
                 value={form.clientType}
                 onChange={(e) => setForm({ ...form, clientType: e.target.value })}
@@ -146,7 +146,7 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
             </div>
 
             <div className="space-y-1.5">
-              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800">Complexity</p>
+              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Complexity</p>
               <select
                 value={form.complexity}
                 onChange={(e) => setForm({ ...form, complexity: e.target.value })}
@@ -160,7 +160,7 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
             </div>
 
             <div className="space-y-1.5">
-              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800">Your Level</p>
+              <p className="ml-1 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F4F4F5]">Your Level</p>
               <select
                 value={form.experienceLevel}
                 onChange={(e) => setForm({ ...form, experienceLevel: e.target.value })}
@@ -174,12 +174,12 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
             </div>
 
             <div className="space-y-1.5">
-              <p className="ml-1 text-[10px] font-black uppercase tracking-widest text-slate-500">Timeline</p>
+              <p className="ml-1 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">Timeline</p>
               <input
                 value={form.timeline}
                 onChange={(e) => setForm({ ...form, timeline: e.target.value })}
                 placeholder="Normal, 1 week, urgent..."
-                className="input bg-slate-50 border-slate-200 py-3"
+                className="input bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] py-3"
               />
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
           </button>
 
           {error && (
-            <div className="mt-5 rounded-xl border border-rose-200 bg-red-400/5 p-4 text-sm font-bold text-rose-700">
+            <div className="mt-5 rounded-xl border border-rose-200 bg-red-400/5 p-4 text-sm font-bold text-rose-700 dark:text-[#FCA5A5]">
               {error}
             </div>
           )}
@@ -204,58 +204,58 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
           {range ? (
             <>
               <div className="rounded-xl border border-emerald-200 bg-emerald-400/5 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700">
+                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-[#6EE7B7]">
                   Suggested Range
                 </p>
-                <p className="mt-3 text-sm font-black text-slate-900">{suggestion.serviceLabel}</p>
+                <p className="mt-3 text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{suggestion.serviceLabel}</p>
                 <div className="mt-4 grid gap-2 text-center sm:grid-cols-3">
-                  <div className="rounded-lg bg-slate-50 p-3">
-                    <p className="break-words text-sm font-black text-slate-700">{formatMoney(range.low)}</p>
-                    <p className="mt-1 text-[10px] font-bold uppercase text-slate-500">Low</p>
+                  <div className="rounded-lg bg-slate-50 dark:bg-[#161619] p-3">
+                    <p className="break-words text-sm font-black text-slate-700 dark:text-[#C4C4CC]">{formatMoney(range.low)}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase text-slate-500 dark:text-[#A1A1AA]">Low</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => applyPrice(range.recommended, suggestion.serviceLabel)}
                     className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 transition-all hover:bg-emerald-400 hover:text-black"
                   >
-                    <p className="break-words text-sm font-black text-emerald-700">{formatMoney(range.recommended)}</p>
-                    <p className="mt-1 text-[10px] font-bold uppercase text-emerald-700">Apply</p>
+                    <p className="break-words text-sm font-black text-emerald-700 dark:text-[#6EE7B7]">{formatMoney(range.recommended)}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase text-emerald-700 dark:text-[#6EE7B7]">Apply</p>
                   </button>
-                  <div className="rounded-lg bg-slate-50 p-3">
-                    <p className="break-words text-sm font-black text-slate-700">{formatMoney(range.high)}</p>
-                    <p className="mt-1 text-[10px] font-bold uppercase text-slate-500">High</p>
+                  <div className="rounded-lg bg-slate-50 dark:bg-[#161619] p-3">
+                    <p className="break-words text-sm font-black text-slate-700 dark:text-[#C4C4CC]">{formatMoney(range.high)}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase text-slate-500 dark:text-[#A1A1AA]">High</p>
                   </div>
                 </div>
-                <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-[#A1A1AA]">
                   Source: {getAiSourceLabel(result.source)}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">Packages</p>
+              <div className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4">
+                <p className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">Packages</p>
                 <div className="mt-3 space-y-2">
                   {suggestion.packageIdeas?.map((pkg) => (
                     <button
                       key={`${pkg.name}-${pkg.price}`}
                       type="button"
                       onClick={() => applyPrice(pkg.price, `${suggestion.serviceLabel} - ${pkg.name}`)}
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-left transition-all hover:border-amber-200 hover:bg-amber-50"
+                      className="w-full rounded-lg border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-3 text-left transition-all hover:border-amber-200 hover:bg-amber-50"
                     >
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                        <p className="text-sm font-black text-slate-900">{pkg.name}</p>
-                        <p className="shrink-0 text-sm font-black text-amber-700">{formatMoney(pkg.price)}</p>
+                        <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{pkg.name}</p>
+                        <p className="shrink-0 text-sm font-black text-amber-700 dark:text-[#FCD34D]">{formatMoney(pkg.price)}</p>
                       </div>
-                      <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-600">{pkg.positioning}</p>
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{pkg.positioning}</p>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div className="rounded-xl border border-amber-200 bg-yellow-400/5 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">Strategy Tips</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">Strategy Tips</p>
                 <div className="mt-3 space-y-2">
                   {suggestion.strategyTips?.slice(0, 3).map((tip) => (
-                    <p key={tip} className="text-xs font-semibold leading-relaxed text-slate-700">
+                    <p key={tip} className="text-xs font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">
                       {tip}
                     </p>
                   ))}
@@ -263,9 +263,9 @@ export default function PriceSuggestionAgent({ context = {}, onApplyPrice }) {
               </div>
             </>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">How to use</p>
-              <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">
+            <div className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4">
+              <p className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">How to use</p>
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                 Add your service name and choose complexity. The agent will suggest low, recommended, and premium pricing.
               </p>
             </div>

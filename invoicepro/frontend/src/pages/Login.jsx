@@ -130,16 +130,16 @@ export default function Login() {
         <section className="hidden lg:block relative">
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-50 blur-[120px]" />
           <div className="max-w-xl relative">
-            <div className="mb-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200">
+            <div className="mb-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#242429] border border-slate-200 dark:border-[#38383F]">
                <span className="h-1.5 w-1.5 bg-yellow-400 rounded-full animate-pulse" />
-               <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">Client billing workspace</p>
+               <p className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">Client billing workspace</p>
             </div>
 
             <h1 className="mb-6 text-4xl font-black leading-none tracking-tight xl:text-5xl">
-              Sign in to manage <br /> <span className="text-amber-700">invoices and collections.</span>
+              Sign in to manage <br /> <span className="text-amber-700 dark:text-[#FCD34D]">invoices and collections.</span>
             </h1>
 
-            <p className="mb-12 text-lg text-slate-600 font-medium leading-relaxed">
+            <p className="mb-12 text-lg text-slate-600 dark:text-[#C4C4CC] font-medium leading-relaxed">
               Access your clients, invoice history, recurring schedules, and payment tracking from one secure workspace.
             </p>
 
@@ -149,11 +149,11 @@ export default function Login() {
                  { t: 'Client records', d: 'Keep billing history and saved client details in one place.' },
                  { t: 'Need help?', d: `Support is available at ${SUPPORT_EMAIL}.` }
                ].map((item, i) => (
-                 <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                 <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619]">
                     <div className="h-2 w-2 rounded-full bg-yellow-400 mt-2" />
                     <div>
-                       <p className="font-bold text-slate-900 text-sm">{item.t}</p>
-                       <p className="text-xs text-slate-500 font-medium">{item.d}</p>
+                       <p className="font-bold text-slate-900 dark:text-[#F4F4F5] text-sm">{item.t}</p>
+                       <p className="text-xs text-slate-500 dark:text-[#A1A1AA] font-medium">{item.d}</p>
                     </div>
                  </div>
                ))}
@@ -164,10 +164,10 @@ export default function Login() {
         <section className="reveal mx-auto w-full max-w-xl lg:max-w-none">
           <div className="premium-panel p-6 sm:p-10 lg:p-12">
             <div className="mb-10">
-              <h2 className="text-3xl font-black text-slate-900 leading-none mb-3">
+              <h2 className="text-3xl font-black text-slate-900 dark:text-[#F4F4F5] leading-none mb-3">
                 Welcome.
               </h2>
-              <p className="text-sm font-medium text-slate-600">
+              <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
                 Continue with your credentials or try our interactive demo.
               </p>
             </div>
@@ -175,14 +175,14 @@ export default function Login() {
             {/* Demo Mode CTA Card */}
             <div className="mb-6 p-4 rounded-2xl border border-violet-500/25 bg-violet-50 flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-black text-slate-900">Want to evaluate without signing up?</p>
+                <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">Want to evaluate without signing up?</p>
                 <p className="text-[11px] font-medium text-violet-700/80">Explore pre-filled leads, invoices & proposals in 1 click.</p>
               </div>
               <button
                 type="button"
                 onClick={handleDemoLogin}
                 disabled={loading}
-                className="shrink-0 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2.5 text-xs font-black uppercase text-slate-900 shadow-md transition hover:opacity-90 disabled:opacity-50"
+                className="shrink-0 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2.5 text-xs font-black uppercase text-slate-900 dark:text-[#F4F4F5] shadow-md transition hover:opacity-90 disabled:opacity-50"
               >
                 Try Demo →
               </button>
@@ -203,7 +203,7 @@ export default function Login() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">
+                  <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest ml-1">
                     Mobile Number (WhatsApp) or Email
                   </p>
                   <input
@@ -213,12 +213,12 @@ export default function Login() {
                     placeholder="9876543210 or name@company.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50 font-bold"
+                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619] font-bold"
                   />
               </div>
 
               <div className="space-y-1.5">
-                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Password</p>
+                  <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest ml-1">Password</p>
                   <input
                     type="password"
                     required
@@ -226,7 +226,7 @@ export default function Login() {
                     placeholder="********"
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    className="input py-4 bg-slate-50 border-slate-200 focus:bg-slate-50"
+                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-slate-50 dark:bg-[#161619]"
                   />
               </div>
 
@@ -239,18 +239,18 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-10 pt-8 border-t border-slate-200 text-center">
-              <p className="text-sm font-medium text-slate-600">
+            <div className="mt-10 pt-8 border-t border-slate-200 dark:border-[#38383F] text-center">
+              <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
                 New to ClientFlow AI?{' '}
-                <Link to="/signup" className="font-black text-amber-700 hover:text-indigo-700 transition-colors">
+                <Link to="/signup" className="font-black text-amber-700 dark:text-[#FCD34D] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors">
                   Create an account
                 </Link>
               </p>
-              <p className="mt-4 text-xs font-medium text-slate-600">
+              <p className="mt-4 text-xs font-medium text-slate-600 dark:text-[#C4C4CC]">
                 By continuing, you agree to our{' '}
-                <Link to="/terms" className="text-slate-700 hover:text-indigo-700 transition-colors underline">Terms</Link>
+                <Link to="/terms" className="text-slate-700 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors underline">Terms</Link>
                 {' '}and{' '}
-                <Link to="/privacy" className="text-slate-700 hover:text-indigo-700 transition-colors underline">Privacy Policy</Link>.
+                <Link to="/privacy" className="text-slate-700 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition-colors underline">Privacy Policy</Link>.
               </p>
             </div>
           </div>

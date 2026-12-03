@@ -60,8 +60,8 @@ export default function LoadingScreen({
         </div>
 
         {/* Center Brand Glyph */}
-        <div className="relative flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 shadow-inner backdrop-blur-sm">
-          <div className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25">
+        <div className="relative flex items-center justify-center rounded-2xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] p-2 shadow-inner backdrop-blur-sm">
+          <div className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 dark:text-[#F4F4F5] font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25">
             CF
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function LoadingScreen({
         {!isCompact && (
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-400/[0.08] px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-[#6EE7B7]">
               {COMPANY_SHORT_NAME}
             </span>
           </div>
@@ -95,7 +95,7 @@ export default function LoadingScreen({
 
         {/* Subtext */}
         {subtext && !isCompact && (
-          <p className="mt-2 max-w-xs sm:max-w-md text-xs font-semibold leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-xs sm:max-w-md text-xs font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
             {subtext}
           </p>
         )}
@@ -117,10 +117,10 @@ export default function LoadingScreen({
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[9999] flex min-h-screen flex-col items-center justify-center bg-[#07090e] text-slate-900 overflow-hidden px-4"
+      className="fixed inset-0 z-[9999] flex min-h-screen flex-col items-center justify-center bg-[#07090e] text-slate-900 dark:text-[#F4F4F5] overflow-hidden px-4"
     >
       {/* Top Indeterminate Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] bg-slate-50 overflow-hidden z-[10000]">
+      <div className="fixed top-0 left-0 right-0 h-[3px] bg-slate-50 dark:bg-[#161619] overflow-hidden z-[10000]">
         <div className="h-full w-1/3 bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 shadow-[0_0_16px_rgba(52,211,153,0.9)] loader-top-bar" />
       </div>
 

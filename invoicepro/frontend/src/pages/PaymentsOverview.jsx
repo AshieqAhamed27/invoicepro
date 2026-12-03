@@ -199,28 +199,28 @@ export default function PaymentsOverview() {
       <Navbar />
 
       <main>
-        <section className="border-b border-slate-200 bg-white py-14 sm:py-16 lg:py-20">
+        <section className="border-b border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] py-14 sm:py-16 lg:py-20">
           <div className="container-custom responsive-heading-grid">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700">Simple Freelancer Pricing</p>
-              <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700 dark:text-[#FCD34D]">Simple Freelancer Pricing</p>
+              <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-5xl">
                 Transparent plans. Zero hidden fees.
               </h1>
-              <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600">
+              <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                 Start with 30 days of full software access — no credit card required. Pick a software plan when you're ready to power your freelance career.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" onClick={startFree} className="btn btn-primary px-7 py-4 text-sm">
                   {loggedIn ? 'Open Workspace' : 'Start 30 Days Free →'}
                 </button>
-                <a href="#software-plans" className="rounded-2xl border border-slate-200 bg-slate-50 px-7 py-4 text-center text-sm font-black uppercase tracking-widest text-slate-900 transition hover:bg-slate-50">
+                <a href="#software-plans" className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-7 py-4 text-center text-sm font-black uppercase tracking-widest text-slate-900 dark:text-[#F4F4F5] transition hover:bg-slate-50 dark:bg-[#161619]">
                   View Pro Plans ↓
                 </a>
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-5">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-600">Select Currency / Region</p>
+            <div className="rounded-[1.75rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-600 dark:text-[#C4C4CC]">Select Currency / Region</p>
               <div className="mt-4 grid gap-3">
                 {Object.entries(markets).map(([id, option]) => (
                   <button
@@ -229,12 +229,12 @@ export default function PaymentsOverview() {
                     onClick={() => updateMarket(id)}
                     className={`rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 ${
                       market === id
-                        ? 'border-yellow-300/45 bg-amber-50 text-slate-900'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-indigo-700'
+                        ? 'border-yellow-300/45 bg-amber-50 text-slate-900 dark:text-[#F4F4F5]'
+                        : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-600 dark:text-[#C4C4CC] hover:border-slate-200 dark:border-[#38383F] hover:bg-slate-50 dark:bg-[#161619] hover:text-indigo-700 dark:text-[#C7D2FE]'
                     }`}
                   >
                     <span className="block text-sm font-black">{option.label}</span>
-                    <span className="mt-1 block text-xs font-semibold leading-relaxed text-slate-600">{option.detail}</span>
+                    <span className="mt-1 block text-xs font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{option.detail}</span>
                   </button>
                 ))}
               </div>
@@ -242,18 +242,18 @@ export default function PaymentsOverview() {
           </div>
         </section>
 
-        <section id="software-plans" className="border-b border-slate-200 py-14 sm:py-16 scroll-mt-10">
+        <section id="software-plans" className="border-b border-slate-200 dark:border-[#38383F] py-14 sm:py-16 scroll-mt-10">
           <div className="container-custom">
             <div className="mb-8 max-w-3xl">
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700">Software Access Plans</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700 dark:text-[#6EE7B7]">Software Access Plans</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 Choose the plan that fits your business.
               </h2>
-              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
                 All plans include full software capabilities: GST invoicing, Razorpay payment links, AI proposal writer, client deal rooms, and payment reminders.
               </p>
               {loggedIn && freeAccessState.active && (
-                <p className="mt-3 text-sm font-black text-emerald-700">
+                <p className="mt-3 text-sm font-black text-emerald-700 dark:text-[#6EE7B7]">
                   Your free trial has {freeAccessState.daysLeft} day{freeAccessState.daysLeft === 1 ? '' : 's'} remaining.
                 </p>
               )}
@@ -264,22 +264,22 @@ export default function PaymentsOverview() {
                 <div key={option.id} className={`relative flex flex-col justify-between rounded-[1.75rem] border p-6 transition-all hover:-translate-y-1 ${toneClass[option.tone] || toneClass.sky}`}>
                   <div>
                     <div className="flex items-center justify-between">
-                      <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-600">{option.label}</p>
+                      <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-600 dark:text-[#C4C4CC]">{option.label}</p>
                       {option.badge && (
-                        <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-700">
+                        <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">
                           {option.badge}
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-3 text-xl font-black leading-tight text-slate-900">{option.title}</h3>
-                    <p className="mt-4 text-3xl font-black text-slate-900">{priceFor(option)}</p>
-                    <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-700">{option.detail}</p>
-                    <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-bold leading-relaxed text-slate-700">
+                    <h3 className="mt-3 text-xl font-black leading-tight text-slate-900 dark:text-[#F4F4F5]">{option.title}</h3>
+                    <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{priceFor(option)}</p>
+                    <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{option.detail}</p>
+                    <p className="mt-4 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-3 text-xs font-bold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">
                       {option.bestFor}
                     </p>
                     <div className="mt-5 grid gap-2">
                       {option.points.map((point) => (
-                        <p key={point} className="text-xs font-semibold leading-relaxed text-slate-600 flex items-center gap-2">
+                        <p key={point} className="text-xs font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] flex items-center gap-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
                           {point}
                         </p>
@@ -292,7 +292,7 @@ export default function PaymentsOverview() {
                     className={`mt-6 w-full rounded-2xl px-5 py-4 text-sm font-black transition-all active:scale-95 ${
                       option.id === 'monthly' || option.id === 'founder90'
                         ? 'bg-yellow-400 text-black hover:bg-yellow-300 shadow-lg shadow-yellow-400/10'
-                        : 'border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
+                        : 'border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-900 dark:text-[#F4F4F5] hover:bg-slate-100 dark:bg-[#242429]'
                     }`}
                   >
                     {freeFullAccessEnabled && option.id !== 'free' && freeAccessState.active
@@ -309,19 +309,19 @@ export default function PaymentsOverview() {
 
 
 
-        <section className="border-b border-slate-200 bg-emerald-400/[0.035] py-14 sm:py-16">
+        <section className="border-b border-slate-200 dark:border-[#38383F] bg-emerald-400/[0.035] py-14 sm:py-16">
           <div className="container-custom">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700">Why pay?</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700 dark:text-[#6EE7B7]">Why pay?</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 The value is business control, not just buttons.
               </h2>
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {whyPay.map(([title, text]) => (
-                <div key={title} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-                  <h3 className="text-lg font-black text-slate-900">{title}</h3>
-                  <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">{text}</p>
+                <div key={title} className="rounded-[1.5rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+                  <h3 className="text-lg font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h3>
+                  <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{text}</p>
                 </div>
               ))}
             </div>
@@ -331,24 +331,24 @@ export default function PaymentsOverview() {
         <section className="py-14 sm:py-16">
           <div className="container-custom responsive-heading-grid">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700">Payment flow</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700 dark:text-[#FCD34D]">Payment flow</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 Simple path before checkout.
               </h2>
-              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
                 Users should understand what they are paying for before they reach the checkout page.
               </p>
-              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600">
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                 Billing support: {SUPPORT_EMAIL}
               </p>
             </div>
 
             <div className="grid gap-4">
               {checkoutSteps.map(([title, text], index) => (
-                <div key={title} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-                  <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">Step {index + 1}</p>
-                  <h3 className="mt-2 text-lg font-black text-slate-900">{title}</h3>
-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600">{text}</p>
+                <div key={title} className="rounded-[1.5rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+                  <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-[#A1A1AA]">Step {index + 1}</p>
+                  <h3 className="mt-2 text-lg font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{text}</p>
                 </div>
               ))}
             </div>

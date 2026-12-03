@@ -66,7 +66,7 @@ export default function Navbar() {
   const navClass = ({ isActive }) =>
     isActive
       ? 'text-indigo-600 bg-indigo-50 border-indigo-200 font-bold'
-      : 'text-slate-600 border-transparent hover:text-slate-950 hover:bg-slate-100/80 font-semibold';
+      : 'text-slate-600 dark:text-[#C4C4CC] border-transparent hover:text-slate-950 dark:text-[#F4F4F5] hover:bg-slate-100/80 font-semibold';
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -114,9 +114,9 @@ export default function Navbar() {
     `rounded-xl border px-3.5 py-3 transition-all sm:px-4 ${
       state.isActive
         ? 'border-indigo-200 bg-indigo-50/80 text-indigo-950'
-        : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-950'
+        : 'border-slate-200 dark:border-[#38383F] bg-slate-50/70 text-slate-700 dark:text-[#C4C4CC] hover:border-slate-300 dark:border-[#71717A] hover:bg-slate-100 dark:bg-[#242429] hover:text-slate-950 dark:text-[#F4F4F5]'
     }`;
-  const mobileStaticItemClass = 'rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-100 hover:text-slate-950 sm:px-4';
+  const mobileStaticItemClass = 'rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50/70 px-3.5 py-3 text-slate-700 dark:text-[#C4C4CC] transition-all hover:border-slate-300 dark:border-[#71717A] hover:bg-slate-100 dark:bg-[#242429] hover:text-slate-950 dark:text-[#F4F4F5] sm:px-4';
 
   return (
     <>
@@ -126,7 +126,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => navigate('/signup')}
-            className="bg-white text-indigo-950 px-3 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider hover:bg-zinc-100 transition shadow-sm"
+            className="bg-white dark:bg-[#1A1A1E] text-indigo-950 px-3 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider hover:bg-zinc-100 transition shadow-sm"
           >
             Start Your 30-Day Free Trial →
           </button>
@@ -153,13 +153,13 @@ export default function Navbar() {
               <NavLink to="/" className={(state) => `rounded-lg border px-3 py-2 font-semibold ${navClass(state)}`}>
                 Home
               </NavLink>
-              <a href="/#how-it-works" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">
+              <a href="/#how-it-works" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 dark:text-[#C4C4CC] transition hover:bg-slate-100 dark:bg-[#242429] hover:text-slate-950 dark:text-[#F4F4F5]">
                 How it works
               </a>
-              <a href="/#freelancer-protection" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">
+              <a href="/#freelancer-protection" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 dark:text-[#C4C4CC] transition hover:bg-slate-100 dark:bg-[#242429] hover:text-slate-950 dark:text-[#F4F4F5]">
                 Protection
               </a>
-              <a href="/#who-for" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">
+              <a href="/#who-for" className="rounded-lg border border-transparent px-3 py-2 font-semibold text-slate-600 dark:text-[#C4C4CC] transition hover:bg-slate-100 dark:bg-[#242429] hover:text-slate-950 dark:text-[#F4F4F5]">
                 Who it helps
               </a>
               <NavLink to="/payments" className={(state) => `rounded-lg border px-3 py-2 font-semibold ${navClass(state)}`}>
@@ -188,7 +188,7 @@ export default function Navbar() {
                   className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 font-bold text-xs lg:text-sm flex items-center gap-1 transition ${
                     location.pathname === '/profit-tracker' || location.pathname === '/client-finder'
                       ? 'text-indigo-600 bg-indigo-50 border-indigo-200'
-                      : 'text-slate-600 border-transparent hover:text-slate-950 hover:bg-slate-100/80'
+                      : 'text-slate-600 dark:text-[#C4C4CC] border-transparent hover:text-slate-950 dark:text-[#F4F4F5] hover:bg-slate-100/80'
                   }`}
                 >
                   <span>⚡ Tools</span>
@@ -200,7 +200,7 @@ export default function Navbar() {
                     <NavLink
                       to="/client-finder"
                       onClick={() => setToolsDropdownOpen(false)}
-                      className="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                      className="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 dark:bg-[#242429] dark:hover:bg-white/5 transition"
                     >
                       <span className="font-bold text-xs text-slate-900 dark:text-white">🔍 Find Clients</span>
                       <span className="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">High-conversion startup leads radar</span>
@@ -208,7 +208,7 @@ export default function Navbar() {
                     <NavLink
                       to="/profit-tracker"
                       onClick={() => setToolsDropdownOpen(false)}
-                      className="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                      className="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 dark:bg-[#242429] dark:hover:bg-white/5 transition"
                     >
                       <span className="font-bold text-xs text-slate-900 dark:text-white">📈 Profit Tracker</span>
                       <span className="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">Real net take-home & hourly wage</span>
@@ -229,7 +229,7 @@ export default function Navbar() {
                 </NavLink>
               )}
               {!isPro ? (
-                <NavLink to="/payments" className="whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-slate-950 shadow-sm hover:from-amber-300 hover:to-yellow-300 transition">
+                <NavLink to="/payments" className="whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-slate-950 dark:text-[#F4F4F5] shadow-sm hover:from-amber-300 hover:to-yellow-300 transition">
                   Upgrade Pro
                 </NavLink>
               ) : (
@@ -242,7 +242,7 @@ export default function Navbar() {
                 onClick={cycleTheme}
                 aria-label={`Switch theme (current: ${themePref})`}
                 title={`Theme: ${themePref} (click to switch)`}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-[#242429] dark:hover:bg-slate-700 transition"
               >
                 {themeBadgeLabel}
               </button>
@@ -259,7 +259,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openStartFree}
-                className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-black uppercase tracking-widest text-indigo-700 transition hover:bg-indigo-100"
+                className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE] transition hover:bg-indigo-100"
               >
                 Start Free
               </button>
@@ -297,7 +297,7 @@ export default function Navbar() {
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all xl:hidden ${
             menuOpen
               ? 'border-indigo-300 bg-indigo-50 text-indigo-950'
-              : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
+              : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-800 dark:text-[#F4F4F5] hover:bg-slate-100 dark:bg-[#242429]'
           }`}
           aria-expanded={menuOpen}
           aria-controls="primary-mobile-navigation"
@@ -324,17 +324,17 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="mobile-nav-panel animate-menu-drop fixed inset-x-2 top-[4.45rem] z-50 flex overflow-hidden rounded-xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-2xl sm:inset-x-4 sm:top-[5.25rem] sm:rounded-2xl md:left-1/2 md:right-auto md:w-[min(44rem,calc(100vw-2rem))] md:-translate-x-1/2 xl:hidden"
+            className="mobile-nav-panel animate-menu-drop fixed inset-x-2 top-[4.45rem] z-50 flex overflow-hidden rounded-xl border border-slate-200 dark:border-[#38383F] bg-white/95 shadow-2xl backdrop-blur-2xl sm:inset-x-4 sm:top-[5.25rem] sm:rounded-2xl md:left-1/2 md:right-auto md:w-[min(44rem,calc(100vw-2rem))] md:-translate-x-1/2 xl:hidden"
           >
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-3 text-base sm:gap-5 sm:p-5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:rounded-2xl">
+            <div className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4 sm:rounded-2xl">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400">
                 {loggedIn ? 'Signed in workspace' : 'ClientFlow AI'}
               </p>
               {loggedIn ? (
                 <>
-                  <p className="mt-2 text-lg font-black leading-tight text-slate-900">{user?.name || 'Your account'}</p>
-                  <p className="mt-1 truncate text-xs font-semibold text-slate-500">{user?.email}</p>
+                  <p className="mt-2 text-lg font-black leading-tight text-slate-900 dark:text-[#F4F4F5]">{user?.name || 'Your account'}</p>
+                  <p className="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">{user?.email}</p>
                   <span className={`mt-3 inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest ${
                     isPro
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
@@ -345,8 +345,8 @@ export default function Navbar() {
                 </>
               ) : (
                 <>
-                  <p className="mt-2 text-lg font-black leading-tight text-slate-900">Find clients and get paid faster.</p>
-                  <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-500">Start free, then upgrade when Pro helps your business.</p>
+                  <p className="mt-2 text-lg font-black leading-tight text-slate-900 dark:text-[#F4F4F5]">Find clients and get paid faster.</p>
+                  <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-500 dark:text-[#A1A1AA]">Start free, then upgrade when Pro helps your business.</p>
                 </>
               )}
             </div>
@@ -357,54 +357,54 @@ export default function Navbar() {
                 <>
                   <NavLink to="/client-flow" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">📊 Dashboard</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Cash collected, unpaid invoices & payment alerts</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Cash collected, unpaid invoices & payment alerts</span>
                   </NavLink>
                   <NavLink to="/create-invoice" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">📄 Invoices & UPI QR</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Create GST invoices & share payment links</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Create GST invoices & share payment links</span>
                   </NavLink>
                   <NavLink to="/proposal-writer" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">✍️ AI Proposals</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Generate 60-sec proposals with 50% advance milestone</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Generate 60-sec proposals with 50% advance milestone</span>
                   </NavLink>
                   <NavLink to="/clients" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">👥 Clients Directory</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Saved clients, contacts & payment history</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Saved clients, contacts & payment history</span>
                   </NavLink>
                   <NavLink to="/client-finder" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">🔍 Find Clients</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Startup leads radar & client outreach</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Startup leads radar & client outreach</span>
                   </NavLink>
                   <NavLink to="/profit-tracker" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">📈 Profit Tracker</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Track real net profit, tool overheads & hourly wage</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Track real net profit, tool overheads & hourly wage</span>
                   </NavLink>
                   <NavLink to="/settings" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">⚙️ Settings & Bank UPI</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Profile, company logo & UPI payment ID</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Profile, company logo & UPI payment ID</span>
                   </NavLink>
                 </>
               ) : (
                 <>
                   <NavLink to="/" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">Home</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Product overview</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Product overview</span>
                   </NavLink>
                   <a href="/#how-it-works" onClick={closeMenu} className={mobileStaticItemClass}>
                     <span className="block text-sm font-black">How it works</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Lead to payment steps</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Lead to payment steps</span>
                   </a>
                   <a href="/#freelancer-protection" onClick={closeMenu} className={mobileStaticItemClass}>
                     <span className="block text-sm font-black">Protection</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Risk, scope, and payment guard</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Risk, scope, and payment guard</span>
                   </a>
                   <a href="/#who-for" onClick={closeMenu} className={mobileStaticItemClass}>
                     <span className="block text-sm font-black">Who it helps</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Freelancers & service professionals</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Freelancers & service professionals</span>
                   </a>
                   <NavLink to="/payments" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">Pricing</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Simple ₹499/mo Pro plan</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Simple ₹499/mo Pro plan</span>
                   </NavLink>
                 </>
               )}
@@ -412,12 +412,12 @@ export default function Navbar() {
 
             </div>
 
-            <div className="grid gap-2 border-t border-slate-200 pt-4 sm:grid-cols-2">
+            <div className="grid gap-2 border-t border-slate-200 dark:border-[#38383F] pt-4 sm:grid-cols-2">
               {!loggedIn ? (
                 <>
                   <NavLink to="/login" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">Login</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500">Open your workspace</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Open your workspace</span>
                   </NavLink>
                   <button
                     type="button"
@@ -430,7 +430,7 @@ export default function Navbar() {
               ) : (
                 <>
                   {!isPro ? (
-                    <NavLink to="/payments" onClick={closeMenu} className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-4 py-3 font-black text-slate-950 text-center uppercase tracking-wider text-xs shadow-md">
+                    <NavLink to="/payments" onClick={closeMenu} className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-4 py-3 font-black text-slate-950 dark:text-[#F4F4F5] text-center uppercase tracking-wider text-xs shadow-md">
                       Upgrade to Pro (₹499/mo)
                     </NavLink>
                   ) : (
@@ -443,7 +443,7 @@ export default function Navbar() {
                       Admin Panel
                     </NavLink>
                   )}
-                  <button type="button" onClick={handleLogout} className="rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                  <button type="button" onClick={handleLogout} className="rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-100 dark:bg-[#242429] px-5 py-3 text-sm font-bold text-slate-600 dark:text-[#C4C4CC] hover:text-slate-900 dark:text-[#F4F4F5] transition">
                     Logout
                   </button>
                 </>

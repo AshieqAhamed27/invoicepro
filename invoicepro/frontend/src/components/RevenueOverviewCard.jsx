@@ -42,13 +42,13 @@ export default function RevenueOverviewCard() {
   };
 
   return (
-    <div className="p-6 bg-white border border-slate-800 rounded-2xl shadow-xl text-slate-800 backdrop-blur-sm">
+    <div className="p-6 bg-white dark:bg-[#1A1A1E] border border-slate-800 rounded-2xl shadow-xl text-slate-800 dark:text-[#F4F4F5] backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-[#F4F4F5] flex items-center gap-2">
             <span>📊</span> Business Revenue Overview
           </h2>
-          <p className="text-xs text-slate-600 mt-0.5">Real-time revenue, conversion rates, and cash collections</p>
+          <p className="text-xs text-slate-600 dark:text-[#C4C4CC] mt-0.5">Real-time revenue, conversion rates, and cash collections</p>
         </div>
 
         <div className="flex items-center gap-1.5 p-1 bg-slate-800/80 rounded-xl border border-slate-700/60 text-xs">
@@ -57,7 +57,7 @@ export default function RevenueOverviewCard() {
               key={p}
               onClick={() => setPeriod(p)}
               className={`px-3 py-1.5 rounded-lg font-medium capitalize transition ${
-                period === p ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:text-white'
+                period === p ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-[#C4C4CC] hover:text-white'
               }`}
             >
               {p}
@@ -73,7 +73,7 @@ export default function RevenueOverviewCard() {
             <div className="absolute inset-1.5 rounded-full border-2 border-indigo-400/20 border-b-indigo-400 loader-orbit-inner" />
             <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
-          <p className="text-xs font-bold text-slate-600 flex items-center gap-1">
+          <p className="text-xs font-bold text-slate-600 dark:text-[#C4C4CC] flex items-center gap-1">
             <span>Analyzing financial metrics</span>
             <span className="inline-flex gap-0.5">
               <span className="h-1 w-1 rounded-full bg-emerald-400 loader-dot-1" />
@@ -90,16 +90,16 @@ export default function RevenueOverviewCard() {
         <div className="mt-6 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-xl bg-slate-800/40 border border-slate-800/80">
-              <span className="text-xs text-slate-600 font-medium">Total Invoiced</span>
-              <div className="text-2xl font-black text-slate-900 mt-1">
+              <span className="text-xs text-slate-600 dark:text-[#C4C4CC] font-medium">Total Invoiced</span>
+              <div className="text-2xl font-black text-slate-900 dark:text-[#F4F4F5] mt-1">
                 {formatINR(data?.revenue?.total)}
               </div>
-              <span className="text-[11px] text-slate-500">{data?.invoices?.total || 0} invoices created</span>
+              <span className="text-[11px] text-slate-500 dark:text-[#A1A1AA]">{data?.invoices?.total || 0} invoices created</span>
             </div>
 
             <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
               <span className="text-xs text-emerald-400 font-medium">Collected Cash</span>
-              <div className="text-2xl font-black text-emerald-700 mt-1">
+              <div className="text-2xl font-black text-emerald-700 dark:text-[#6EE7B7] mt-1">
                 {formatINR(data?.revenue?.paid)}
               </div>
               <span className="text-[11px] text-emerald-500/80">{data?.invoices?.paid || 0} paid in full</span>
@@ -107,7 +107,7 @@ export default function RevenueOverviewCard() {
 
             <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20">
               <span className="text-xs text-amber-400 font-medium">Pending Recovery</span>
-              <div className="text-2xl font-black text-amber-700 mt-1">
+              <div className="text-2xl font-black text-amber-700 dark:text-[#FCD34D] mt-1">
                 {formatINR(data?.revenue?.pending)}
               </div>
               <span className="text-[11px] text-amber-500/80">{data?.invoices?.pending || 0} invoices awaiting client</span>
@@ -124,11 +124,11 @@ export default function RevenueOverviewCard() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-xl bg-slate-800/30 border border-slate-800/60 lg:col-span-2">
-              <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">6-Month Cash Trend</h3>
+              <h3 className="text-xs font-semibold text-slate-700 dark:text-[#C4C4CC] uppercase tracking-wider mb-3">6-Month Cash Trend</h3>
               <div className="space-y-2">
                 {data?.monthlyTrend?.map((m, idx) => (
                   <div key={idx} className="flex items-center gap-3 text-xs">
-                    <span className="w-16 text-slate-600 font-mono text-[11px]">{m.month}</span>
+                    <span className="w-16 text-slate-600 dark:text-[#C4C4CC] font-mono text-[11px]">{m.month}</span>
                     <div className="flex-1 bg-slate-800 rounded-full h-3 overflow-hidden flex">
                       <div
                         className="bg-emerald-500 h-full rounded-full transition-all duration-500"
@@ -137,7 +137,7 @@ export default function RevenueOverviewCard() {
                         }}
                       />
                     </div>
-                    <span className="text-slate-700 font-mono text-[11px] w-24 text-right">
+                    <span className="text-slate-700 dark:text-[#C4C4CC] font-mono text-[11px] w-24 text-right">
                       {formatINR(m.paid)}
                     </span>
                   </div>
@@ -147,21 +147,21 @@ export default function RevenueOverviewCard() {
 
             <div className="p-4 rounded-xl bg-slate-800/30 border border-slate-800/60 flex flex-col justify-between">
               <div>
-                <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">Pipeline Win Rate</h3>
+                <h3 className="text-xs font-semibold text-slate-700 dark:text-[#C4C4CC] uppercase tracking-wider mb-3">Pipeline Win Rate</h3>
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl font-black text-indigo-400">
                     {Math.round((data?.leads?.winRate || 0) * 100)}%
                   </span>
-                  <span className="text-xs text-slate-600">conversion rate</span>
+                  <span className="text-xs text-slate-600 dark:text-[#C4C4CC]">conversion rate</span>
                 </div>
-                <div className="mt-4 space-y-1.5 text-xs text-slate-600">
+                <div className="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-[#C4C4CC]">
                   <div className="flex justify-between">
                     <span>Won Deals:</span>
-                    <span className="text-slate-900 font-medium">{data?.leads?.won || 0}</span>
+                    <span className="text-slate-900 dark:text-[#F4F4F5] font-medium">{data?.leads?.won || 0}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Pipeline In Progress:</span>
-                    <span className="text-slate-900 font-medium">{data?.leads?.inProgress || 0}</span>
+                    <span className="text-slate-900 dark:text-[#F4F4F5] font-medium">{data?.leads?.inProgress || 0}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Total Deal Volume Won:</span>
@@ -170,9 +170,9 @@ export default function RevenueOverviewCard() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 flex justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 dark:text-[#A1A1AA] flex justify-between">
                 <span>Avg. Payment Cycle:</span>
-                <span className="text-slate-700 font-medium">{data?.avgPaymentDays || 0} days</span>
+                <span className="text-slate-700 dark:text-[#C4C4CC] font-medium">{data?.avgPaymentDays || 0} days</span>
               </div>
             </div>
           </div>

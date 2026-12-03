@@ -266,28 +266,28 @@ export default function VerticalLanding({ pageKey }) {
   const trackSecondary = () => trackCtaClick(page.secondaryCta, page.path, secondaryPath);
 
   return (
-    <div className="premium-page min-h-screen text-slate-900">
+    <div className="premium-page min-h-screen text-slate-900 dark:text-[#F4F4F5]">
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden border-b border-slate-200">
+        <section className="relative overflow-hidden border-b border-slate-200 dark:border-[#38383F]">
           <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-yellow-400/10 via-sky-500/5 to-transparent" />
           <div className="container-custom responsive-split-even relative py-14 sm:py-16 lg:py-24">
             <div>
               <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-amber-200 bg-amber-50 px-4 py-2">
                 <span className="h-2 w-2 rounded-full bg-yellow-300" />
-                <span className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-700">
+                <span className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-700 dark:text-[#FCD34D]">
                   {page.eyebrow}
                 </span>
               </div>
 
-              <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-5xl lg:text-6xl">
                 {page.headline}
               </h1>
-              <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-lg">
                 {page.subhead}
               </p>
-              <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-slate-600">
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                 Same ClientFlow AI product, focused on the exact workflow and pain points of {page.audience.toLowerCase()}.
               </p>
 
@@ -309,22 +309,22 @@ export default function VerticalLanding({ pageKey }) {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-black/30 sm:p-6">
-              <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-5">
+            <div className="rounded-[2rem] border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] p-5 shadow-2xl shadow-black/30 sm:p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-[#38383F] pb-5">
                 <BrandLogo showText={false} markClassName="h-12 w-12" />
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-700">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-[#6EE7B7]">
                   {page.promise}
                 </span>
               </div>
 
               <div className="mt-5 grid gap-3">
                 {page.workflow.map((step, index) => (
-                  <div key={step} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <div key={step} className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-yellow-300 text-xs font-black text-slate-950">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-yellow-300 text-xs font-black text-slate-950 dark:text-[#F4F4F5]">
                         {index + 1}
                       </span>
-                      <p className="text-sm font-black text-slate-900">{step}</p>
+                      <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">{step}</p>
                     </div>
                   </div>
                 ))}
@@ -333,11 +333,11 @@ export default function VerticalLanding({ pageKey }) {
           </div>
         </section>
 
-        <section className="border-b border-slate-200 bg-zinc-950/40 py-14 sm:py-16">
+        <section className="border-b border-slate-200 dark:border-[#38383F] bg-zinc-950/40 py-14 sm:py-16">
           <div className="container-custom">
             <div className="max-w-2xl">
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-rose-700">Problem</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-rose-700 dark:text-[#FCA5A5]">Problem</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 What this solves for {page.audience.toLowerCase()}.
               </h2>
             </div>
@@ -345,7 +345,7 @@ export default function VerticalLanding({ pageKey }) {
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {page.problems.map((problem) => (
                 <div key={problem} className="rounded-[1.5rem] border border-rose-200 bg-red-400/[0.055] p-6">
-                  <p className="text-sm font-semibold leading-relaxed text-slate-700">{problem}</p>
+                  <p className="text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{problem}</p>
                 </div>
               ))}
             </div>
@@ -355,11 +355,11 @@ export default function VerticalLanding({ pageKey }) {
         <section className="py-14 sm:py-16">
           <div className="container-custom responsive-heading-grid">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700">Outcome</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-700 dark:text-[#6EE7B7]">Outcome</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 A business workflow, not just another tool.
               </h2>
-              <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
                 The goal is not to replace specialist tools. The goal is to connect client work, sales,
                 delivery, invoices, and payment collection in one freelancer business workflow.
               </p>
@@ -375,20 +375,20 @@ export default function VerticalLanding({ pageKey }) {
           </div>
         </section>
 
-        <section className="border-y border-slate-200 bg-yellow-400/[0.045] py-14 sm:py-16">
+        <section className="border-y border-slate-200 dark:border-[#38383F] bg-yellow-400/[0.045] py-14 sm:py-16">
           <div className="container-custom">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700">Features</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700 dark:text-[#FCD34D]">Features</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
                 Same product, specific value.
               </h2>
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
               {page.features.map((feature, index) => (
-                <div key={feature} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-                  <p className="text-3xl font-black text-slate-900/15">0{index + 1}</p>
-                  <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-700">{feature}</p>
+                <div key={feature} className="rounded-[1.5rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5">
+                  <p className="text-3xl font-black text-slate-900 dark:text-[#F4F4F5]/15">0{index + 1}</p>
+                  <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{feature}</p>
                 </div>
               ))}
             </div>
@@ -397,13 +397,13 @@ export default function VerticalLanding({ pageKey }) {
 
         <section className="py-14 sm:py-16">
           <div className="container-custom rounded-[2rem] border border-amber-200 bg-yellow-300/[0.06] p-6 text-center sm:p-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700">
+            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-700 dark:text-[#FCD34D]">
               India-first, global-ready
             </p>
-            <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-4xl">
               ClientFlow AI helps freelancers build stable income, find clients, close work, and get paid.
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
               Built as an alternative to U.S. or Canada-only client-flow tools, with Indian payment workflows
               and international invoice support. Udyam No: {UDYAM_REGISTRATION_NUMBER}.
             </p>
