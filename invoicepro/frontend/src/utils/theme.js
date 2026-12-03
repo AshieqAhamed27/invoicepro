@@ -34,7 +34,7 @@ export const applyTheme = (pref = getThemePreference()) => {
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', isDark ? '#0B1220' : '#F8FAFC');
+    metaTheme.setAttribute('content', isDark ? '#111113' : '#F8FAFC');
   }
 
   if (typeof window !== 'undefined') {

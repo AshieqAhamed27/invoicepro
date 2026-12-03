@@ -100,28 +100,63 @@
 }
 
 .dark {
-    --cf-page: #0B1220;
-    --cf-surface: #111C2E;
-    --cf-subtle: #1B293E;
-    --cf-input: #0F192A;
-    --cf-text: #F1F5F9;
-    --cf-text-secondary: #CBD5E1;
-    --cf-text-muted: #94A3B8;
-    --cf-border: #475569;
-    --cf-primary: #A5B4FC;
-    --cf-primary-hover: #818CF8;
-    --cf-primary-text: #111827;
+    --cf-page: #111113;
+    --cf-surface: #1A1A1E;
+    --cf-subtle: #242429;
+    --cf-input: #161619;
+    --cf-text: #F4F4F5;
+    --cf-text-secondary: #C4C4CC;
+    --cf-text-muted: #A1A1AA;
+    --cf-border: #71717A;
+    --cf-separator: #38383F;
+    --cf-primary: #C7D2FE;
+    --cf-primary-hover: #A5B4FC;
+    --cf-primary-text: #1E1B4B;
+    --cf-link: #C7D2FE;
     --cf-success: #6EE7B7;
     --cf-warning: #FCD34D;
     --cf-danger: #FCA5A5;
 
-    --accent: #A5B4FC;
-    --accent-soft: #818CF8;
-    --accent-dim: rgba(165, 180, 252, 0.12);
-    --premium-border: rgba(71, 85, 105, 0.75);
-    --premium-border-strong: rgba(100, 116, 139, 0.9);
-    --surface-glow: 0 4px 20px rgba(2, 6, 23, 0.45);
-    --surface-glow-strong: 0 18px 40px rgba(2, 6, 23, 0.65);
+    --accent: #C7D2FE;
+    --accent-soft: #A5B4FC;
+    --accent-dim: rgba(199, 210, 254, 0.12);
+    --premium-border: #38383F;
+    --premium-border-strong: #71717A;
+    --surface-glow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    --surface-glow-strong: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.dark .btn-primary {
+    background: var(--cf-primary);
+    color: var(--cf-primary-text);
+    border-color: var(--cf-primary);
+}
+
+.dark .btn-primary:hover {
+    background: var(--cf-primary-hover);
+}
+
+.dark .btn-secondary {
+    background-color: var(--cf-subtle);
+    color: var(--cf-text);
+    border-color: var(--cf-border);
+}
+
+.dark .input,
+.dark select,
+.dark select.input {
+    background-color: var(--cf-input) !important;
+    color: var(--cf-text) !important;
+    border-color: var(--cf-border) !important;
+}
+
+.dark .input::placeholder {
+    color: var(--cf-text-muted) !important;
+}
+
+.dark select option {
+    background-color: var(--cf-subtle) !important;
+    color: var(--cf-text) !important;
 }
 
 * {
