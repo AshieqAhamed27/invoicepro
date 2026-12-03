@@ -563,7 +563,7 @@ export default function HomeClear() {
         {/* ═════════════════════════════════════════════
             WHY CLIENTFLOW OVER BASIC FREE APPS (COMPARISON)
         ═════════════════════════════════════════════ */}
-        <section className="py-20 sm:py-28 bg-[#f8fafc]">
+        <section className="py-20 sm:py-28 bg-[#F8FAFC] dark:bg-[#111113]">
           <div className="container-custom">
             <div className="max-w-3xl">
               <span className="premium-eyebrow mb-3">The Truth About "Free" Invoicing</span>
