@@ -159,6 +159,31 @@
     color: var(--cf-text) !important;
 }
 
+/* Guarantee no white-on-white or pastel-on-white cards/sections in Dark Mode */
+.dark :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80):not(.qr-box):not([data-qr]) {
+    background-color: var(--cf-surface) !important;
+}
+
+.dark :is(.bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/80, .bg-\[\#f8fafc\], .bg-\[\#F8FAFC\]) {
+    background-color: var(--cf-page) !important;
+}
+
+.dark :is(.bg-slate-100, .bg-indigo-50, .bg-emerald-50, .bg-amber-50, .bg-sky-50, .bg-rose-50, .bg-violet-50) {
+    background-color: var(--cf-subtle) !important;
+}
+
+.dark :is(.text-slate-950, .text-slate-900, .text-slate-800):not(.btn-primary):not(.btn-primary *) {
+    color: var(--cf-text) !important;
+}
+
+.dark :is(.text-slate-700, .text-slate-600):not(.btn-primary):not(.btn-primary *) {
+    color: var(--cf-text-secondary) !important;
+}
+
+.dark .text-slate-500:not(.btn-primary):not(.btn-primary *) {
+    color: var(--cf-text-muted) !important;
+}
+
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
