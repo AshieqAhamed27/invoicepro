@@ -204,7 +204,7 @@ export default function HomeClear() {
               
               {/* Left Column: Value Proposition & High-Converting CTAs */}
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3.5 py-1.5 text-xs font-bold text-indigo-700 dark:text-[#C7D2FE] shadow-sm backdrop-blur-md mb-6 animate-pulse-soft">
+                <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/80 dark:bg-[#242429] px-3.5 py-1.5 text-xs font-bold text-indigo-700 dark:text-[#C7D2FE] shadow-sm backdrop-blur-md mb-6 animate-pulse-soft">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -225,19 +225,19 @@ export default function HomeClear() {
 
                 {/* Quick Trust Highlights */}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-                  <div className="rounded-xl border border-emerald-200 bg-white/80 p-3 shadow-sm backdrop-blur-sm">
+                  <div className="rounded-xl border border-emerald-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
                     <p className="text-xs font-black text-emerald-700 dark:text-[#6EE7B7]">⚡ UPI & WhatsApp</p>
                     <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">1-click WhatsApp send + UPI QR</p>
                   </div>
-                  <div className="rounded-xl border border-purple-200 bg-white/80 p-3 shadow-sm backdrop-blur-sm">
+                  <div className="rounded-xl border border-purple-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
                     <p className="text-xs font-black text-purple-700">✨ Plain English AI</p>
                     <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">Auto-fill invoice in 1 second</p>
                   </div>
-                  <div className="rounded-xl border border-rose-200 bg-white/80 p-3 shadow-sm backdrop-blur-sm">
+                  <div className="rounded-xl border border-rose-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
                     <p className="text-xs font-black text-rose-700 dark:text-[#FCA5A5]">⚖️ Legal Notice</p>
                     <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">Contract Act & MSME Samadhaan</p>
                   </div>
-                  <div className="rounded-xl border border-indigo-200 bg-white/80 p-3 shadow-sm backdrop-blur-sm">
+                  <div className="rounded-xl border border-indigo-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
                     <p className="text-xs font-black text-indigo-700 dark:text-[#C7D2FE]">🌍 Wise & SWIFT</p>
                     <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">0% GST export under LUT</p>
                   </div>
@@ -299,19 +299,19 @@ export default function HomeClear() {
 
                 {/* Stats Row - Perfect 2x2 grid on mobile, 4 across on desktop */}
                 <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 border-t border-slate-200/80 pt-6">
-                  <div className="bg-white/60 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
+                  <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">30 Days</p>
                     <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Full Free Trial</p>
                   </div>
-                  <div className="bg-white/60 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
+                  <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0 / $0</p>
                     <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">No Card Needed</p>
                   </div>
-                  <div className="bg-white/60 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
+                  <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹ & USD</p>
                     <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Global & Domestic</p>
                   </div>
-                  <div className="bg-white/60 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
+                  <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-emerald-600">100% Direct</p>
                     <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">To Your Bank A/C</p>
                   </div>
@@ -420,7 +420,7 @@ export default function HomeClear() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 dark:text-[#6EE7B7] text-[10px] font-black uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-[#242429] border border-emerald-200 text-emerald-700 dark:text-[#6EE7B7] text-[10px] font-black uppercase tracking-wider">
                         Pending Settlement
                       </span>
                       <p className="text-xs font-bold text-slate-400 mt-1">INV-2026-042</p>
@@ -428,7 +428,7 @@ export default function HomeClear() {
                   </div>
 
                   {/* Bill To & Due Date */}
-                  <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50/70 p-3.5 rounded-xl border border-slate-100 mb-6">
+                  <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50/70 dark:bg-[#161619] p-3.5 rounded-xl border border-slate-100 mb-6">
                     <div>
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Client</span>
                       <p className="font-bold text-slate-800 dark:text-[#F4F4F5]">Acme Global Media</p>
@@ -499,7 +499,7 @@ export default function HomeClear() {
                         <div className="min-w-0">
                           <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">Scan with any UPI app</p>
                           <p className="text-[11px] text-slate-500 dark:text-[#A1A1AA] mt-0.5">Instant settlement to your bank account via GPay, PhonePe, Paytm</p>
-                          <span className="mt-2 inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-[#6EE7B7] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                          <span className="mt-2 inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-[#6EE7B7] bg-emerald-50 dark:bg-[#242429] px-2 py-0.5 rounded border border-emerald-200">
                             ✓ Direct to your UPI ID
                           </span>
                         </div>
@@ -508,7 +508,7 @@ export default function HomeClear() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">International Wire & Card</span>
-                          <span className="text-[10px] font-bold text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50 dark:bg-[#242429] px-2 py-0.5 rounded">
                             US/UK Ready
                           </span>
                         </div>
@@ -532,7 +532,7 @@ export default function HomeClear() {
                       <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                       <span>1-Click Client WhatsApp Share</span>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-black border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-[#242429] text-emerald-800 text-[11px] font-black border border-emerald-200">
                       💬 Open in WhatsApp
                     </span>
                   </div>
@@ -587,15 +587,15 @@ export default function HomeClear() {
                   <tr className="border-b border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-500 dark:text-[#A1A1AA]">
                     <th className="p-4 sm:p-5">The Real Problem</th>
                     <th className="p-4 sm:p-5 text-slate-400">Free Tools (Zoho / Static PDFs)</th>
-                    <th className="p-4 sm:p-5 text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50/70">ClientFlow AI (Built for Freelancers)</th>
+                    <th className="p-4 sm:p-5 text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50/70 dark:bg-[#242429]">ClientFlow AI (Built for Freelancers)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {comparisonRows.map((row, i) => (
-                    <tr key={i} className="hover:bg-slate-50/50 transition">
+                    <tr key={i} className="hover:bg-slate-50/50 dark:bg-[#161619] transition">
                       <td className="p-4 sm:p-5 font-bold text-slate-900 dark:text-[#F4F4F5]">{row.problem}</td>
                       <td className="p-4 sm:p-5 text-slate-500 dark:text-[#A1A1AA]">{row.free}</td>
-                      <td className="p-4 sm:p-5 font-bold text-emerald-800 bg-indigo-50/30">
+                      <td className="p-4 sm:p-5 font-bold text-emerald-800 bg-indigo-50/30 dark:bg-[#242429]">
                         ✓ {row.cf}
                       </td>
                     </tr>
@@ -606,7 +606,7 @@ export default function HomeClear() {
 
             {/* Money Safety Guarantee Cards */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-sm">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 dark:bg-[#242429] p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-emerald-700 dark:text-[#6EE7B7]">
                   <span className="text-xl">🛡️</span>
                   <h4 className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">100% Direct Payouts</h4>
@@ -616,7 +616,7 @@ export default function HomeClear() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-5 shadow-sm">
+              <div className="rounded-2xl border border-rose-200 bg-rose-50/50 dark:bg-[#242429] p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-rose-700 dark:text-[#FCA5A5]">
                   <span className="text-xl">⚖️</span>
                   <h4 className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">Legal Demand Notice</h4>
@@ -626,7 +626,7 @@ export default function HomeClear() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 shadow-sm">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/50 dark:bg-[#242429] p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-amber-700 dark:text-[#FCD34D]">
                   <span className="text-xl">📄</span>
                   <h4 className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">Dynamic QR in PDF</h4>
@@ -636,7 +636,7 @@ export default function HomeClear() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 shadow-sm">
+              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 dark:bg-[#242429] p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-indigo-700 dark:text-[#C7D2FE]">
                   <span className="text-xl">🇮🇳</span>
                   <h4 className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">Founder Support</h4>
@@ -721,7 +721,7 @@ export default function HomeClear() {
                   key={step}
                   className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] p-6 shadow-sm hover:shadow-md transition relative"
                 >
-                  <span className="text-xs font-mono font-black text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
+                  <span className="text-xs font-mono font-black text-indigo-600 bg-indigo-50 dark:bg-[#242429] px-2.5 py-1 rounded-md border border-indigo-200">
                     Step {step}
                   </span>
                   <h3 className="mt-4 text-base font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h3>
@@ -785,7 +785,7 @@ export default function HomeClear() {
                 </span>
 
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 dark:text-[#C7D2FE] text-[10px] font-black uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-indigo-50 dark:bg-[#242429] border border-indigo-200 text-indigo-700 dark:text-[#C7D2FE] text-[10px] font-black uppercase tracking-wider">
                     Pro Plan
                   </span>
                   <div className="mt-4 flex items-baseline gap-2">
@@ -854,7 +854,7 @@ export default function HomeClear() {
         ═════════════════════════════════════════════ */}
         <section className="py-20 bg-white dark:bg-[#1A1A1E] border-t border-slate-200 dark:border-[#38383F]">
           <div className="container-custom">
-            <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/80 p-8 sm:p-14 shadow-lg text-center max-w-4xl mx-auto">
+            <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 dark:from-[#1A1A1E] via-white dark:via-[#1A1A1E] to-purple-50/80 dark:to-[#111113] p-8 sm:p-14 shadow-lg text-center max-w-4xl mx-auto">
               <span className="premium-eyebrow mb-4">Start Today Without Risk</span>
               <h2 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-[#F4F4F5] tracking-tight leading-tight">
                 Ready to stop chasing payments?

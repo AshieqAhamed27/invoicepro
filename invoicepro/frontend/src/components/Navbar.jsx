@@ -65,8 +65,8 @@ export default function Navbar() {
 
   const navClass = ({ isActive }) =>
     isActive
-      ? 'text-indigo-600 bg-indigo-50 border-indigo-200 font-bold'
-      : 'text-slate-600 dark:text-[#C4C4CC] border-transparent hover:text-slate-950 dark:text-[#F4F4F5] hover:bg-slate-100/80 font-semibold';
+      ? 'text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50 dark:bg-[#242429] border-indigo-200 dark:border-[#38383F] font-bold'
+      : 'text-slate-600 dark:text-[#C4C4CC] border-transparent hover:text-slate-950 dark:hover:text-[#F4F4F5] hover:bg-slate-100/80 dark:hover:bg-[#242429] font-semibold';
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -168,6 +168,15 @@ export default function Navbar() {
               <NavLink to="/login" className={(state) => `rounded-lg border px-3 py-2 font-semibold ${navClass(state)}`}>
                 Login
               </NavLink>
+              <button
+                type="button"
+                onClick={cycleTheme}
+                aria-label={`Switch theme (current: ${themePref})`}
+                title={`Theme: ${themePref} (click to switch)`}
+                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                {themeBadgeLabel}
+              </button>
               <button type="button" onClick={openStartFree} className="btn btn-primary py-2 px-4 text-xs uppercase tracking-wider">
                 Start 30 Days Free
               </button>
