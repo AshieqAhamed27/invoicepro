@@ -33,7 +33,6 @@ export default function Signup() {
     email: '',
     phone: '',
     password: '',
-    linkedinUrl: '',
     companyName: '',
     persona: 'freelancer',
     freelanceExperience: 'beginner'
@@ -100,31 +99,17 @@ export default function Signup() {
       return;
     }
 
-    let rawLinkedin = (form.linkedinUrl || '').trim();
-    if (!rawLinkedin) {
-      setError('Please enter your LinkedIn profile link.');
-      return;
-    }
-    if (!/^https?:\/\//i.test(rawLinkedin)) {
-      rawLinkedin = `https://${rawLinkedin}`;
-    }
-    if (!/linkedin\.com\//i.test(rawLinkedin)) {
-      setError('Please enter a valid LinkedIn profile URL (e.g. https://linkedin.com/in/your-name).');
-      return;
-    }
-
     if (form.password.length < 8) {
       setError('Password must be at least 8 characters.');
       return;
     }
 
     setLoading(true);
-    trackEvent('signup_submit', { method: 'email_and_linkedin' });
+    trackEvent('signup_submit', { method: 'email' });
 
     try {
       const res = await api.post('/auth/signup', {
-        ...form,
-        linkedinUrl: rawLinkedin
+        ...form
       });
       setAuth(res.data.token, res.data.user);
       trackEvent('sign_up', {
