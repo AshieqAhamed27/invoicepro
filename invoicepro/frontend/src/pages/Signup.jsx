@@ -242,27 +242,6 @@ export default function Signup() {
                   />
               </div>
 
-              {/* LinkedIn Profile Link - Required */}
-              <div className="space-y-1.5">
-                  <div className="flex items-center justify-between ml-1">
-                    <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
-                      LinkedIn Profile Link <span className="text-emerald-600 font-bold">*</span>
-                    </p>
-                    <span className="text-[10px] font-bold text-emerald-600">Required</span>
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="https://www.linkedin.com/in/your-name"
-                    value={form.linkedinUrl}
-                    onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
-                    className="input py-4 bg-slate-50 dark:bg-[#161619] border-slate-200 dark:border-[#38383F] focus:bg-white dark:bg-[#1A1A1E] font-medium"
-                  />
-                  <p className="text-[11px] text-slate-600 dark:text-[#C4C4CC] ml-1">
-                    Used so we can view your profile and message you directly on LinkedIn.
-                  </p>
-              </div>
-
               {/* Role Selection */}
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between ml-1">
