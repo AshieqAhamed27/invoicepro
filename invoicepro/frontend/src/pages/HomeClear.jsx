@@ -76,7 +76,7 @@ const faqs = [
   ['How do US, UK, and foreign clients pay?', 'They pay in USD, EUR, or GBP via credit/debit card, Wise, PayPal, or direct SWIFT international bank wire. Under Section 16 of the IGST Act, cross-border freelance service export is 100% zero-rated under LUT.'],
   ['How does the 1-Click Payment Tracker work?', 'When a client pays, toggle "Mark as Paid" with 1 click. ClientFlow AI instantly flags the invoice as paid, automatically pauses all pending WhatsApp/email payment chasers, and updates your monthly revenue analytics in real time.'],
   ['Does ClientFlow AI hold or escrow my money?', 'Never. We never touch, hold, or deduct any fees from your client money. When clients pay via UPI QR, Wise, or Bank Transfer, 100% of the funds go straight into your personal bank account. We only make money when you subscribe to our software Pro plan.'],
-  ['What happens to my data if my trial ends?', 'Your data is 100% safe and never locked. You retain full access to view, download, and export all your past invoices and client history to Excel anytime.']
+  ['What happens to my data if my trial ends?', 'Your data is protected with HTTPS encryption in transit, hashed passwords, and JWT-based authentication. You retain full access to view, download, and export all your past invoices and client history to Excel anytime.']
 ];
 
 const trustBadges = [
@@ -163,7 +163,7 @@ export default function HomeClear() {
   }, []);
 
   useDocumentMeta({
-    title: `${COMPANY_NAME} | Get Paid 3x Faster. Zero Payment Chasing.`,
+    title: `${COMPANY_NAME} | Smart Invoicing & Payment Management for Freelancers`,
     description: 'The smart invoicing and billing workspace built for Indian freelancers. Accept UPI and international payments, automate WhatsApp payment follow-ups, and get direct bank deposits.',
     path: '/'
   });
@@ -239,7 +239,7 @@ export default function HomeClear() {
                   </div>
                   <div className="rounded-xl border border-indigo-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
                     <p className="text-xs font-black text-indigo-700 dark:text-[#C7D2FE]">🌍 Wise & SWIFT</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">0% GST export under LUT</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">GST-compliant invoicing and LUT support for eligible exports of services.</p>
                   </div>
                 </div>
 
@@ -364,8 +364,8 @@ export default function HomeClear() {
                     ⚖️
                   </div>
                   <div>
-                    <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">Legal Recovery Protected</p>
-                    <p className="text-[10px] font-bold text-rose-600">Contract Act & MSME Samadhaan</p>
+                    <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">Payment Demand Notices</p>
+                    <p className="text-[10px] font-bold text-rose-600">Generate professional payment demand notices for overdue invoices. Legal recovery options depend on applicable laws, contractual terms and MSME eligibility.</p>
                   </div>
                 </div>
 
@@ -550,10 +550,10 @@ export default function HomeClear() {
             <div className="max-w-3xl">
               <span className="premium-eyebrow mb-3">The Truth About "Free" Invoicing</span>
               <h2 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-[#F4F4F5] tracking-tight leading-tight">
-                Why serious freelancers choose ClientFlow over free Zoho.
+                Why Indian freelancers choose ClientFlow AI.
               </h2>
               <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-[#C4C4CC] leading-relaxed">
-                Free tools generate static PDFs. But when clients ignore emails, delay payment by 45 days, or pay via PayPal with a 7% currency loss, you lose thousands. Here is what makes ClientFlow different:
+                Built specifically for Indian freelancers—combining UPI QR &amp; international invoicing, automated WhatsApp follow-ups, and GST-ready workflows in one place:
               </p>
             </div>
 
@@ -568,7 +568,7 @@ export default function HomeClear() {
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-500 dark:text-[#A1A1AA]">
                     <th className="p-4 sm:p-5">The Real Problem</th>
-                    <th className="p-4 sm:p-5 text-slate-400">Free Tools (Zoho / Static PDFs)</th>
+                    <th className="p-4 sm:p-5 text-slate-400">Generic Invoicing</th>
                     <th className="p-4 sm:p-5 text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50/70 dark:bg-[#242429]">ClientFlow AI (Built for Freelancers)</th>
                   </tr>
                 </thead>
