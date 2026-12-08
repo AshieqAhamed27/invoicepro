@@ -45,7 +45,7 @@ const planData = {
     id: 'monthly',
     label: 'Pro Monthly Subscription',
     badge: 'Most Flexible',
-    price: { INR: '₹499', USD: '$9' },
+    price: { INR: '₹299', USD: '$9' },
     period: 'per month',
     description: 'Full Pro access billed month-to-month. Perfect for active freelancers and consultants who want maximum flexibility.',
     features: [

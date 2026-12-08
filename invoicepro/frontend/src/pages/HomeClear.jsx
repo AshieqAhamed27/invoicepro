@@ -771,7 +771,7 @@ export default function HomeClear() {
                     Pro Plan
                   </span>
                   <div className="mt-4 flex items-baseline gap-2">
-                    <h3 className="text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹499</h3>
+                    <h3 className="text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹299</h3>
                     <span className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA]">/ month</span>
                   </div>
                   <p className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA] mt-1">Full automated freelance & client operating system</p>
@@ -791,7 +791,7 @@ export default function HomeClear() {
                     to="/payments"
                     className="block w-full btn btn-primary py-4 rounded-xl text-xs font-black uppercase tracking-wider text-center"
                   >
-                    Upgrade to Pro (₹499) →
+                    Upgrade to Pro (₹299) →
                   </Link>
                 </div>
               </div>

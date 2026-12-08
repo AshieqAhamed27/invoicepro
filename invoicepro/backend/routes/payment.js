@@ -60,7 +60,7 @@ const normalizeMarket = (market) => {
 
 const planDetails = {
     monthly: {
-        amount: getConfiguredAmount('PRO_MONTHLY_AMOUNT', 499),
+        amount: getConfiguredAmount('PRO_MONTHLY_AMOUNT', 299),
         globalAmount: getConfiguredAmount('PRO_MONTHLY_USD_AMOUNT', 9),
         globalCurrency: DEFAULT_GLOBAL_CURRENCY,
         label: 'Pro Monthly',

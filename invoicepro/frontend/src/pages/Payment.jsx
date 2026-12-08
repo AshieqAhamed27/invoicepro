@@ -23,7 +23,7 @@ const loadRazorpayScript = () => {
 
 const planDetails = {
   monthly: {
-    amount: 499,
+    amount: 299,
     currency: "INR",
     label: "Pro Monthly",
     note: "Full Pro workflow with monthly billing for active freelancers who want flexibility.",

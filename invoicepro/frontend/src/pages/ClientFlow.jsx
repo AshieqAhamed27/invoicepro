@@ -343,7 +343,7 @@ export default function ClientFlow() {
                       ClientFlow AI Pro
                     </span>
                     <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
-                      ₹499/mo
+                      ₹299/mo
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200 mt-1">
