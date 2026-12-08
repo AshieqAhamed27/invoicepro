@@ -297,6 +297,38 @@ export default function ClientFlow() {
           </div>
         </section>
 
+        {/* ─── Point 3: Money-First Summary (100% Real Workspace Data) ─── */}
+        <section className="mb-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total received</p>
+            <p className="mt-2 text-2xl sm:text-3xl font-black text-emerald-700 tabular-nums">
+              {formatCurrency(counts.paidAmount)}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">{counts.paidInvoices} paid invoice{counts.paidInvoices === 1 ? '' : 's'}</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Outstanding</p>
+            <p className="mt-2 text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">
+              {formatCurrency(counts.pendingAmount)}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">{counts.pendingInvoices} unpaid invoice{counts.pendingInvoices === 1 ? '' : 's'}</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overdue</p>
+            <p className="mt-2 text-2xl sm:text-3xl font-black text-rose-700 tabular-nums">
+              {formatCurrency(overdueInvoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0))}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">{overdueInvoices.length} overdue</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active clients</p>
+            <p className="mt-2 text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">
+              {counts.leads}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">{counts.proposals} proposal{counts.proposals === 1 ? '' : 's'}</p>
+          </div>
+        </section>
+
         {/* ─── 1. Pro Upgrade Card for Non-Pro ─── */}
         {!isPro ? (
           <div className="mb-8 overflow-hidden rounded-2xl border border-indigo-200 dark:border-indigo-500/20 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-indigo-500/10 p-5 shadow-sm relative">
