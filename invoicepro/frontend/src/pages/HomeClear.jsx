@@ -69,7 +69,7 @@ const protectionItems = [
 
 const faqs = [
   ['Is ClientFlow AI a job marketplace?', 'No. ClientFlow AI does not sell leads or take a 20% platform cut. You keep 100% of your earnings from clients you source directly.'],
-  ['How does ClientFlow AI make money if there is 0% commission on my payments?', 'We never touch, hold, or take a percentage cut from your client payments. 100% goes straight from your client to your bank account or UPI ID. ClientFlow AI operates as a pure software product and makes money solely through our affordable Pro subscription (₹499/month or ₹1,999/year).'],
+  ['How does ClientFlow AI make money if there is 0% commission on my payments?', 'We never touch, hold, or take a percentage cut from your client payments. 100% goes straight from your client to your bank account or UPI ID. ClientFlow AI operates as a pure software product and makes money solely through our affordable Pro subscription (₹299/month or ₹1,999/year).'],
   ['How do Indian clients pay?', 'They scan the dynamic UPI QR code on the invoice or downloaded PDF using any UPI app (GPay, PhonePe, Paytm, BHIM) or pay via cards/netbanking. Money deposits directly into your bank account in seconds.'],
   ['Can clients pay directly from the downloaded PDF invoice?', 'Yes! Every invoice PDF generated and downloaded has your dynamic UPI QR code embedded directly into the document. Clients can print it or scan it straight off their laptop or tablet screen using any phone camera or UPI app.'],
   ['What if a client delays, refuses to pay, or ghosts me?', 'ClientFlow AI includes a built-in 1-Click Formal Legal Demand Notice Generator. If a client is overdue, you can instantly export a formal pre-action recovery notice citing Section 73 of the Indian Contract Act, 1872 and MSME Samadhaan terms, setting a strict 7-day cure period before statutory recovery proceedings.'],
@@ -275,7 +275,7 @@ export default function HomeClear() {
                     to="/payments"
                     className="py-4 px-5 text-sm font-bold text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-600 text-center transition"
                   >
-                    View Pricing (₹499/mo)
+                    View Pricing (₹299/mo)
                   </Link>
                 </div>
 

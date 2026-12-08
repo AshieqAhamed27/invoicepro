@@ -395,7 +395,7 @@ export default function Navbar() {
                   </a>
                   <NavLink to="/payments" onClick={closeMenu} className={mobileItemClass}>
                     <span className="block text-sm font-black">Pricing</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Simple ₹499/mo Pro plan</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Simple ₹299/mo Pro plan</span>
                   </NavLink>
                 </>
               )}
@@ -422,7 +422,7 @@ export default function Navbar() {
                 <>
                   {!isPro ? (
                     <NavLink to="/payments" onClick={closeMenu} className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-4 py-3 font-black text-slate-950 dark:text-[#F4F4F5] text-center uppercase tracking-wider text-xs shadow-md">
-                      Upgrade to Pro (₹499/mo)
+                      Upgrade to Pro (₹299/mo)
                     </NavLink>
                   ) : (
                     <NavLink to="/payment" onClick={closeMenu} className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 font-black text-emerald-800 text-center text-xs">

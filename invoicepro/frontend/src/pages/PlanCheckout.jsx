@@ -87,7 +87,7 @@ const planData = {
       'Full Pro workspace access for 90 days (approx. ₹299/mo)',
       'One-time payment — NO auto-recurring monthly subscription',
       'Includes all AI tools, GST invoice generator & payment tracking',
-      'Save 40% compared to paying ₹499 monthly'
+      'One-time checkout for 3 months of full Pro access'
     ],
     ctaText: 'Claim Founder Pass',
     checkoutType: 'one_time'

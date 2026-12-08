@@ -11,7 +11,7 @@ const markets = {
   india: {
     label: 'India billing',
     detail: 'INR checkout with Razorpay, UPI, cards, and supported Indian payment methods.',
-    monthly: 'Rs 499',
+    monthly: 'Rs 299',
     yearly: 'Rs 1,999',
     founder: 'Rs 899',
     setupStart: 'Rs 999',
@@ -79,7 +79,7 @@ const paymentOptions = [
     points: [
       '90 days of full Pro workspace access for Rs 899 (Rs 299/mo)',
       'One-time payment — NO auto-recurring monthly charges',
-      'Save 40% compared to paying Rs 499 monthly for 3 months'
+      'One-time checkout for 3 months of full Pro access'
     ]
   },
   {
@@ -107,7 +107,7 @@ const whyPay = [
 ];
 
 const checkoutSteps = [
-  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly (₹499), or Pro Annual (₹1,999).'],
+  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly (₹299), or Pro Annual (₹1,999).'],
   ['Login or signup', 'A workspace account is required so access can be attached to the correct user.'],
   ['Pay securely', 'Checkout runs through configured payment providers such as Razorpay.'],
   ['Use the workflow', 'New users get 30 days free. After that, paid Pro software plans can be used when needed.']
