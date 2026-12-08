@@ -162,6 +162,11 @@ export default function ClientFlow() {
     return list.slice(0, 5);
   }, [data.invoiceData]);
 
+  const overdueInvoices = useMemo(() => {
+    const list = data.invoiceData?.invoices || [];
+    return list.filter((inv) => String(inv.status || '').toLowerCase() === 'overdue');
+  }, [data.invoiceData]);
+
   const hasPayoutConfigured = Boolean(
     user.upiId ||
     user.accountNumber ||
