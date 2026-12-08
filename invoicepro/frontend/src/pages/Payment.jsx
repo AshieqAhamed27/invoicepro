@@ -915,7 +915,7 @@ export default function Payment() {
   };
 
   const handleCancelSubscription = async () => {
-    if (!window.confirm('Cancel this subscription at the end of the current billing cycle?')) return;
+    if (!window.confirm('Cancel this subscription? If within 7 days of payment, you will receive a full automatic refund immediately. Otherwise, it will cancel at the end of the current billing cycle.')) return;
 
     try {
       setCancelLoading(true);

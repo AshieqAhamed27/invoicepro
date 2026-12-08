@@ -862,9 +862,10 @@ router.post('/razorpay/subscription/verify', protect, async(req, res) => {
     }
 });
 
+const AUTO_REFUND_WINDOW_DAYS = 7;
+
 router.post('/razorpay/subscription/cancel', protect, async(req, res) => {
     try {
-        const cancelAtCycleEnd = req.body?.cancelAtCycleEnd !== false;
         const subscription = await BillingSubscription.findOne({
             user: req.user._id,
             providerSubscriptionId: req.user.razorpaySubscriptionId
@@ -872,9 +873,17 @@ router.post('/razorpay/subscription/cancel', protect, async(req, res) => {
 
         if (!subscription) return res.status(404).json({ message: 'Active subscription not found' });
 
+        const cycleStart = subscription.currentStart || subscription.createdAt;
+        const withinRefundWindow = Boolean(
+            cycleStart && (Date.now() - new Date(cycleStart).getTime()) <= AUTO_REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000
+        );
+        const cancelAtCycleEnd = withinRefundWindow ? false : (req.body?.cancelAtCycleEnd !== false);
+
         if (process.env.PAYMENT_SIMULATION === 'true') {
             subscription.status = cancelAtCycleEnd ? 'cancel_scheduled' : 'cancelled';
-            subscription.latestEvent = 'simulation.subscription.cancelled';
+            subscription.latestEvent = withinRefundWindow
+                ? 'simulation.subscription.cancelled_refunded'
+                : 'simulation.subscription.cancelled';
             if (!cancelAtCycleEnd) subscription.endedAt = new Date();
             await subscription.save();
 
@@ -886,7 +895,15 @@ router.post('/razorpay/subscription/cancel', protect, async(req, res) => {
                 await setUserFree(user, 'cancelled');
             }
 
-            return res.json({ message: 'Subscription cancelled', user: serializeUser(user), subscription });
+            return res.json({
+                message: withinRefundWindow
+                    ? 'Subscription cancelled and full refund initiated automatically (7-day guarantee).'
+                    : 'Subscription will cancel at the end of your current billing cycle.',
+                refunded: withinRefundWindow,
+                refund: withinRefundWindow ? { id: `sim_refund_${Date.now()}`, status: 'processed' } : null,
+                user: serializeUser(user),
+                subscription
+            });
         }
 
         const authHeader = getRazorpayAuthHeader();
@@ -907,9 +924,38 @@ router.post('/razorpay/subscription/cancel', protect, async(req, res) => {
         }
 
         Object.assign(subscription, mapSubscriptionEntity(razorpayRes.body), {
-            latestEvent: 'subscription.cancel_requested'
+            latestEvent: withinRefundWindow ? 'subscription.cancelled_refund_requested' : 'subscription.cancel_requested'
         });
         await subscription.save();
+
+        let refundResult = { ok: false, body: null };
+        if (withinRefundWindow) {
+            let paymentId = subscription.lastPaymentId || '';
+            if (!paymentId) {
+                const invoicesRes = await requestRazorpay({
+                    method: 'GET',
+                    path: `/v1/invoices?subscription_id=${encodeURIComponent(subscription.providerSubscriptionId)}&count=5`,
+                    authHeader
+                });
+                const items = Array.isArray(invoicesRes.body?.items) ? invoicesRes.body.items : [];
+                const paidInvoice = items.find((inv) => inv.status === 'paid' && inv.payment_id);
+                if (paidInvoice) paymentId = paidInvoice.payment_id;
+            }
+
+            if (paymentId) {
+                refundResult = await requestRazorpay({
+                    path: `/v1/payments/${encodeURIComponent(paymentId)}/refund`,
+                    authHeader,
+                    payload: {
+                        notes: {
+                            reason: '7-day cancellation auto-refund',
+                            userId: String(req.user._id),
+                            subscriptionId: subscription.providerSubscriptionId
+                        }
+                    }
+                });
+            }
+        }
 
         const user = await User.findById(req.user._id);
         if (cancelAtCycleEnd && subscription.currentEnd && subscription.currentEnd > new Date()) {
@@ -919,7 +965,19 @@ router.post('/razorpay/subscription/cancel', protect, async(req, res) => {
             await setUserFree(user, 'cancelled');
         }
 
-        res.json({ message: 'Subscription cancelled', user: serializeUser(user), subscription });
+        const message = withinRefundWindow
+            ? (refundResult.ok
+                ? 'Subscription cancelled and full refund initiated automatically.'
+                : 'Subscription cancelled. Automatic refund could not be triggered—please contact support with your subscription ID.')
+            : 'Subscription will cancel at the end of your current billing cycle (past the 7-day refund window).';
+
+        res.json({
+            message,
+            refunded: Boolean(withinRefundWindow && refundResult.ok),
+            refund: refundResult.ok ? refundResult.body : null,
+            user: serializeUser(user),
+            subscription
+        });
     } catch (err) {
         console.error('Razorpay subscription cancel error:', err.message);
         res.status(500).json({ message: 'Unable to cancel subscription' });
