@@ -37,7 +37,7 @@ const workflowSteps = [
 
 const freeIncludes = [
   { icon: '✨', title: 'Plain English AI Invoicing', text: 'Type what you worked on in 1 simple sentence. AI auto-fills client name, price, deliverables, and due dates in 1 second.' },
-  { icon: '⚡', title: 'Direct UPI QR (0% Escrow)', text: 'Clients scan with GPay, PhonePe, or Paytm. 100% direct bank settlement in 10s with ₹0 platform cuts and zero middleman holds.' },
+  { icon: '⚡', title: 'Direct UPI QR (0% Escrow)', text: 'Clients scan with GPay, PhonePe, or Paytm. Receive payments directly into your bank account with ₹0 platform cuts.' },
   { icon: '💬', title: '1-Click Direct WhatsApp Invoicing', text: 'Send invoice links and UPI QR codes straight to your client’s WhatsApp with 1 tap. Pre-formatted polite payment reminders ensure you get paid without awkward follow-ups.' },
   { icon: '📄', title: 'QR Code Embedded in PDF', text: 'Every downloaded or printed PDF invoice has your live UPI QR code right on the page for instant scan-to-pay convenience.' },
   { icon: '⚖️', title: 'Legal Demand Notice Engine', text: '1-click formal legal demand notice citing Section 73 Indian Contract Act & MSME Samadhaan with a 7-day cure period for delayed or ghosting clients.' },
@@ -95,7 +95,7 @@ const comparisonRows = [
   {
     problem: 'How Clients Pay in India',
     free: 'Bank account number typed on a static PDF (clients delay for weeks)',
-    cf: 'Dynamic UPI QR Code right on the web & inside the downloaded PDF — client scans & pays in 10s via GPay, PhonePe, or Paytm'
+    cf: 'Dynamic UPI QR Code right on the web & inside the downloaded PDF — client scans & pays directly into your bank account via GPay, PhonePe, or Paytm'
   },
   {
     problem: 'Delayed, Ghosting, or Non-Paying Clients',
@@ -213,14 +213,14 @@ export default function HomeClear() {
                 </div>
 
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-[#F4F4F5] leading-[1.05]">
-                  Get paid 3x faster.<br />
+                  Do the work. Send the invoice.<br />
                   <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-                    Zero payment chasing.
+                    Get paid.
                   </span>
                 </h1>
 
                 <p className="mt-6 text-lg sm:text-xl font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC] max-w-2xl">
-                  Send high-trust invoices with dynamic UPI QR & foreign currency rails. Automatically follow up on WhatsApp & email when clients delay. Money settles straight into your bank account with zero platform cut.
+                  Create professional invoices, collect UPI and international payments, automate reminders, and manage your clients — all from one workspace.
                 </p>
 
                 {/* Quick Trust Highlights */}
@@ -332,7 +332,7 @@ export default function HomeClear() {
                   </div>
                   <div>
                     <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">₹25,000 Settled</p>
-                    <p className="text-[10px] font-bold text-emerald-600">Via UPI · 10s instant deposit</p>
+                    <p className="text-[10px] font-bold text-emerald-600">Via UPI · Direct to your bank</p>
                   </div>
                 </div>
 
@@ -642,7 +642,7 @@ export default function HomeClear() {
                   <h4 className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">Founder Support</h4>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
-                  Built by Ashieq for Indian freelancers tired of payment delays and hidden FX fees. Direct 24/7 founder support via{' '}
+                  Built by Ashieq for Indian freelancers tired of payment delays and hidden FX fees. Direct founder support via{' '}
                   <a
                     href="https://wa.me/919080963704"
                     target="_blank"
@@ -800,7 +800,7 @@ export default function HomeClear() {
                     <li className="flex items-center gap-2">✓ 1-Click WhatsApp overdue chasers & escalation notices</li>
                     <li className="flex items-center gap-2">✓ 1-Click Legal Demand Notice generator</li>
                     <li className="flex items-center gap-2">✓ 1-Click payment tracking & status ledger</li>
-                    <li className="flex items-center gap-2">✓ Priority 24/7 founder WhatsApp support</li>
+                    <li className="flex items-center gap-2">✓ Direct founder support</li>
                   </ul>
                 </div>
 
