@@ -543,24 +543,6 @@ export default function HomeClear() {
         </section>
 
         {/* ═════════════════════════════════════════════
-            INFINITE MARQUEE BRAND TRUST STRIP
-        ═════════════════════════════════════════════ */}
-        <section className="border-y border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] py-6">
-          <div className="marquee-container">
-            <div className="marquee-content">
-              {marqueeItems.concat(marqueeItems).map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3 shrink-0">
-                  <span className="text-sm font-black uppercase tracking-wider text-slate-700 dark:text-[#C4C4CC]">
-                    {item}
-                  </span>
-                  <span className="text-slate-300">✦</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═════════════════════════════════════════════
             WHY CLIENTFLOW OVER BASIC FREE APPS (COMPARISON)
         ═════════════════════════════════════════════ */}
         <section className="py-20 sm:py-28 bg-[#F8FAFC] dark:bg-[#111113]">
