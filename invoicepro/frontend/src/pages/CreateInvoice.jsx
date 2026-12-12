@@ -51,6 +51,15 @@ export default function CreateInvoice() {
   const [submitting, setSubmitting] = useState(false);
   const [createdInvoice, setCreatedInvoice] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [savedClients, setSavedClients] = useState([]);
+
+  useEffect(() => {
+    api.get('/invoices/clients')
+      .then((res) => {
+        if (Array.isArray(res.data)) setSavedClients(res.data);
+      })
+      .catch(() => {});
+  }, []);
 
   // Initialize with user profile settings and draft from ProposalWriter / ClientRadar
   useEffect(() => {
@@ -294,13 +303,16 @@ export default function CreateInvoice() {
                 href={getWhatsAppShareUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={markInvoiceShared}
+                onClick={() => {
+                  markInvoiceShared();
+                  trackEvent('whatsapp_draft_opened', { source: 'create_invoice_success' });
+                }}
                 className="px-6 py-3.5 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow-lg hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
                 </svg>
-                Share on WhatsApp
+                Open WhatsApp draft
               </a>
 
               <a
@@ -311,6 +323,14 @@ export default function CreateInvoice() {
               >
                 Open Client Pay Page ↗
               </a>
+
+              <button
+                type="button"
+                onClick={() => navigate(`/invoice/${createdInvoice._id}`)}
+                className="px-6 py-3.5 bg-slate-100 dark:bg-[#242429] text-slate-900 dark:text-[#F4F4F5] rounded-xl font-bold text-sm border border-slate-200 dark:border-[#38383F] hover:bg-slate-200 dark:hover:bg-[#38383F] transition-all flex items-center justify-center gap-2 active:scale-95"
+              >
+                View / Download PDF
+              </button>
             </div>
 
             <button
@@ -384,7 +404,30 @@ export default function CreateInvoice() {
             <form onSubmit={handleSubmit} className="bg-white dark:bg-[#1A1A1E] rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-[#38383F] space-y-6">
               {/* Section 1: Client Details */}
               <div>
-                <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC] mb-4">1. Client Details</h3>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">1. Client Details</h3>
+                  {savedClients.length > 0 && (
+                    <select
+                      aria-label="Select existing client"
+                      defaultValue=""
+                      onChange={(e) => {
+                        const selected = savedClients.find((c) => (c.email || c.name) === e.target.value);
+                        if (selected) {
+                          setClientName(selected.name || '');
+                          setClientEmail(selected.email || '');
+                        }
+                      }}
+                      className="bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#C4C4CC] focus:outline-none focus:ring-2 focus:ring-slate-900"
+                    >
+                      <option value="">Reuse existing client...</option>
+                      {savedClients.map((c, idx) => (
+                        <option key={`${c.email || c.name}-${idx}`} value={c.email || c.name}>
+                          {c.name}{c.email ? ` (${c.email})` : ''}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1.5">
@@ -639,6 +682,9 @@ export default function CreateInvoice() {
                       <span className="text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">🔄 Make this a Recurring Retainer Schedule</span>
                     </label>
                   </div>
+                  <p className="mt-1.5 text-[11px] text-slate-500 dark:text-[#A1A1AA]">
+                    On each billing date, ClientFlow AI automatically generates the next invoice and emails it to the client if email delivery is enabled (or saves it for you to review and share).
+                  </p>
                   {isRecurring && (
                     <div className="mt-3 p-4 bg-indigo-50/70 border border-indigo-200 rounded-2xl flex flex-wrap items-center gap-3 text-xs">
                       <span className="font-bold text-indigo-900">Billing Frequency:</span>

@@ -258,12 +258,20 @@ export default function ClientFlow() {
             <button
               type="button"
               onClick={() => navigate('/create-invoice')}
-              className="flex items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] p-4 text-left transition hover:border-indigo-300 dark:hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40"
+              className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                counts.invoices === 0
+                  ? 'border-indigo-500 bg-indigo-600 text-white shadow-md hover:bg-indigo-700'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] hover:border-indigo-300 dark:hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40'
+              }`}
             >
               <span className="text-xl">🧾</span>
               <div>
-                <p className="text-sm font-black text-slate-900 dark:text-slate-100">Send an invoice</p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Create a GST invoice with UPI QR</p>
+                <p className={`text-sm font-black ${counts.invoices === 0 ? 'text-white' : 'text-slate-900 dark:text-slate-100'}`}>
+                  {counts.invoices === 0 ? 'Create your first invoice' : 'Send an invoice'}
+                </p>
+                <p className={`text-xs mt-0.5 ${counts.invoices === 0 ? 'text-indigo-100' : 'text-slate-600 dark:text-slate-300'}`}>
+                  {counts.invoices === 0 ? 'Preview amount, due date & UPI payout' : 'Create a GST invoice with UPI QR'}
+                </p>
               </div>
             </button>
             <button
@@ -679,7 +687,7 @@ export default function ClientFlow() {
                           className="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 dark:text-[#F4F4F5] font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm"
                           title="Open WhatsApp with polite note & payment link"
                         >
-                          <span>📱 WhatsApp</span>
+                          <span>📱 Open WhatsApp draft</span>
                         </button>
                         <button
                           type="button"
@@ -885,7 +893,7 @@ export default function ClientFlow() {
                                 type="button"
                                 onClick={() => sendInvoiceWhatsAppChaser(inv)}
                                 className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 dark:text-[#F4F4F5] text-[11px] font-black uppercase tracking-wider transition shadow-sm"
-                                title="Send friendly payment reminder on WhatsApp"
+                                title="Open WhatsApp draft"
                               >
                                 💬 Remind
                               </button>

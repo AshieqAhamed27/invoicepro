@@ -13,9 +13,9 @@ const RATING_LABELS = {
 
 const LiveFeedback = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
-  const [category, setCategory] = useState('Review');
+  const [category, setCategory] = useState('General');
   const [message, setMessage] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -81,7 +81,7 @@ const LiveFeedback = () => {
             className="text-[11px] font-black tracking-widest uppercase transition-transform group-hover:-translate-x-0.5" 
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
-            Reviews & Feedback
+            Share feedback
           </span>
         </button>
       )}
@@ -92,7 +92,7 @@ const LiveFeedback = () => {
           <div className="bg-slate-50 dark:bg-[#161619] px-5 py-4 flex justify-between items-center border-b border-slate-200 dark:border-[#38383F]">
             <div>
               <h3 className="font-black text-slate-900 dark:text-[#F4F4F5] text-base flex items-center gap-2">
-                <span className="text-yellow-400">⭐</span> Rate & Review ClientFlow
+                <span>💬</span> Share feedback
               </h3>
               <p className="text-[11px] font-medium text-slate-600 dark:text-[#C4C4CC] mt-0.5">Help fellow Indian freelancers discover us</p>
             </div>

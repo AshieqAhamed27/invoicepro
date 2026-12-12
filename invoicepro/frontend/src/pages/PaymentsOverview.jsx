@@ -70,7 +70,7 @@ const paymentOptions = [
   {
     id: 'founder90',
     label: 'Founder 90-Day Pass',
-    badge: 'SAVE 40%',
+    badge: 'ONE-TIME PASS',
     title: '3-Month quarterly access',
     detail: 'Get 90 days of full Pro software access for just Rs 899 (approx. Rs 299/mo). One-time checkout with zero auto-recurring renewals.',
     bestFor: 'Freelancers testing the full workflow across multiple project cycles.',
@@ -85,7 +85,7 @@ const paymentOptions = [
   {
     id: 'yearly',
     label: 'Pro Annual',
-    badge: 'BEST VALUE (SAVE 67%)',
+    badge: 'BEST VALUE (SAVE ~44%)',
     title: 'Yearly stable workflow',
     detail: 'Same complete Pro features as Monthly, billed once per year at Rs 1,999/yr (~Rs 166/mo). Best value for Indian freelancers.',
     bestFor: 'Established freelancers and small studios managing recurring retainers.',
@@ -93,7 +93,7 @@ const paymentOptions = [
     tone: 'emerald',
     points: [
       '12 full months of Pro workspace access for Rs 1,999/yr (~Rs 166/month)',
-      'Save over 67% compared to monthly billing (~Rs 166/month)',
+      'Save about 44% vs. monthly (~Rs 166/month)',
       'Best for retainer invoicing, long projects & stable income tracking'
     ]
   }
