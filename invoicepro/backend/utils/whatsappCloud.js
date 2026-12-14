@@ -1,3 +1,4 @@
+const invoiceBalance = require('./invoiceBalance');
 /**
  * ClientFlow AI - Meta WhatsApp Cloud API Service
  * Official integration for automated client billing notifications, invoice dispatch,
@@ -92,7 +93,8 @@ const sendWhatsAppMessage = async ({ to, templateName, languageCode = 'en_US', c
             };
         }
 
-        console.log(`[WhatsApp Cloud] Successfully delivered to +${formattedRecipient}. Message ID:`, data.messages?.[0]?.id);
+        if (!data.messages?.[0]?.id) return { success: false, reason: 'NO_MESSAGE_ID' };
+        console.log('[WhatsApp Cloud] Message accepted by provider.');
         return {
             success: true,
             messageId: data.messages?.[0]?.id,
@@ -112,7 +114,7 @@ const sendInvoiceWhatsAppAlert = async ({ to, invoice, freelancerName, publicUrl
 
     const formattedTo = normalizeWhatsAppPhone(to);
     const invoiceNumber = invoice.invoiceNumber || `INV-${invoice._id?.toString().slice(-6)}`;
-    const totalAmount = `${invoice.currency || 'INR'} ${(invoice.total || invoice.amount || 0).toLocaleString('en-IN')}`;
+    const totalAmount = `${invoice.currency || 'INR'} ${invoiceBalance(invoice).toLocaleString('en-IN')}`;
     const sender = freelancerName || 'Your Freelancer';
 
     // In Meta Cloud API test sandbox, only pre-approved templates or recipients that opted in receive messages.

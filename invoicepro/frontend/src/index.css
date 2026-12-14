@@ -968,7 +968,7 @@ select option:disabled {
 .premium-panel {
     position: relative;
     border: 1px solid rgba(226, 232, 240, 0.88);
-    background: #ffffff;
+    background: var(--cf-surface);
     border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 10px 25px -5px rgba(15, 23, 42, 0.05);
     transition:
@@ -1663,4 +1663,53 @@ select option:disabled {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: loader-shimmer-text 3s linear infinite;
+}
+
+.dark .premium-panel { border-color: var(--cf-separator); }
+.premium-panel:has(form):hover { transform: none; }
+.dark .premium-page :is(input, textarea):not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]) {
+    background-color: var(--cf-input);
+    color: var(--cf-text);
+    border-color: var(--cf-border);
+}
+.dark .premium-page :is(input, textarea)::placeholder { color: var(--cf-text-muted); }
+.premium-page :focus-visible { outline: 3px solid var(--cf-primary); outline-offset: 3px; }
+.invoice-tools .text-zinc-600, .invoice-tools .text-zinc-500 { color: #c4c4cc; }
+.invoice-tools .btn-secondary { background: #242429; color: #f4f4f5; border-color: #71717a; }
+.invoice-tools :focus-visible { outline-color: #c7d2fe; }
+.dark #invoice.invoice-document, .dark #invoice.invoice-document .bg-white { background-color: white !important; }
+.dark #invoice.invoice-document :is(.bg-slate-50, .bg-slate-100) { background-color: #f1f5f9 !important; }
+.dark #invoice.invoice-document :is(.text-slate-950,.text-slate-900,.text-slate-800) { color: #0f172a !important; }
+.dark #invoice.invoice-document :is(.text-slate-700,.text-slate-600,.text-slate-500) { color: #475569 !important; }
+
+#invoice.invoice-document .text-slate-400, .dark .invoice-tools [data-qr] p.text-slate-500 { color: #475569 !important; }
+#invoice.invoice-document .bg-slate-950 :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700,.text-slate-300) { color: #cbd5e1 !important; }
+#invoice.invoice-document .bg-slate-950 .text-white { color: white !important; }
+#invoice.invoice-document .bg-slate-950 .bg-white { color: #0f172a !important; }
+
+@media print {
+    #root:has(.invoice-view) > :not(.invoice-view),
+    .invoice-view > :not(main),
+    .invoice-view main > :not(.invoice-print-area),
+    .invoice-print-area > :not(section) { display: none !important; }
+    .invoice-view, .invoice-print-area, .invoice-print-area > section, #invoice.invoice-document {
+        display: block !important;
+        overflow: visible !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        transform: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .invoice-print-area > section { background: white !important; }
+    #invoice .grid, #invoice svg { break-inside: avoid; }
+    #invoice > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #invoice .mt-8.grid { grid-template-columns: 1fr 1fr; }
+    #invoice :is(.p-6, .p-5, .px-6, .py-7) { padding: 10px !important; }
+    #invoice :is(.mt-8,.mt-5,.mt-4) { margin-top: 8px !important; }
+    #invoice :is(.text-3xl,.text-2xl,.text-xl) { font-size: 14pt; line-height: 1.2; }
+    #invoice :is(h2,h3,p,span) { overflow-wrap: anywhere; }
 }

@@ -1,3 +1,4 @@
+const invoiceBalance = require('./invoiceBalance');
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => {
@@ -113,7 +114,7 @@ const invoiceCreated = ({ invoice, publicUrl, senderName }) => {
     const fromName = senderName || 'ClientFlow AI';
     const clientName = escapeHtml(invoice.clientName);
     const invoiceNumber = escapeHtml(invoice.invoiceNumber);
-    const amount = formatCurrency(invoice.amount, invoice.currency);
+    const amount = formatCurrency(invoice.documentType === 'proposal' ? invoice.amount : invoiceBalance(invoice), invoice.currency);
     const labels = getDocumentLabels(invoice);
     const due = formatDate(labels.isProposal ? invoice.validUntil : invoice.dueDate);
 
@@ -177,7 +178,7 @@ const invoiceReminder = ({ invoice, publicUrl, senderName }) => {
     const fromName = senderName || 'ClientFlow AI';
     const clientName = escapeHtml(invoice.clientName);
     const invoiceNumber = escapeHtml(invoice.invoiceNumber);
-    const amount = formatCurrency(invoice.amount, invoice.currency);
+    const amount = formatCurrency(invoice.documentType === 'proposal' ? invoice.amount : invoiceBalance(invoice), invoice.currency);
     const due = formatDate(invoice.dueDate);
     const delta = daysUntil(invoice.dueDate);
 
@@ -242,7 +243,7 @@ const proposalReminder = ({ invoice, publicUrl, senderName }) => {
     const fromName = senderName || 'ClientFlow AI';
     const clientName = escapeHtml(invoice.clientName);
     const invoiceNumber = escapeHtml(invoice.invoiceNumber);
-    const amount = formatCurrency(invoice.amount, invoice.currency);
+    const amount = formatCurrency(invoice.documentType === 'proposal' ? invoice.amount : invoiceBalance(invoice), invoice.currency);
     const validUntil = formatDate(invoice.validUntil);
     const delta = daysUntil(invoice.validUntil);
 
@@ -307,7 +308,7 @@ const paymentConfirmed = ({ invoice, publicUrl, senderName }) => {
     const fromName = senderName || 'ClientFlow AI';
     const clientName = escapeHtml(invoice.clientName);
     const invoiceNumber = escapeHtml(invoice.invoiceNumber);
-    const amount = formatCurrency(invoice.amount, invoice.currency);
+    const amount = formatCurrency(invoice.documentType === 'proposal' ? invoice.amount : invoiceBalance(invoice), invoice.currency);
     const paidAt = formatDate(invoice.paidAt || new Date());
 
     const subject = `Payment received: Invoice ${invoice.invoiceNumber}`;

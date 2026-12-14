@@ -588,7 +588,7 @@ export default function PublicInvoice() {
               <div className="rounded-xl border border-gray-100 bg-gray-50/50 p-6">
                 <div className="flex flex-col sm:flex-row gap-6 items-center">
                   <div className="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
-                    <QRCode value={paymentQrValue} size={110} />
+                    <div data-qr style={{background:"white",padding:16}}><QRCode value={paymentQrValue} size={110} /></div>
                   </div>
                   <div className="text-center sm:text-left flex-1">
                     <p className="text-sm font-bold text-gray-900 mb-1">
@@ -942,21 +942,7 @@ export default function PublicInvoice() {
         </div>
       </div>
 
-      {/* Sleek viral badge for invoice viewers */}
-      <div className="mt-8 text-center pb-8">
-        <a
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 shadow-sm transition backdrop-blur-sm"
-        >
-          <span className="text-indigo-500 font-bold">⚡</span>
-          <span>Invoicing & instant UPI payments powered by <strong className="text-slate-900 dark:text-white">{COMPANY_SHORT_NAME}</strong></span>
-          <span className="text-[10px] bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-black px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
-            Create Free Invoices →
-          </span>
-        </a>
-      </div>
+
     </div>
   );
 }

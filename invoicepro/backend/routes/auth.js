@@ -490,6 +490,7 @@ const serializeUser = (user) => {
         phone: user.phone || '',
         linkedinUrl: user.linkedinUrl || '',
         plan: user.plan,
+    planType: user.plan === 'pro' ? user.planType : undefined,
         planExpiresAt: user.planExpiresAt,
         subscriptionProvider: user.subscriptionProvider,
         subscriptionStatus: user.subscriptionStatus,
@@ -763,7 +764,6 @@ router.post(
             }
 
             await syncAdminRole(user);
-            await syncEnterpriseSsoMembership(user, 'google');
             await ensureFreeAccessWindow(user);
 
             // If user has a mobile number and hasn't received welcome message yet, send it
@@ -790,6 +790,7 @@ router.post(
                 'LOGIN ERROR:',
                 err
             );
+            return res.status(500).json({ message: 'Unable to sign in. Please try again.' });
 
         }
     }

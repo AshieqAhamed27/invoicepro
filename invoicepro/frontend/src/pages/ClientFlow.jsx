@@ -260,7 +260,7 @@ export default function ClientFlow() {
               onClick={() => navigate('/create-invoice')}
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
                 counts.invoices === 0
-                  ? 'border-indigo-500 bg-indigo-600 text-white shadow-md hover:bg-indigo-700'
+                  ? 'border-indigo-500 bg-indigo-800 text-white shadow-md hover:bg-indigo-900'
                   : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1B293E] hover:border-indigo-300 dark:hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40'
               }`}
             >
@@ -343,7 +343,7 @@ export default function ClientFlow() {
         </section>
 
         {/* ─── 1. Pro Upgrade Card for Non-Pro ─── */}
-        {!isPro ? (
+        {!isPro && counts.invoices > 0 ? (
           <div className="mb-8 overflow-hidden rounded-2xl border border-indigo-200 dark:border-indigo-500/20 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-indigo-500/10 p-5 shadow-sm relative">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
@@ -356,11 +356,11 @@ export default function ClientFlow() {
                       ClientFlow AI Pro
                     </span>
                     <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
-                      ₹299/mo
+                      View pricing
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200 mt-1">
-                    Automate WhatsApp payment reminders, generate unlimited AI proposals, and recover late client cash 3x faster.
+                    Track overdue invoices, prepare payment reminders and draft proposals.
                   </p>
                 </div>
               </div>
@@ -374,14 +374,14 @@ export default function ClientFlow() {
               </button>
             </div>
           </div>
-        ) : (
+        ) : isPro ? (
           <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-700 dark:text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-bold">Pro Active</span>
             <span className="text-slate-400 dark:text-zinc-500">•</span>
             <span>All automated WhatsApp reminders & AI proposal writer unlocked</span>
           </div>
-        )}
+        ) : null}
 
         {/* ─── 2. Header: Purpose & Quick Actions ─── */}
         <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
@@ -749,7 +749,7 @@ export default function ClientFlow() {
               {counts.pendingInvoices > 0 ? (
                 <button onClick={() => navigate('/clients')} className="text-amber-600 dark:text-amber-400 font-bold hover:underline shrink-0 ml-1">Chase ➔</button>
               ) : (
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0 ml-1">Settled ✓</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-bold shrink-0 ml-1">Settled ✓</span>
               )}
             </div>
           </div>
@@ -777,7 +777,7 @@ export default function ClientFlow() {
           <div className="p-4 sm:p-5 rounded-2xl border border-sky-200 dark:border-sky-500/20 bg-white dark:bg-sky-950/10 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400 text-xs font-semibold">
               <span className="truncate">Clients</span>
-              <span className="p-1 sm:p-1.5 rounded-lg bg-sky-100 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">👥</span>
+              <span className="p-1 sm:p-1.5 rounded-lg bg-sky-100 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400 shrink-0">👥</span>
             </div>
             <div className="mt-2 sm:mt-3 text-lg sm:text-2xl lg:text-3xl font-black text-slate-950 dark:text-white truncate">
               {loading ? (
@@ -788,7 +788,7 @@ export default function ClientFlow() {
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] sm:text-xs">
               <span className="text-sky-700 dark:text-sky-300 font-bold truncate">{counts.hotLeads} hot</span>
-              <button onClick={() => navigate('/client-finder')} className="text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-white transition font-bold shrink-0 ml-1">Find Clients →</button>
+              <button onClick={() => navigate('/client-finder')} className="text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-white transition font-bold shrink-0 ml-1">Find Clients →</button>
             </div>
           </div>
         </section>
@@ -931,7 +931,7 @@ export default function ClientFlow() {
           {/* Direct Profile Card */}
           <div className="p-6 rounded-2xl border border-sky-200 dark:border-sky-500/20 bg-white dark:bg-zinc-950/40 shadow-sm max-w-2xl">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
                 0% Commission Direct Link
               </span>
               <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200 font-bold">
@@ -950,7 +950,7 @@ export default function ClientFlow() {
               <button
                 type="button"
                 onClick={copyDirectProfile}
-                className="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 dark:text-[#F4F4F5] font-black text-[11px] uppercase tracking-wider hover:bg-sky-400 transition"
+                className="shrink-0 px-3 py-1.5 rounded-lg bg-sky-800 text-white font-black text-[11px] uppercase tracking-wider hover:bg-sky-900 transition"
               >
                 {copiedLink ? 'Copied! ✓' : 'Copy Link'}
               </button>

@@ -63,16 +63,20 @@ const getVisitorId = () => {
   }
 };
 
+const analyticsPath = path => path.split(/[?#]/)[0]
+  .replace(/\/((?:public\/|p\/)?invoice)\/[^/]+/gi, '/$1/:id');
+
 const sendProductAnalytics = (payload) => {
   if (!isBrowser()) return;
 
+  const path = analyticsPath(payload.path || window.location.pathname);
+  const title = path.includes('/:id') ? 'Invoice' : document.title;
   runWhenIdle(() => {
     api.post('/product-analytics/event', {
       visitorId: getVisitorId(),
-      path: `${window.location.pathname}${window.location.search}`,
-      title: document.title,
-      referrer: document.referrer,
-      ...payload
+      ...payload,
+      path, title,
+      referrer: document.referrer.split('/').slice(0, 3).join('/')
     }, { timeout: 4000 }).catch(() => {});
   });
 };
@@ -107,9 +111,9 @@ export const trackPageView = (path, title = document.title) => {
   if (!ensureAnalytics()) return;
 
   window.gtag('event', 'page_view', {
-    page_path: path,
-    page_title: title,
-    page_location: window.location.href
+    page_path: analyticsPath(path),
+    page_title: analyticsPath(path).includes('/:id') ? 'Invoice' : title,
+    page_location: window.location.origin + analyticsPath(path)
   });
 
   sendProductAnalytics({

@@ -1,3 +1,4 @@
+import { clientDirectory } from '../utils/clientDirectory';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../utils/api';
@@ -53,12 +54,32 @@ export default function CreateInvoice() {
   const [copied, setCopied] = useState(false);
   const [savedClients, setSavedClients] = useState([]);
 
+  const [scheduleNotice, setScheduleNotice] = useState('');
+  const [retryFrequency, setRetryFrequency] = useState(null);
+  const [retrying, setRetrying] = useState(false);
+
+  const retrySchedule = async () => {
+    if (!retryFrequency || retrying) return;
+    setRetrying(true);
+    try {
+      const { data } = await api.post('/invoices/' + createdInvoice._id + '/retry-schedule', { frequency: retryFrequency });
+      if (!data.recurringInvoice) throw new Error();
+      setRetryFrequency(null);
+      setScheduleNotice('Recurring schedule confirmed.');
+    } catch {
+      setScheduleNotice('Invoice saved. Schedule still unconfirmed. Check your recurring invoices before trying again.');
+    } finally { setRetrying(false); }
+  };
+  const [contactsIncomplete, setContactsIncomplete] = useState(false);
   useEffect(() => {
-    api.get('/invoices/clients')
-      .then((res) => {
-        if (Array.isArray(res.data)) setSavedClients(res.data);
-      })
-      .catch(() => {});
+    let active = true;
+    clientDirectory().then(result => {
+      if (active) {
+        setSavedClients(result.clients);
+        setContactsIncomplete(result.incomplete);
+      }
+    });
+    return () => { active = false; };
   }, []);
 
   // Initialize with user profile settings and draft from ProposalWriter / ClientRadar
@@ -173,6 +194,10 @@ export default function CreateInvoice() {
       return;
     }
 
+    if (docType === 'invoice' && isRecurring && !clientEmail.trim()) {
+      alert('Enter a client email for recurring delivery, or turn off recurring to send a single invoice.');
+      return;
+    }
     if (!clientEmail.trim() && !clientPhone.trim()) {
       alert('Please enter either a client email or phone number.');
       return;
@@ -216,8 +241,14 @@ export default function CreateInvoice() {
 
       const res = await api.post('/invoices', payload);
       const inv = res.data?.invoice;
+      const scheduleFailed = payload.recurring?.enabled && (res.data.recurringError || !res.data.recurringInvoice);
+      setRetryFrequency(scheduleFailed ? payload.recurring.frequency : null);
+      setScheduleNotice(scheduleFailed ? 'Invoice saved. The schedule was not confirmed.' :
+        payload.recurring?.enabled ? 'Recurring schedule created.' : '');
+      if (res.data.invoiceMilestone === 1) trackEvent('first_invoice_created');
+      if (res.data.invoiceMilestone === 2) trackEvent('second_invoice_created');
       setCreatedInvoice(inv);
-      trackEvent('create_invoice_success', { amount: total, currency, documentType: docType });
+      trackEvent('create_invoice_success', { documentType: docType });
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to create document. Please try again.');
     } finally {
@@ -264,10 +295,13 @@ export default function CreateInvoice() {
         {/* SUCCESS CARD (Shown immediately when invoice is created - NO CONFUSING REDIRECT) */}
         {createdInvoice ? (
           <div className="bg-white dark:bg-[#1A1A1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-emerald-100 text-center animate-fade-in">
-            <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-black">
+            <div className="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-black">
               ✓
             </div>
 
+{scheduleNotice && <p role="alert" className="mb-4 font-semibold">{scheduleNotice}
+              {retryFrequency && <button type="button" className="btn btn-secondary mx-2" disabled={retrying} onClick={retrySchedule}>{retrying ? 'Checking…' : 'Retry schedule only'}</button>}
+              <button className="underline" onClick={() => navigate('/recurring')}>View recurring invoices</button></p>}
             <span className="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 dark:text-[#6EE7B7] text-xs font-black uppercase tracking-wider rounded-full mb-3 border border-emerald-200">
               Invoice #{createdInvoice.invoiceNumber} Ready!
             </span>
@@ -307,7 +341,7 @@ export default function CreateInvoice() {
                   markInvoiceShared();
                   trackEvent('whatsapp_draft_opened', { source: 'create_invoice_success' });
                 }}
-                className="px-6 py-3.5 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow-lg hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 active:scale-95"
+                className="px-6 py-3.5 bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-lg hover:bg-emerald-800 transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
@@ -374,11 +408,8 @@ export default function CreateInvoice() {
             </div>
 
             {/* AI AUTO-FILL BOX */}
-            <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-200/80 rounded-2xl p-5 shadow-sm">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-base">✨</span>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F4F4F5]">Let AI Write the Invoice (Optional)</h3>
-              </div>
+            <details className="bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+<summary className="mb-2 cursor-pointer font-semibold">Draft with AI (optional)</summary>
               <p className="text-xs text-slate-600 dark:text-[#C4C4CC] mb-3">
                 Just type what you did in simple words. AI will automatically fill in client name, price, and dates for you!
               </p>
@@ -397,8 +428,8 @@ export default function CreateInvoice() {
                 >
                   {aiLoading ? 'Auto-Filling...' : '🪄 Auto-Fill'}
                 </button>
-              </form>
-            </div>
+            </form>
+          </details>
 
             {/* FORM CARD */}
             <form onSubmit={handleSubmit} className="bg-white dark:bg-[#1A1A1E] rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-[#38383F] space-y-6">
@@ -415,6 +446,7 @@ export default function CreateInvoice() {
                         if (selected) {
                           setClientName(selected.name || '');
                           setClientEmail(selected.email || '');
+                    setClientPhone(selected.phone || '');
                         }
                       }}
                       className="bg-slate-50 dark:bg-[#161619] border border-slate-300 dark:border-[#71717A] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#C4C4CC] focus:outline-none focus:ring-2 focus:ring-slate-900"
@@ -428,6 +460,8 @@ export default function CreateInvoice() {
                     </select>
                   )}
                 </div>
+<p className="mb-3 text-sm">Enter an email or WhatsApp number. Recurring invoices require email.</p>
+{contactsIncomplete && <p role="status">Some saved contacts are unavailable. You can enter details manually.</p>}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1.5">
@@ -538,11 +572,11 @@ export default function CreateInvoice() {
                   {/* Your UPI ID */}
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-[#C4C4CC] mb-1">
-                      Your UPI ID for Collection <span className="text-rose-500">*</span>
+                      Your UPI ID for Collection {docType === 'invoice' && currency === 'INR' && '*'}
                     </label>
                     <input
                       type="text"
-                      required={currency === 'INR'}
+                      required={docType === 'invoice' && currency === 'INR'}
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
                       placeholder="e.g. yourname@okhdfcbank or 9876543210@paytm"

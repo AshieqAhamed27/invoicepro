@@ -146,6 +146,12 @@ export default function Navbar() {
             textColor="slate"
           />
         </NavLink>
+          <button type="button" onClick={cycleTheme}
+            title={'Change theme · ' + themePref}
+            aria-label={'Change theme. Current theme: ' + themePref}
+            className="shrink-0 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-800 dark:border-zinc-600 dark:text-zinc-100">
+            {themeBadgeLabel}
+          </button>
 
         <div className="hidden min-w-0 items-center gap-1 text-sm xl:flex">
           {!loggedIn ? (

@@ -81,7 +81,7 @@ export default function UserOnboardingModal() {
     const checkOnboardingEligibility = async () => {
       // Don't show modal if currently on login or signup pages
       const path = location.pathname || '';
-      if (path === '/login' || path === '/signup') {
+      if (/^\/(public|p)\/invoice\//i.test(path) || path === '/login' || path === '/signup') {
         if (isMounted) setIsOpen(false);
         return;
       }

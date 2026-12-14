@@ -1,3 +1,4 @@
+const invoiceBalance = require('../utils/invoiceBalance');
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
@@ -173,6 +174,7 @@ const serializeUser = (user) => ({
     name: user.name,
     email: user.email,
     plan: user.plan,
+    planType: user.plan === 'pro' ? user.planType : undefined,
     planExpiresAt: user.planExpiresAt,
     subscriptionProvider: user.subscriptionProvider,
     subscriptionStatus: user.subscriptionStatus,
@@ -216,6 +218,7 @@ const setUserPlan = async(user, plan, options = {}) => {
     }
 
     user.plan = normalizedPlan;
+    user.planType = undefined;
     user.planExpiresAt = options.expiresAt || getFallbackExpiry(normalizedPlan);
     user.subscriptionProvider = options.subscriptionProvider ?? user.subscriptionProvider;
     user.subscriptionStatus = options.subscriptionStatus ?? user.subscriptionStatus;
@@ -228,6 +231,7 @@ const setUserPlan = async(user, plan, options = {}) => {
 
 const setUserFree = async(user, status = 'cancelled') => {
     user.plan = 'free';
+    user.planType = undefined;
     user.planExpiresAt = null;
     user.subscriptionStatus = status;
     user.subscriptionProvider = user.subscriptionProvider || 'razorpay';
@@ -1131,11 +1135,13 @@ router.post('/public/verify', async(req, res) => {
         }
 
         // Compute net payable balance (after TDS)
-        const grossAmount = Number(invoice.total || invoice.amount || 0);
-        const tdsAmount = Number(invoice.tdsAmount || 0);
-        const netPayable = Math.max(0, Number((grossAmount - tdsAmount).toFixed(2)));
-        const expectedPaise = Math.round((netPayable > 0 ? netPayable : grossAmount) * 100);
+        const netPayable = invoiceBalance(invoice);
+        if (!Number.isFinite(netPayable) || netPayable <= 0) {
+            return res.status(400).json({ message: 'Invalid invoice balance.' });
+        }
+        const expectedPaise = Math.round(netPayable * 100);
         const invCurrency = String(invoice.currency || 'INR').toUpperCase();
+        let confirmedAmount = expectedPaise;
 
         if (process.env.PAYMENT_SIMULATION !== 'true') {
             if (!process.env.RAZORPAY_KEY_SECRET) {
@@ -1191,7 +1197,8 @@ router.post('/public/verify', async(req, res) => {
             }
 
             const paidPaise = Number(paymentBody.amount || 0);
-            if (paidPaise < expectedPaise) {
+            confirmedAmount = paidPaise;
+            if (!Number.isSafeInteger(paidPaise) || paidPaise < expectedPaise) {
                 return res.status(400).json({ message: 'Payment amount does not fully cover the invoice balance.' });
             }
         }
@@ -1224,7 +1231,8 @@ router.post('/public/verify', async(req, res) => {
         }
 
         await markInvoicePaidFromPayment(claimed, {
-            paymentId: razorpay_payment_id
+            paymentId: razorpay_payment_id,
+            paymentEntity: { amount: confirmedAmount, currency: invCurrency }
         });
         res.json({ message: 'Success', status: 'paid' });
     } catch (err) { res.status(500).json({ message: 'Server error' }); }
@@ -1277,11 +1285,21 @@ router.post('/razorpay/verify', protect, async(req, res) => {
                         const expectedCurrency = orderMarket === 'global' ? DEFAULT_GLOBAL_CURRENCY : 'INR';
                         const expectedPaise = Math.round(getPlanAmount(orderPlan, 0, orderMarket) * 100);
                         const orderCurrency = String(orderRes.body.currency || '').toUpperCase();
-                        if (orderCurrency && orderCurrency !== expectedCurrency) {
+                        if (orderCurrency !== expectedCurrency) {
                             return res.status(400).json({ message: 'Payment currency mismatch.' });
                         }
                         if (Number(orderRes.body.amount || 0) < expectedPaise) {
                             return res.status(400).json({ message: 'Payment amount is less than plan price.' });
+                        }
+                        const paymentRes = await requestRazorpay({
+                            path: '/v1/payments/' + encodeURIComponent(razorpay_payment_id),
+                            method: 'GET', authHeader
+                        });
+                        const paid = paymentRes.body;
+                        if (!paymentRes.ok || paid?.id !== razorpay_payment_id ||
+                            paid.order_id !== razorpay_order_id || paid.status !== 'captured' ||
+                            paid.currency !== expectedCurrency || Number(paid.amount) !== Number(orderRes.body.amount)) {
+                            return res.status(400).json({ message: 'Could not confirm the captured payment for this order.' });
                         }
                         verifiedPlan = orderPlan;
                         orderVerified = true;

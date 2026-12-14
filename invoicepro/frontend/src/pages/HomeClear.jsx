@@ -69,7 +69,7 @@ const protectionItems = [
 
 const faqs = [
   ['Is ClientFlow AI a job marketplace?', 'No. ClientFlow AI does not sell leads or take a 20% platform cut. You keep 100% of your earnings from clients you source directly.'],
-  ['How does ClientFlow AI make money if there is 0% commission on my payments?', 'We never touch, hold, or take a percentage cut from your client payments. 100% goes straight from your client to your bank account or UPI ID. ClientFlow AI operates as a pure software product and makes money solely through our affordable Pro subscription (₹299/month or ₹1,999/year).'],
+  ['How does ClientFlow AI make money if there is 0% commission on my payments?', 'We never touch, hold, or take a percentage cut from your client payments. 100% goes straight from your client to your bank account or UPI ID. ClientFlow AI operates as a pure software product and makes money solely through our affordable Pro subscription.'],
   ['How do Indian clients pay?', 'They scan the dynamic UPI QR code on the invoice or downloaded PDF using any UPI app (GPay, PhonePe, Paytm, BHIM) or pay via cards/netbanking. Money deposits directly into your bank account in seconds.'],
   ['Can clients pay directly from the downloaded PDF invoice?', 'Yes! Every invoice PDF generated and downloaded has your dynamic UPI QR code embedded directly into the document. Clients can print it or scan it straight off their laptop or tablet screen using any phone camera or UPI app.'],
   ['What if a client delays, refuses to pay, or ghosts me?', 'ClientFlow AI includes a built-in 1-Click Formal Legal Demand Notice Generator. If a client is overdue, you can instantly export a formal pre-action recovery notice citing Section 73 of the Indian Contract Act, 1872 and MSME Samadhaan terms, setting a strict 7-day cure period before statutory recovery proceedings.'],
@@ -90,7 +90,7 @@ const comparisonRows = [
   {
     problem: 'Creating an Invoice',
     free: 'Fill out 15 tedious manual form inputs, tax calculators, and date pickers every time',
-    cf: 'Plain English AI Auto-Fill: Type "Built landing page for Acme for ₹25,000 due next Friday" — created in 1 second'
+    cf: 'Plain English AI Auto-Fill: Type "Built landing page for Acme for ₹25,000 due next Friday"'
   },
   {
     problem: 'How Clients Pay in India',
@@ -223,25 +223,7 @@ export default function HomeClear() {
                   Create professional invoices, collect UPI and international payments, automate reminders, and manage your clients — all from one workspace.
                 </p>
 
-                {/* Quick Trust Highlights */}
-                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-                  <div className="rounded-xl border border-emerald-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
-                    <p className="text-xs font-black text-emerald-700 dark:text-[#6EE7B7]">⚡ UPI & WhatsApp</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">1-click WhatsApp send + UPI QR</p>
-                  </div>
-                  <div className="rounded-xl border border-purple-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
-                    <p className="text-xs font-black text-purple-700">✨ Plain English AI</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">Auto-fill invoice in 1 second</p>
-                  </div>
-                  <div className="rounded-xl border border-rose-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
-                    <p className="text-xs font-black text-rose-700 dark:text-[#FCA5A5]">⚖️ Legal Notice</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">Contract Act & MSME Samadhaan</p>
-                  </div>
-                  <div className="rounded-xl border border-indigo-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
-                    <p className="text-xs font-black text-indigo-700 dark:text-[#C7D2FE]">🌍 Wise & SWIFT</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">GST-compliant invoicing and LUT support for eligible exports of services.</p>
-                  </div>
-                </div>
+
 
                 {/* Primary Action Buttons */}
                 <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -275,14 +257,33 @@ export default function HomeClear() {
                     to="/payments"
                     className="py-4 px-5 text-sm font-bold text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-600 text-center transition"
                   >
-                    View Pricing (₹299/mo)
+                    View Pricing
                   </Link>
                 </div>
 
                 {/* Micro-trust copy */}
-                <p className="mt-4 text-xs font-bold text-slate-500 dark:text-[#A1A1AA]">
+                <p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#A1A1AA]">
                   {accessMessage} · No credit card required · Free 30-day trial · Cancel anytime
                 </p>
+                {/* Quick Trust Highlights */}
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+                  <div className="rounded-xl border border-emerald-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
+                    <p className="text-xs font-black text-emerald-700 dark:text-[#6EE7B7]">⚡ UPI & WhatsApp</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-[#A1A1AA]">1-click WhatsApp send + UPI QR</p>
+                  </div>
+                  <div className="rounded-xl border border-purple-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
+                    <p className="text-xs font-black text-purple-700">✨ Plain English AI</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-[#A1A1AA]">Draft from a description</p>
+                  </div>
+                  <div className="rounded-xl border border-rose-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
+                    <p className="text-xs font-black text-rose-700 dark:text-[#FCA5A5]">⚖️ Legal Notice</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-[#A1A1AA]">Contract Act & MSME Samadhaan</p>
+                  </div>
+                  <div className="rounded-xl border border-indigo-200 bg-white/80 dark:bg-[#1A1A1E] p-3 shadow-sm backdrop-blur-sm">
+                    <p className="text-xs font-black text-indigo-700 dark:text-[#C7D2FE]">🌍 Wise & SWIFT</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-[#A1A1AA]">GST-compliant invoicing and LUT support for eligible exports of services.</p>
+                  </div>
+                </div>
 
                 {/* Cloudflare & Government Trust Badges */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -301,19 +302,19 @@ export default function HomeClear() {
                 <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 border-t border-slate-200/80 pt-6">
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">30 Days</p>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Full Free Trial</p>
+                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">Full Free Trial</p>
                   </div>
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0 / $0</p>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">No Card Needed</p>
+                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">No Card Needed</p>
                   </div>
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹ & USD</p>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">Global & Domestic</p>
+                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">Global & Domestic</p>
                   </div>
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-emerald-600">100% Direct</p>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-[#A1A1AA]">To Your Bank A/C</p>
+                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">To Your Bank A/C</p>
                   </div>
                 </div>
               </div>
@@ -380,7 +381,7 @@ export default function HomeClear() {
                   {/* Top Bar with Live Currency Toggle */}
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Interactive Live Preview</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 block">Interactive Live Preview</span>
                       <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5]">Smart Invoice Portal</p>
                     </div>
 
@@ -392,7 +393,7 @@ export default function HomeClear() {
                         className={`px-2.5 py-1 rounded-lg text-xs font-black transition ${
                           activeCurrency === 'INR'
                             ? 'bg-white dark:bg-[#1A1A1E] text-indigo-700 dark:text-[#C7D2FE] shadow-sm'
-                            : 'text-slate-500 dark:text-[#A1A1AA] hover:text-slate-900 dark:text-[#F4F4F5]'
+                            : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:text-[#F4F4F5]'
                         }`}
                       >
                         🇮🇳 INR (UPI)
@@ -403,7 +404,7 @@ export default function HomeClear() {
                         className={`px-2.5 py-1 rounded-lg text-xs font-black transition ${
                           activeCurrency === 'USD'
                             ? 'bg-white dark:bg-[#1A1A1E] text-indigo-700 dark:text-[#C7D2FE] shadow-sm'
-                            : 'text-slate-500 dark:text-[#A1A1AA] hover:text-slate-900 dark:text-[#F4F4F5]'
+                            : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:text-[#F4F4F5]'
                         }`}
                       >
                         🇺🇸 USD (Wise)
@@ -415,7 +416,7 @@ export default function HomeClear() {
                   <div className="flex justify-between items-start mb-6">
                     <div>
                       <p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">YOUR STUDIO</p>
-                      <p className="text-[11px] font-medium text-slate-400">
+                      <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
                         {activeCurrency === 'INR' ? 'GSTIN: 33ABCDE1234F1Z5' : 'Export of Service under LUT'}
                       </p>
                     </div>
@@ -423,19 +424,19 @@ export default function HomeClear() {
                       <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-[#242429] border border-emerald-200 text-emerald-700 dark:text-[#6EE7B7] text-[10px] font-black uppercase tracking-wider">
                         Pending Settlement
                       </span>
-                      <p className="text-xs font-bold text-slate-400 mt-1">INV-2026-042</p>
+                      <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">INV-2026-042</p>
                     </div>
                   </div>
 
                   {/* Bill To & Due Date */}
                   <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50/70 dark:bg-[#161619] p-3.5 rounded-xl border border-slate-100 mb-6">
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Client</span>
+                      <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">Client</span>
                       <p className="font-bold text-slate-800 dark:text-[#F4F4F5]">Acme Global Media</p>
-                      <p className="text-slate-400 text-[11px]">billing@acme.com</p>
+                      <p className="text-slate-600 dark:text-slate-300 text-[11px]">billing@acme.com</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Due Date</span>
+                      <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">Due Date</span>
                       <p className="font-bold text-slate-800 dark:text-[#F4F4F5]">Within 7 Days</p>
                       <p className="text-indigo-600 text-[11px] font-bold">Auto-reminder armed</p>
                     </div>
@@ -446,21 +447,21 @@ export default function HomeClear() {
                     <div className="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
                       <div>
                         <p className="font-bold text-slate-800 dark:text-[#F4F4F5]">UI/UX Design & Brand Sprint</p>
-                        <p className="text-[10px] text-slate-400">Phase 1 deliverable</p>
+                        <p className="text-[10px] text-slate-600 dark:text-slate-300">Phase 1 deliverable</p>
                       </div>
                       <span className="font-black text-slate-900 dark:text-[#F4F4F5]">
                         {activeCurrency === 'INR' ? '₹25,000' : '$850.00'}
                       </span>
                     </div>
 
-                    <div className="flex justify-between text-xs text-slate-500 dark:text-[#A1A1AA]">
+                    <div className="flex justify-between text-xs text-slate-600 dark:text-[#A1A1AA]">
                       <span>Subtotal</span>
                       <span className="font-bold text-slate-800 dark:text-[#F4F4F5]">
                         {activeCurrency === 'INR' ? '₹25,000' : '$850.00'}
                       </span>
                     </div>
 
-                    <div className="flex justify-between text-xs text-slate-500 dark:text-[#A1A1AA]">
+                    <div className="flex justify-between text-xs text-slate-600 dark:text-[#A1A1AA]">
                       <span>{activeCurrency === 'INR' ? 'GST (18%)' : 'Export LUT (0% Tax)'}</span>
                       <span className="font-bold text-slate-800 dark:text-[#F4F4F5]">
                         {activeCurrency === 'INR' ? '+₹4,500' : '$0.00'}
@@ -468,7 +469,7 @@ export default function HomeClear() {
                     </div>
 
                     <div className="flex justify-between items-center pt-3 border-t border-slate-200 dark:border-[#38383F]">
-                      <span className="text-xs font-black uppercase text-slate-400">Total Receivable</span>
+                      <span className="text-xs font-black uppercase text-slate-600 dark:text-slate-300">Total Receivable</span>
                       <span className="text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">
                         {activeCurrency === 'INR' ? '₹29,500' : '$850.00'}
                       </span>
@@ -498,7 +499,7 @@ export default function HomeClear() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs font-black text-slate-900 dark:text-[#F4F4F5]">Scan with any UPI app</p>
-                          <p className="text-[11px] text-slate-500 dark:text-[#A1A1AA] mt-0.5">Instant settlement to your bank account via GPay, PhonePe, Paytm</p>
+                          <p className="text-[11px] text-slate-600 dark:text-[#A1A1AA] mt-0.5">Instant settlement to your bank account via GPay, PhonePe, Paytm</p>
                           <span className="mt-2 inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-[#6EE7B7] bg-emerald-50 dark:bg-[#242429] px-2 py-0.5 rounded border border-emerald-200">
                             ✓ Direct to your UPI ID
                           </span>
@@ -514,11 +515,11 @@ export default function HomeClear() {
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-[#C4C4CC] bg-white dark:bg-[#1A1A1E] p-2.5 rounded-lg border border-slate-200 dark:border-[#38383F]">
                           <div>
-                            <span className="text-[9px] font-bold text-slate-400 block uppercase">SWIFT Code</span>
+                            <span className="text-[9px] font-bold text-slate-600 dark:text-slate-300 block uppercase">SWIFT Code</span>
                             <span className="font-mono font-bold text-slate-900 dark:text-[#F4F4F5]">HDFCINBBXXX</span>
                           </div>
                           <div>
-                            <span className="text-[9px] font-bold text-slate-400 block uppercase">Wise / PayPal</span>
+                            <span className="text-[9px] font-bold text-slate-600 dark:text-slate-300 block uppercase">Wise / PayPal</span>
                             <span className="font-bold text-indigo-600">1-Click Pay Link</span>
                           </div>
                         </div>
@@ -532,7 +533,7 @@ export default function HomeClear() {
                       <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                       <span>1-Click Client WhatsApp Share</span>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-[#242429] text-emerald-800 text-[11px] font-black border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-[#242429] text-emerald-800 dark:text-emerald-200 text-[11px] font-black border border-emerald-200">
                       💬 Open in WhatsApp
                     </span>
                   </div>
@@ -558,7 +559,7 @@ export default function HomeClear() {
             </div>
 
             <div className="mt-8 flex items-center justify-between sm:hidden">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#242429] px-3 py-1 rounded-full border border-slate-200 dark:border-[#38383F]">
+              <span className="text-[11px] font-bold text-slate-600 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#242429] px-3 py-1 rounded-full border border-slate-200 dark:border-[#38383F]">
                 ← Swipe table sideways to compare →
               </span>
             </div>
@@ -566,9 +567,9 @@ export default function HomeClear() {
             <div className="mt-3 sm:mt-10 overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] shadow-sm">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-500 dark:text-[#A1A1AA]">
+                  <tr className="border-b border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-600 dark:text-[#A1A1AA]">
                     <th className="p-4 sm:p-5">The Real Problem</th>
-                    <th className="p-4 sm:p-5 text-slate-400">Generic Invoicing</th>
+                    <th className="p-4 sm:p-5 text-slate-600 dark:text-slate-300">Generic Invoicing</th>
                     <th className="p-4 sm:p-5 text-indigo-700 dark:text-[#C7D2FE] bg-indigo-50/70 dark:bg-[#242429]">ClientFlow AI (Built for Freelancers)</th>
                   </tr>
                 </thead>
@@ -576,8 +577,8 @@ export default function HomeClear() {
                   {comparisonRows.map((row, i) => (
                     <tr key={i} className="hover:bg-slate-50/50 dark:bg-[#161619] transition">
                       <td className="p-4 sm:p-5 font-bold text-slate-900 dark:text-[#F4F4F5]">{row.problem}</td>
-                      <td className="p-4 sm:p-5 text-slate-500 dark:text-[#A1A1AA]">{row.free}</td>
-                      <td className="p-4 sm:p-5 font-bold text-emerald-800 bg-indigo-50/30 dark:bg-[#242429]">
+                      <td className="p-4 sm:p-5 text-slate-600 dark:text-[#A1A1AA]">{row.free}</td>
+                      <td className="p-4 sm:p-5 font-bold text-emerald-800 dark:text-emerald-200 bg-indigo-50/30 dark:bg-[#242429]">
                         ✓ {row.cf}
                       </td>
                     </tr>
@@ -658,7 +659,7 @@ export default function HomeClear() {
               {freeIncludes.map((item, i) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-slate-200/90 bg-[#fafafa] p-6 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300"
+                  className="rounded-2xl border border-slate-200/90 bg-[#fafafa] dark:bg-[#1A1A1E] p-6 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300"
                 >
                   <span className="text-3xl block mb-4">{item.icon}</span>
                   <h3 className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{item.title}</h3>
@@ -703,11 +704,11 @@ export default function HomeClear() {
                   key={step}
                   className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#1A1A1E] p-6 shadow-sm hover:shadow-md transition relative"
                 >
-                  <span className="text-xs font-mono font-black text-indigo-600 bg-indigo-50 dark:bg-[#242429] px-2.5 py-1 rounded-md border border-indigo-200">
+                  <span className="text-xs font-mono font-black text-indigo-600 dark:text-indigo-200 bg-indigo-50 dark:bg-[#242429] px-2.5 py-1 rounded-md border border-indigo-200">
                     Step {step}
                   </span>
                   <h3 className="mt-4 text-base font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h3>
-                  <p className="mt-2 text-xs font-medium leading-relaxed text-slate-500 dark:text-[#A1A1AA]">{text}</p>
+                  <p className="mt-2 text-xs font-medium leading-relaxed text-slate-600 dark:text-[#A1A1AA]">{text}</p>
                 </div>
               ))}
             </div>
@@ -737,7 +738,7 @@ export default function HomeClear() {
                     Free Trial
                   </span>
                   <h3 className="mt-4 text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0</h3>
-                  <p className="text-xs font-bold text-slate-400 mt-1">Full 30-Day Unlocked Access · No Card Needed</p>
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">Full 30-Day Unlocked Access · No Card Needed</p>
 
                   <ul className="mt-6 space-y-3 text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
                     <li className="flex items-center gap-2">✓ Plain English AI invoice creator (1 sec)</li>
@@ -771,10 +772,10 @@ export default function HomeClear() {
                     Pro Plan
                   </span>
                   <div className="mt-4 flex items-baseline gap-2">
-                    <h3 className="text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹299</h3>
-                    <span className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA]">/ month</span>
+                    <h3 className="text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">Pro Monthly</h3>
+
                   </div>
-                  <p className="text-xs font-bold text-slate-500 dark:text-[#A1A1AA] mt-1">Full automated freelance & client operating system</p>
+                  <p className="text-xs font-bold text-slate-600 dark:text-[#A1A1AA] mt-1">Invoicing, payment tracking and proposals</p>
 
                   <ul className="mt-6 space-y-3 text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
                     <li className="flex items-center gap-2">✓ Unlimited AI invoices & proposal contracts</li>
@@ -791,7 +792,7 @@ export default function HomeClear() {
                     to="/payments"
                     className="block w-full btn btn-primary py-4 rounded-xl text-xs font-black uppercase tracking-wider text-center"
                   >
-                    Upgrade to Pro (₹299) →
+                    View Pro plans →
                   </Link>
                 </div>
               </div>
@@ -811,7 +812,7 @@ export default function HomeClear() {
               </h2>
               <p className="mt-4 text-base text-slate-600 dark:text-[#C4C4CC] leading-relaxed">
                 Need more help? Chat directly with the founder on WhatsApp at{' '}
-                <a href="https://wa.me/919080963704" className="font-bold text-indigo-600 underline">
+                <a href="https://wa.me/919080963704" className="font-bold text-indigo-600 dark:text-indigo-200 underline">
                   +91 90809 63704
                 </a>.
               </p>
@@ -822,7 +823,7 @@ export default function HomeClear() {
                 <details key={q} className="group py-5">
                   <summary className="cursor-pointer list-none text-base font-black text-slate-900 dark:text-[#F4F4F5] transition hover:text-indigo-600 flex items-center justify-between">
                     <span>{q}</span>
-                    <span className="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    <span className="text-slate-600 dark:text-slate-300 group-open:rotate-180 transition-transform">▼</span>
                   </summary>
                   <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#C4C4CC]">{a}</p>
                 </details>

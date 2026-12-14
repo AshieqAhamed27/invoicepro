@@ -79,7 +79,8 @@ const userSchema = new mongoose.Schema({
         default: 'free'
     },
 
-    // 🔥 OPTIONAL (future use)
+    // Preserve the purchased term while retaining the existing Pro access flag.
+    planType: { type: String, enum: ['monthly', 'yearly', 'founder90'] },
     planExpiresAt: {
         type: Date,
         default: null

@@ -1,3 +1,4 @@
+import { clientDirectory } from '../utils/clientDirectory';
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 import Navbar from '../components/Navbar';
@@ -7,22 +8,39 @@ export default function Clients() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [attempt, setAttempt] = useState(0);
+  const [incomplete, setIncomplete] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
   useEffect(() => {
-    const fetchClients = async () => {
-      try {
-        // ✅ FIX 1: Correct API route
-        const res = await api.get('/clients');
+    let active = true;
+    setLoading(true);
+    clientDirectory().then(result => {
+      if (!active) return;
+      setClients(result.clients);
+      setIncomplete(result.incomplete);
+      setLoading(false);
+    });
+    return () => { active = false; };
+  }, [attempt]);
 
-        // ✅ FIX 2: Ensure always array
-        setClients(Array.isArray(res.data) ? res.data : []);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchClients();
-  }, []);
+  async function addClient(event) {
+    event.preventDefault();
+    if (saving) return;
+    const form = event.currentTarget;
+    const name = form.elements.namedItem('name').value.trim();
+    const email = form.elements.namedItem('email').value.trim().toLowerCase();
+    if (!name) return setMessage('Enter a client name.');
+    if (clients.some(c => c.email?.toLowerCase() === email)) return setMessage('This client is already listed.');
+    setSaving(true);
+    try {
+      const { data } = await api.post('/clients', { name, email });
+      setClients(list => [data, ...list]);
+      form.reset();
+      setMessage('Client saved. Choose this client when creating an invoice.');
+    } catch { setMessage('Could not save the client. Check your connection and retry.'); }
+    finally { setSaving(false); }
+  }
 
   return (
     <div className="premium-page min-h-screen">
@@ -39,7 +57,7 @@ export default function Clients() {
               Clients
             </h1>
             <p className="text-lg text-slate-600 dark:text-[#C4C4CC] font-medium leading-relaxed">
-              A running view of the businesses and people you have billed.
+              Saved contacts and clients you have invoiced.
             </p>
           </div>
           
@@ -48,16 +66,26 @@ export default function Clients() {
           </Link>
         </div>
 
+        {!loading && incomplete && <p role="alert" className="mb-4">Some client records could not be loaded. <button className="underline" onClick={() => setAttempt(n => n + 1)}>Retry</button></p>}
+        {!loading && !incomplete && <details className="premium-panel mb-6 p-4">
+          <summary className="font-semibold cursor-pointer">Add client</summary>
+          <form onSubmit={addClient} className="mt-3 grid sm:grid-cols-3 gap-3 items-end">
+            <label>Name<input required name="name" className="input w-full" /></label>
+            <label>Email<input required type="email" name="email" className="input w-full" /></label>
+            <button disabled={saving} className="btn btn-primary">{saving ? 'Saving…' : 'Save client'}</button>
+          </form>
+          <p role="status">{message}</p>
+        </details>}
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
              {[1,2,3].map(i => (
                 <div key={i} className="h-48 rounded-[2rem] bg-slate-200/70 border border-slate-200 dark:border-[#38383F] animate-pulse" />
              ))}
           </div>
-        ) : !Array.isArray(clients) || clients.length === 0 ? (
+        ) : incomplete && !clients.length ? null : !Array.isArray(clients) || clients.length === 0 ? (
           <div className="premium-panel p-8 text-center sm:p-12 lg:p-20">
             <h2 className="text-2xl font-black text-slate-900 dark:text-[#F4F4F5] mb-2">No Clients Yet</h2>
-            <p className="text-slate-600 dark:text-[#C4C4CC] font-medium mb-8">Start by creating your first invoice to populate your CRM.</p>
+            <p className="text-slate-600 dark:text-[#C4C4CC] font-medium mb-8">Add a contact above or create your first invoice.</p>
             <Link to="/create-invoice" className="btn btn-secondary py-4 px-10 rounded-2xl">Create First Invoice</Link>
           </div>
         ) : (

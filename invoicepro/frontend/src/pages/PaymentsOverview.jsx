@@ -1,3 +1,4 @@
+import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -11,9 +12,6 @@ const markets = {
   india: {
     label: 'India billing',
     detail: 'INR checkout with Razorpay, UPI, cards, and supported Indian payment methods.',
-    monthly: 'Rs 299',
-    yearly: 'Rs 1,999',
-    founder: 'Rs 899',
     setupStart: 'Rs 999',
     automationStart: 'Rs 1,499',
     teamSetup: 'Rs 4,999',
@@ -22,9 +20,6 @@ const markets = {
   global: {
     label: 'International billing',
     detail: 'USD checkout for users outside India when international payments are enabled.',
-    monthly: '$9',
-    yearly: '$29',
-    founder: '$16',
     setupStart: '$19',
     automationStart: '$29',
     teamSetup: '$99',
@@ -62,7 +57,7 @@ const paymentOptions = [
     cta: 'Get Pro Monthly',
     tone: 'yellow',
     points: [
-      'Includes all AI tools: Proposal Generator, Client Coach & Sales Agent',
+      'AI proposal writer and invoice tools',
       'Unlimited GST invoices, Razorpay links & payment reminders',
       'Cancel or pause your subscription anytime from settings'
     ]
@@ -71,29 +66,29 @@ const paymentOptions = [
     id: 'founder90',
     label: 'Founder 90-Day Pass',
     badge: 'ONE-TIME PASS',
-    title: '3-Month quarterly access',
-    detail: 'Get 90 days of full Pro software access for just Rs 899 (approx. Rs 299/mo). One-time checkout with zero auto-recurring renewals.',
+    title: '90 days of access',
+    detail: 'Get 90 days of full Pro software access. One-time checkout with zero auto-recurring renewals.',
     bestFor: 'Freelancers testing the full workflow across multiple project cycles.',
     cta: 'Claim Founder Pass',
     tone: 'purple',
     points: [
-      '90 days of full Pro workspace access for Rs 899 (Rs 299/mo)',
-      'One-time payment — NO auto-recurring monthly charges',
-      'One-time checkout for 3 months of full Pro access'
+      '90 days of full Pro workspace access',
+      'Single payment at checkout',
+      'No automatic renewal'
     ]
   },
   {
     id: 'yearly',
     label: 'Pro Annual',
-    badge: 'BEST VALUE (SAVE ~44%)',
+    badge: 'ANNUAL',
     title: 'Yearly stable workflow',
-    detail: 'Same complete Pro features as Monthly, billed once per year at Rs 1,999/yr (~Rs 166/mo). Best value for Indian freelancers.',
+    detail: 'Full Pro access billed annually.',
     bestFor: 'Established freelancers and small studios managing recurring retainers.',
     cta: 'Get Pro Annual',
     tone: 'emerald',
     points: [
-      '12 full months of Pro workspace access for Rs 1,999/yr (~Rs 166/month)',
-      'Save about 44% vs. monthly (~Rs 166/month)',
+      '12 full months of Pro workspace access',
+      'One annual billing cycle',
       'Best for retainer invoicing, long projects & stable income tracking'
     ]
   }
@@ -107,7 +102,7 @@ const whyPay = [
 ];
 
 const checkoutSteps = [
-  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly (₹299), or Pro Annual (₹1,999).'],
+  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly, Founder 90-Day Pass or Pro Annual.'],
   ['Login or signup', 'A workspace account is required so access can be attached to the correct user.'],
   ['Pay securely', 'Checkout runs through configured payment providers such as Razorpay.'],
   ['Use the workflow', 'New users get 30 days free. After that, paid Pro software plans can be used when needed.']
@@ -143,7 +138,7 @@ export default function PaymentsOverview() {
     const queryMarket = new URLSearchParams(location.search).get('market');
     return getSafeMarket(queryMarket || localStorage.getItem('billingMarket'));
   });
-  const currentMarket = markets[market];
+  const { plans, retry } = usePlanPrices(market);
 
   useDocumentMeta({
     title: `${COMPANY_NAME} Payment Center`,
@@ -188,9 +183,11 @@ export default function PaymentsOverview() {
 
   const priceFor = (option) => {
     if (option.id === 'free') return 'Rs 0 / $0';
-    if (option.id === 'monthly') return `${currentMarket.monthly}/month`;
-    if (option.id === 'yearly') return `${currentMarket.yearly}/year`;
-    if (option.id === 'founder90') return `${currentMarket.founder}/90 days`;
+    const quote = plans?.[option.id];
+    if (!quote) return plans ? 'Price unavailable' : 'Checking price…';
+    if (option.id === 'monthly') return quote.display + '/month';
+    if (option.id === 'yearly') return quote.display + '/year';
+    if (option.id === 'founder90') return quote.display + '/90 days';
     return '';
   };
 
@@ -273,6 +270,7 @@ export default function PaymentsOverview() {
                     </div>
                     <h3 className="mt-3 text-xl font-black leading-tight text-slate-900 dark:text-[#F4F4F5]">{option.title}</h3>
                     <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{priceFor(option)}</p>
+                    {plans && !plans[option.id] && option.id !== 'free' && <button type="button" onClick={retry} className="underline">Retry price check</button>}
                     <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{option.detail}</p>
                     <p className="mt-4 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-3 text-xs font-bold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">
                       {option.bestFor}

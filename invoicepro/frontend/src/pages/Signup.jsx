@@ -112,6 +112,7 @@ export default function Signup() {
         ...form
       });
       setAuth(res.data.token, res.data.user);
+      trackEvent('signup_completed', { method: 'email' });
       trackEvent('sign_up', {
         method: 'email',
         has_company_name: Boolean(form.companyName)
@@ -179,7 +180,7 @@ export default function Signup() {
                 Create Account.
               </h2>
               <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
-                No credit card required. Not limited to U.S. or Canada-only workflows.
+                Start your 30-day trial. No credit card required.
               </p>
             </div>
 
@@ -211,7 +212,7 @@ export default function Signup() {
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Company</p>
+                    <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Company (optional)</p>
                     <input
                       type="text"
                       autoComplete="organization"
@@ -227,7 +228,7 @@ export default function Signup() {
               <div className="space-y-1.5">
                   <div className="flex items-center justify-between ml-1">
                     <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
-                      Email Address <span className="text-emerald-400 font-bold">*</span>
+                      Email Address <span className="text-emerald-700 dark:text-emerald-200 font-bold">*</span>
                     </p>
                     <span className="text-[10px] font-bold text-slate-600 dark:text-[#C4C4CC]">Required</span>
                   </div>
@@ -242,11 +243,12 @@ export default function Signup() {
                   />
               </div>
 
+<details><summary className="cursor-pointer font-semibold">Workspace preferences (optional · Freelancer by default)</summary>
               {/* Role Selection */}
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between ml-1">
                   <p className="text-[10px] font-black text-slate-600 dark:text-[#C4C4CC] uppercase tracking-widest">
-                    Who are you? <span className="text-emerald-400 font-bold">*</span>
+                    Who are you?
                   </p>
                   <span className="text-[10px] font-bold text-slate-600 dark:text-[#C4C4CC]">Customizes your workspace</span>
                 </div>
@@ -305,6 +307,7 @@ export default function Signup() {
                   </div>
                 </div>
               )}
+</details>
 
               <div className="space-y-1.5">
                   <p className="text-[10px] font-black text-slate-500 dark:text-[#A1A1AA] uppercase tracking-widest ml-1">Password</p>

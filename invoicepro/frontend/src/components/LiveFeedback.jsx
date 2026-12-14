@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { getUser, isLoggedIn } from '../utils/auth';
@@ -12,6 +13,7 @@ const RATING_LABELS = {
 };
 
 const LiveFeedback = () => {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
@@ -65,6 +67,7 @@ const LiveFeedback = () => {
     }
   };
 
+  if (/^\/(public|p)\/invoice\//i.test(pathname)) return null;
   const activeRating = hoverRating || rating;
 
   return (

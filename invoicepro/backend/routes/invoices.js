@@ -455,6 +455,92 @@ router.post('/public/:id/change-request', async(req, res) => {
 // ==========================
 // CREATE INVOICE
 // ==========================
+// Reuse the source invoice ID in the schedule collection. MongoDB's _id
+// uniqueness makes concurrent retries safe without changing existing records.
+async function scheduleForInvoice(invoice, recurring, user) {
+    const frequency = String(recurring.frequency || 'monthly').toLowerCase();
+    const interval = Math.max(1, Number(recurring.interval || 1));
+    if (!['weekly', 'biweekly', 'monthly', 'yearly'].includes(frequency)) {
+        throw new Error('Invalid recurring frequency');
+    }
+    const startDate = parseDateInput(recurring.startDate) || invoice.date || new Date();
+    const dayOfMonth = frequency === 'monthly'
+        ? Math.min(31, Math.max(1, Number(recurring.dayOfMonth || startDate.getUTCDate())))
+        : null;
+
+    const endDate = parseDateInput(recurring.endDate);
+    const maxRuns = recurring.maxRuns ? Math.max(1, Number(recurring.maxRuns)) : null;
+    const sendEmailOnEach = recurring.sendEmail !== false;
+
+    const dueDays = invoice.dueDate ? diffDaysUTC(startDate, new Date(invoice.dueDate)) : null;
+
+    const nextRunAt = computeNextRunAt({
+        from: startDate,
+        frequency,
+        interval,
+        dayOfMonth
+    });
+    return RecurringInvoice.create({
+        _id: invoice._id,
+        user: user._id,
+        frequency,
+        interval,
+        dayOfMonth,
+        startDate,
+        nextRunAt,
+        endDate: endDate || null,
+        maxRuns,
+        sendEmail: sendEmailOnEach,
+        lastInvoiceId: invoice._id,
+        createdFromInvoiceId: invoice._id,
+        template: {
+            clientName: invoice.clientName,
+            clientEmail: invoice.clientEmail,
+            serviceDescription: invoice.serviceDescription || '',
+            items: invoice.items || [],
+            amount: invoice.amount,
+            currency: invoice.currency || 'INR',
+            gst: invoice.gst || '',
+            cgst: Number(invoice.cgst) || 0,
+            sgst: Number(invoice.sgst) || 0,
+            tds: invoice.tds,
+            netPayable: invoice.netPayable ?? invoice.amount,
+            upiId: invoice.upiId || '',
+            notes: invoice.notes || '',
+            dueDays
+        }
+    });
+}
+
+router.post('/:id/retry-schedule', protect, async(req, res) => {
+    const user = req.user;
+    if (!isPaidPlan(user)) return res.status(403).json({ message: 'Recurring invoices require Pro access.' });
+    if (!isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid invoice.' });
+    const frequency = req.body?.frequency;
+    if (!['weekly', 'biweekly', 'monthly', 'yearly'].includes(frequency)) {
+        return res.status(400).json({ message: 'Choose a valid recurring frequency.' });
+    }
+    try {
+        const invoice = await Invoice.findOne({ _id: req.params.id, user: user._id, documentType: 'invoice' });
+        if (!invoice) return res.status(404).json({ message: 'Invoice unavailable.' });
+        if (!invoice.clientEmail) return res.status(400).json({ message: 'An email is required for recurring invoices.' });
+        const filter = { user: user._id, createdFromInvoiceId: invoice._id };
+        let recurringInvoice = await RecurringInvoice.findOne(filter);
+        if (!recurringInvoice) {
+            try {
+                recurringInvoice = await scheduleForInvoice(invoice, { frequency }, user);
+            } catch (err) {
+                if (err.code !== 11000) throw err;
+                recurringInvoice = await RecurringInvoice.findOne(filter);
+                if (!recurringInvoice) throw err;
+            }
+        }
+        return res.json({ recurringInvoice });
+    } catch {
+        return res.status(500).json({ message: 'Could not confirm schedule. Your invoice is still saved.' });
+    }
+});
+
 router.post('/', protect, async(req, res) => {
     try {
         const user = req.user;
@@ -610,69 +696,25 @@ router.post('/', protect, async(req, res) => {
         let recurringError = null;
 
         if (normalizedDocumentType === 'invoice' && recurring && recurring.enabled) {
-            const frequency = String(recurring.frequency || 'monthly').toLowerCase();
-            const interval = Math.max(1, Number(recurring.interval || 1));
-
-            if (!['weekly', 'biweekly', 'monthly', 'yearly'].includes(frequency)) {
-                recurringError = 'Invalid recurring frequency';
-            } else {
-                const startDate = parseDateInput(recurring.startDate) || invoice.date || new Date();
-                const dayOfMonth = frequency === 'monthly'
-                    ? Math.min(31, Math.max(1, Number(recurring.dayOfMonth || startDate.getUTCDate())))
-                    : null;
-
-                const endDate = parseDateInput(recurring.endDate);
-                const maxRuns = recurring.maxRuns ? Math.max(1, Number(recurring.maxRuns)) : null;
-                const sendEmailOnEach = recurring.sendEmail !== false;
-
-                const dueDays = invoice.dueDate ? diffDaysUTC(startDate, new Date(invoice.dueDate)) : null;
-
-                const nextRunAt = computeNextRunAt({
-                    from: startDate,
-                    frequency,
-                    interval,
-                    dayOfMonth
-                });
-
-                try {
-                    recurringInvoice = await RecurringInvoice.create({
-                        user: user._id,
-                        frequency,
-                        interval,
-                        dayOfMonth,
-                        startDate,
-                        nextRunAt,
-                        endDate: endDate || null,
-                        maxRuns,
-                        sendEmail: sendEmailOnEach,
-                        lastInvoiceId: invoice._id,
-                        createdFromInvoiceId: invoice._id,
-                        template: {
-                            clientName: invoice.clientName,
-                            clientEmail: invoice.clientEmail,
-                            serviceDescription: invoice.serviceDescription || '',
-                            items: invoice.items || [],
-                            amount: invoice.amount,
-                            currency: invoice.currency || 'INR',
-                            gst: invoice.gst || '',
-                            cgst: Number(invoice.cgst) || 0,
-                            sgst: Number(invoice.sgst) || 0,
-                            tds: invoice.tds || tdsData,
-                            netPayable: invoice.netPayable || netPayable,
-                            upiId: invoice.upiId || '',
-                            notes: invoice.notes || '',
-                            dueDays
-                        }
-                    });
-                } catch (err) {
-                    recurringError = err.message || 'Failed to enable recurring invoices';
-                }
+            try {
+                recurringInvoice = await scheduleForInvoice(invoice, recurring, user);
+            } catch (err) {
+                recurringError = err.message || 'Failed to enable recurring invoices';
             }
         }
 
         console.log('Billing document created:', invoice._id);
 
-        res.status(201).json({ invoice, recurringInvoice, recurringError });
+        let invoiceMilestone;
+        if (normalizedDocumentType === 'invoice') {
+            try {
+                const recent = await Invoice.find({ user: user._id, documentType: 'invoice' }).select('_id').limit(3).maxTimeMS(300).lean();
+                if (recent.length < 3 && recent.some(row => String(row._id) === String(invoice._id))) {
+                    invoiceMilestone = recent.length;
+                }
+            } catch { /* Analytics must never block invoice creation on failure. */ }
+        }
+        res.status(201).json({ invoice, recurringInvoice, recurringError, invoiceMilestone });
 
         // Send email & WhatsApp in background
         setImmediate(async() => {

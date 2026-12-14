@@ -211,13 +211,13 @@ export default function InvoiceView() {
       `From: ${companyName}`,
       `Invoice Number: #${invoice.invoiceNumber}`,
       `Original Due Date: ${formatDate(displayDate)}`,
-      `Total Outstanding Amount: ${formatCurrency(total, invoice.currency)}`,
+      `Total Outstanding Amount: ${formatCurrency(netReceivable, invoice.currency)}`,
       '',
       `Dear ${invoice.clientName},`,
       '',
       `This is a formal and final demand for payment regarding the overdue balance on Invoice #${invoice.invoiceNumber} for services completed and delivered.`,
       '',
-      `Despite previous reminders, the outstanding amount of ${formatCurrency(total, invoice.currency)} remains unpaid past the agreed due date of ${formatDate(displayDate)}.`,
+      `Despite previous reminders, the outstanding amount of ${formatCurrency(netReceivable, invoice.currency)} remains unpaid past the agreed due date of ${formatDate(displayDate)}.`,
       '',
       'Please take notice that under Section 73 of the Indian Contract Act, 1872 and the Micro, Small and Medium Enterprises Development Act (Delayed Payments), continued non-payment constitutes a breach of contract with liability for interest.',
       '',
@@ -292,14 +292,14 @@ export default function InvoiceView() {
       doc.setFont('helvetica', 'bold');
       doc.text('OUTSTANDING:', margin, 204);
       doc.setTextColor(225, 29, 72);
-      doc.text(`${formatCurrency(total, invoice.currency)} (Due since: ${formatDate(displayDate)})`, margin + 98, 204);
+      doc.text(`${formatCurrency(netReceivable, invoice.currency)} (Due since: ${formatDate(displayDate)})`, margin + 98, 204);
 
       doc.setDrawColor(226, 232, 240);
       doc.line(margin, 220, pageWidth - margin, 220);
 
       const noticeBody = [
         `This is a formal and final demand for payment regarding the overdue balance on Invoice #${invoice.invoiceNumber} for agreed services completed and delivered.`,
-        `Despite multiple payment reminders, the outstanding amount of ${formatCurrency(total, invoice.currency)} remains unpaid past the agreed due date of ${formatDate(displayDate)}.`,
+        `Despite multiple payment reminders, the outstanding amount of ${formatCurrency(netReceivable, invoice.currency)} remains unpaid past the agreed due date of ${formatDate(displayDate)}.`,
         'Under Section 73 of the Indian Contract Act, 1872 and the MSME Development Act (Delayed Payments to Micro & Small Enterprises), continued failure to settle commercial debts constitutes a breach of contract with liability for interest.',
         'You are hereby granted a final cure period of 7 business days from the date of this notice to clear the full balance directly via the payment link or direct bank rails.',
         'Failure to clear the balance within 7 business days will result in immediate formal recovery proceedings, including: (1) Filing an official dispute on the Government MSME Samadhaan Portal, (2) Initiating statutory legal proceedings for commercial recovery, and (3) Reporting commercial default.',
@@ -434,7 +434,7 @@ export default function InvoiceView() {
       ? [{
         type: 'payment.captured',
         status: 'paid',
-        amount: total,
+        amount: netReceivable,
         currency: invoice.currency,
         occurredAt: invoice.paidAt,
         providerPaymentId: invoice.paymentLink?.paymentId || '',
@@ -444,7 +444,7 @@ export default function InvoiceView() {
   ].sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0));
   const displayDate = meta.isProposal ? invoice.validUntil : invoice.dueDate;
   const upiLink = !meta.isProposal && invoice.currency === 'INR' && finalUpi
-    ? `upi://pay?pa=${finalUpi}&pn=${encodeURIComponent(companyName)}&am=${invoice.amount}&cu=INR`
+    ? `upi://pay?pa=${encodeURIComponent(finalUpi)}&pn=${encodeURIComponent(companyName)}&am=${netReceivable.toFixed(2)}&cu=INR`
     : '';
   const canCollectPayment = !meta.isProposal && meta.status !== 'paid';
   const publicActionLabel = meta.isProposal
@@ -689,11 +689,16 @@ export default function InvoiceView() {
 
       const finalY = doc.lastAutoTable?.finalY || 430;
       const totalsX = pageWidth - margin - 210;
-      const totalsY = Math.min(finalY + 28, pageHeight - 190);
+const summaryHeight = (tax > 0 ? 118 : 92) + (tdsAmount > 0 ? 44 : 0);
+      let totalsY = finalY + 28;
+      if (totalsY + summaryHeight > pageHeight - 85) {
+        doc.addPage();
+        totalsY = margin;
+      }
 
       doc.setFillColor(255, 255, 255);
       doc.setDrawColor(...line);
-      doc.roundedRect(totalsX, totalsY, 210, tax > 0 ? 118 : 92, 8, 8, 'FD');
+      doc.roundedRect(totalsX, totalsY, 210, summaryHeight, 8, 8, 'FD');
 
       doc.setTextColor(...muted);
       doc.setFont('helvetica', 'normal');
@@ -706,16 +711,23 @@ export default function InvoiceView() {
         doc.text(formatCurrencyPdf(tax, invoice.currency), totalsX + 192, totalsY + 54, { align: 'right' });
       }
 
+      const divider = totalsY + summaryHeight - 46;
+      if (tdsAmount > 0) {
+        doc.text('Gross total', totalsX + 18, divider - 40);
+        doc.text(formatCurrencyPdf(total, invoice.currency), totalsX + 192, divider - 40, { align: 'right' });
+        doc.text('TDS deducted', totalsX + 18, divider - 18);
+        doc.text('-' + formatCurrencyPdf(tdsAmount, invoice.currency), totalsX + 192, divider - 18, { align: 'right' });
+      }
       doc.setDrawColor(...line);
-      doc.line(totalsX + 18, totalsY + (tax > 0 ? 72 : 48), totalsX + 192, totalsY + (tax > 0 ? 72 : 48));
+      doc.line(totalsX + 18, divider, totalsX + 192, divider);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(...dark);
-      doc.setFontSize(12);
-      doc.text('Total', totalsX + 18, totalsY + (tax > 0 ? 96 : 72));
-      doc.text(formatCurrencyPdf(total, invoice.currency), totalsX + 192, totalsY + (tax > 0 ? 96 : 72), { align: 'right' });
+      doc.setFontSize(11);
+      doc.text(tdsAmount > 0 ? 'Net payable' : 'Total', totalsX + 18, divider + 24);
+      doc.text(formatCurrencyPdf(netReceivable, invoice.currency), totalsX + 192, divider + 24, { align: 'right' });
 
       // Draw UPI Payment QR onto PDF
-      const qrSvg = document.getElementById('pdf-qr-source') || document.querySelector('.invoice-document svg');
+      const qrSvg = document.getElementById('pdf-qr-source');
       if (qrSvg) {
         try {
           const qrDataUrl = await getQrDataUrl(qrSvg);
@@ -742,18 +754,21 @@ export default function InvoiceView() {
         }
       }
 
+      const noteY = pageHeight - 46;
       if (invoice.notes) {
-        const notesY = Math.min(totalsY, pageHeight - 175);
-        doc.setTextColor(...muted);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8);
-        doc.text('NOTES', margin, notesY);
+        let y = totalsY + summaryHeight + 22;
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
-        doc.text(invoice.notes, margin, notesY + 18, { maxWidth: totalsX - margin - 22 });
+        doc.setTextColor(...muted);
+        for (const lineText of doc.splitTextToSize('Notes: ' + invoice.notes, pageWidth - margin * 2)) {
+          if (y > noteY - 38) {
+            doc.addPage();
+            y = margin;
+          }
+          doc.text(lineText, margin, y);
+          y += 13;
+        }
       }
-
-      const noteY = Math.max(totalsY + (tax > 0 ? 148 : 122), pageHeight - 86);
       doc.setDrawColor(...line);
       doc.line(margin, noteY - 24, pageWidth - margin, noteY - 24);
       doc.setTextColor(...muted);
@@ -824,6 +839,7 @@ export default function InvoiceView() {
           text: `View ${meta.typeLabel.toLowerCase()} ${invoice?.invoiceNumber || ''}`,
           url: shareUrl
         });
+        if (!meta.isProposal) trackEvent('invoice_shared', { method: 'native_share' });
         trackEvent('share_invoice_link', {
           method: 'native_share',
           document_type: meta.typeLabel.toLowerCase()
@@ -850,13 +866,14 @@ export default function InvoiceView() {
   const shareWhatsAppReminder = () => {
     const message = [
       `Hi ${invoice.clientName},`,
-      `This is a quick reminder for ${meta.typeLabel.toLowerCase()} ${invoice.invoiceNumber} of ${formatCurrency(total, invoice.currency)}.`,
+      `This is a quick reminder for ${meta.typeLabel.toLowerCase()} ${invoice.invoiceNumber} of ${formatCurrency(netReceivable, invoice.currency)}.`,
       `${meta.dateLabel}: ${formatDate(displayDate)}.`,
       `You can view${meta.isProposal ? '' : ' and pay'} here: ${meta.isProposal ? publicDocumentUrl : paymentShareUrl}`,
       'Thank you.'
     ].join('\n\n');
 
     openWhatsAppShare(message);
+    trackEvent('reminder_draft_opened');
     trackEvent('share_whatsapp_reminder', {
       location: 'invoice_view',
       document_type: meta.typeLabel.toLowerCase(),
@@ -867,11 +884,11 @@ export default function InvoiceView() {
   };
 
   return (
-    <div className="premium-page min-h-screen">
+    <div className="premium-page invoice-view min-h-screen">
       <Navbar />
 
       <main className="container-custom pb-28 pt-8 sm:py-10 md:py-16">
-        <div className="reveal mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="invoice-tools reveal mb-6 rounded-2xl bg-zinc-950 text-white p-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-4">
               <span className="h-px w-8 bg-yellow-400" />
@@ -886,26 +903,12 @@ export default function InvoiceView() {
                 {meta.status}
               </span>
               <p className="text-sm font-medium text-zinc-500">Branded as {companyName}</p>
-              <p className="text-sm font-black text-white">{formatCurrency(total, invoice.currency)}</p>
+              <p className="text-sm font-black text-white">{formatCurrency(netReceivable, invoice.currency)}</p>
             </div>
           </div>
 
           <div className="grid w-full grid-cols-1 gap-3 sm:w-auto sm:grid-cols-2 lg:flex lg:flex-wrap">
-            <button
-              type="button"
-              onClick={downloadPdf}
-              disabled={downloadingPdf}
-              className="btn btn-secondary px-6 py-3"
-            >
-              {downloadingPdf ? 'Preparing PDF...' : 'Download PDF'}
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="btn btn-secondary px-6 py-3"
-            >
-              Print
-            </button>
+
             <button
               type="button"
               onClick={sharePublicLink}
@@ -921,7 +924,7 @@ export default function InvoiceView() {
                 className={`px-6 py-3 rounded-xl font-black text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 ${
                   invoice.status === 'paid'
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white'
                 }`}
               >
                 {updatingStatus
@@ -940,15 +943,7 @@ export default function InvoiceView() {
                 WhatsApp Reminder
               </button>
             )}
-            {!meta.isProposal && invoice.status !== 'paid' && (
-              <button
-                type="button"
-                onClick={() => setShowDemandModal(true)}
-                className="rounded-xl border border-rose-500/20 bg-rose-500/10 px-5 py-3 text-xs font-black uppercase tracking-widest text-rose-300 transition-all hover:bg-rose-500/20 hover:text-rose-200"
-              >
-                ⚖️ Legal Notice
-              </button>
-            )}
+
             {!meta.isProposal && invoice.status !== 'paid' && (
               <a
                 href={publicDocumentUrl}
@@ -971,30 +966,59 @@ export default function InvoiceView() {
               </button>
             )}
 
+<details className="sm:col-span-2">
+                <summary className="btn btn-secondary cursor-pointer">More options</summary>
+                <div className="mt-3 grid gap-3">
+            <button
+              type="button"
+              onClick={downloadPdf}
+              disabled={downloadingPdf}
+              className="btn btn-secondary px-6 py-3"
+            >
+              {downloadingPdf ? 'Preparing PDF...' : 'Download PDF'}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn btn-secondary px-6 py-3"
+            >
+              Print
+            </button>
+            {!meta.isProposal && invoice.status !== 'paid' && (
+              <button
+                type="button"
+                onClick={() => setShowDemandModal(true)}
+                className="rounded-xl border border-rose-500/20 bg-rose-500/10 px-5 py-3 text-xs font-black uppercase tracking-widest text-rose-300 transition-all hover:bg-rose-500/20 hover:text-rose-200"
+              >
+                ⚖️ Legal Notice
+              </button>
+            )}
+<hr />
             <button
               onClick={deleteInvoice}
               className="rounded-xl border border-red-500/10 bg-red-500/5 px-6 py-3 text-xs font-black uppercase tracking-widest text-red-500/60 transition-all hover:bg-red-500/10 hover:text-red-500 sm:px-8"
             >
               Delete
             </button>
+</div></details>
           </div>
         </div>
 
         <section className="reveal reveal-delay-1 mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { label: meta.isProposal ? 'Proposal Total' : 'Amount Due', value: formatCurrency(total, invoice.currency) },
+            { label: meta.isProposal ? 'Proposal Total' : 'Amount Due', value: formatCurrency(netReceivable, invoice.currency) },
             { label: 'Issued', value: formatDate(invoice.date) },
             { label: meta.dateLabel, value: formatDate(displayDate) },
             { label: 'Brand', value: companyName }
           ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-white/10 bg-white/[0.04] p-5">
+            <div key={item.label} className="invoice-tools rounded-lg border border-white/10 bg-zinc-900 p-5">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600">{item.label}</p>
               <p className="mt-2 break-words text-sm font-black text-white">{item.value}</p>
             </div>
           ))}
         </section>
 
-        <section className="reveal reveal-delay-1 mb-10 rounded-2xl border border-white/10 bg-white/[0.04] p-4 shadow-2xl shadow-black/10 sm:p-6 print:hidden">
+        <section className="invoice-tools reveal reveal-delay-1 mb-10 rounded-2xl border border-white/10 bg-zinc-950 text-white p-4 shadow-2xl shadow-black/10 sm:p-6 print:hidden">
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_150px] md:items-center">
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-yellow-400">
@@ -1065,7 +1089,7 @@ export default function InvoiceView() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-[150px] rounded-2xl border border-white/10 bg-white p-3 text-center shadow-xl shadow-black/20 md:ml-auto md:mr-0">
+            <div data-qr className="mx-auto w-full max-w-[150px] rounded-2xl border border-white/10 bg-white p-3 text-center shadow-xl shadow-black/20 md:ml-auto md:mr-0">
               <QRCode value={meta.isProposal ? publicDocumentUrl : paymentShareUrl} size={124} className="h-auto w-full" />
               <p className="mt-3 text-[10px] font-black uppercase tracking-widest text-slate-500">
                 {publicQrLabel}
@@ -1074,9 +1098,9 @@ export default function InvoiceView() {
           </div>
         </section>
 
-        <div className="grid gap-8">
+        <div className="invoice-print-area grid gap-8">
           <section className="reveal reveal-delay-1 premium-panel p-3 md:p-6 relative overflow-hidden">
-            <div id="invoice" className="invoice-document overflow-hidden rounded-lg bg-white text-slate-950 shadow-2xl">
+            <div id="invoice" style={{color:"#0f172a",colorScheme:"light"}} className="invoice-document overflow-hidden rounded-lg bg-white text-slate-950 shadow-2xl">
               <div className="bg-slate-950 px-6 py-7 text-white md:px-10">
                 <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
                   <div className="min-w-0">
@@ -1272,7 +1296,7 @@ export default function InvoiceView() {
           </section>
 
           <aside className="reveal reveal-delay-2 h-fit space-y-6">
-            <div className="premium-panel p-5 sm:p-8">
+            <div className="invoice-tools rounded-2xl bg-zinc-950 text-white p-5 sm:p-8">
               <div className="inline-flex items-center gap-2 px-2 py-1 rounded-md bg-white/5 border border-white/10 mb-8">
                 <p className="text-[10px] uppercase tracking-widest font-black text-zinc-500">Client Delivery</p>
               </div>
