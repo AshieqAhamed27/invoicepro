@@ -67,6 +67,7 @@ const LiveFeedback = () => {
     }
   };
 
+  if (pathname === "/admin/team") return null;
   if (/^\/(public|p)\/invoice\//i.test(pathname)) return null;
   const activeRating = hoverRating || rating;
 

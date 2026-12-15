@@ -41,6 +41,7 @@ const InvoiceView = lazy(() => import('./pages/InvoiceView'));
 const Payment = lazy(() => import('./pages/Payment'));
 const PlanCheckout = lazy(() => import('./pages/PlanCheckout'));
 const PaymentsOverview = lazy(() => import('./pages/PaymentsOverview'));
+const TeamHQ = lazy(() => import('./pages/TeamHQ'));
 const Admin = lazy(() => import('./pages/Admin'));
 const PublicInvoice = lazy(() => import('./pages/PublicInvoice'));
 const FreelancerProfile = lazy(() => import('./pages/FreelancerProfile'));
@@ -802,7 +803,8 @@ export default function App() {
         />
 
         <Route
-          path="/admin"
+          path="/admin/team" element={<AdminRoute><Suspense fallback={<RouteLoader />}><TeamHQ /></Suspense></AdminRoute>} />
+          <Route path="/admin"
           element={
             <AdminRoute>
               <Suspense fallback={<RouteLoader />}>

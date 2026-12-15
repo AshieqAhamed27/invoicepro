@@ -725,7 +725,7 @@ export default function Admin() {
             Payment Audit
           </h1>
           <p className="max-w-2xl text-lg text-slate-600 dark:text-[#C4C4CC] font-medium leading-relaxed">
-            Verify manual payment evidence and confirm live checkout pricing.
+            Verify manual payment evidence and confirm live checkout pricing. <a className="font-bold underline" href="/admin/team">Open Team HQ →</a>
           </p>
         </div>
 

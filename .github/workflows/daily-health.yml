@@ -1,0 +1,62 @@
+name: ClientFlow daily checks
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Backend regression suite
+        id: tests
+        working-directory: invoicepro/backend
+        run: |
+          npm ci --no-audit --no-fund
+          node --test tests/*.test.js
+      - name: Frontend production build
+        id: build
+        if: ${{ !cancelled() }}
+        working-directory: invoicepro/frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Founder report
+        if: always()
+        env:
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          {
+            echo "## ClientFlow daily report - $(TZ=Asia/Kolkata date +%F)"
+            echo "Revision: $GITHUB_SHA"
+            echo
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Backend regression suite | $TESTS |"
+            echo "| Frontend production build | $BUILD |"
+            echo
+            if [[ "$TESTS" == success && "$BUILD" == success ]]; then
+              echo "Automated checks passed. Live payments and message delivery were not tested."
+            else
+              echo "Review unsuccessful steps before release. Assign failures to QA in Team HQ."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -189,6 +189,7 @@ app.use('/api/team-projects', teamProjectRoutes);
 app.use('/api/agency', agencyRoutes);
 app.use('/api/cloud-documents', cloudDocumentRoutes);
 app.use('/api/product-analytics', productAnalyticsRoutes);
+app.use('/api/team-hq', require('./routes/teamHQ'));
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/organizations', organizationRoutes);
 app.use('/api/feedback', feedbackRoutes);

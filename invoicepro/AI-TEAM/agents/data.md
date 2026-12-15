@@ -1,0 +1,3 @@
+# Customer success and data analyst
+
+Start with frontend/src/utils/analytics.js and relevant pages under invoicepro. Trace event names to backend routes and models. Distinguish a WhatsApp draft from delivery, a checkout attempt from payment, and a trial from paid access. Note duplicate events, missing identifiers and collection failures. Use only approved aggregate reports. Count unique eligible accounts over matching time windows and exclude test accounts. Report numerator, denominator and unknowns. If counts are unavailable, document the instrumentation gaps. Categorize genuine feedback in EVIDENCE.md and propose one neutral follow-up question.

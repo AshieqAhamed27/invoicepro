@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+process.env.ADMIN_EMAILS = 'founder@example.test';
+const router = require('../routes/teamHQ');
+const Task = require('mongoose').model('FounderTask');
+const user = { role: 'admin', email: 'founder@example.test', _id: '507f1f77bcf86cd799439011' };
+
+async function run(method, path, body = {}, id = user._id) {
+  const route = router.stack.find(layer => layer.route?.path === path && layer.route.methods[method]);
+  const res = { code: 200, status(code) { this.code = code; return this; }, json(data) { this.data = data; } };
+  await route.route.stack[0].handle({ user, params: { id }, body }, res);
+  return res;
+}
+
+test('HQ requires authentication and approved administrator identity', async () => {
+  const [auth, gate] = router.stack;
+  const res = { set() {}, status(n) { this.code = n; return this; }, json() {} };
+  await auth.handle({ headers: {} }, res, () => assert.fail('anonymous access'));
+  assert.equal(res.code, 401);
+  for (const current of [{ ...user, role: 'user' }, { ...user, email: 'other@example.test' }]) {
+    gate.handle({ user: current }, res, () => assert.fail('unapproved access'));
+    assert.equal(res.code, 403);
+  }
+  let passed = false;
+  gate.handle({ user }, res, () => { passed = true; });
+  assert.ok(passed);
+});
+
+test('task writes use authenticated owner, allowed roles and states only', async t => {
+  t.mock.method(Task, 'create', async obj => new Task(obj));
+  assert.equal((await run('post','/tasks',{ title:'bad', role:'unknown' })).code, 400);
+  const saved = await run('post','/tasks',{ title:'Review trial', owner:'other', role:'data' });
+  assert.equal(saved.code, 201);
+  assert.equal(String(saved.data.owner), user._id);
+  assert.equal(saved.data.state, 'Ready');
+  const path = '/tasks/:id';
+  assert.equal((await run('patch',path,{ state:'invalid', role:'data' })).code, 400);
+  const update = t.mock.method(Task, 'findOneAndUpdate', async (query, changes) => {
+    assert.equal(query.owner, user._id);
+    return changes.$set;
+  });
+  const done = await run('patch',path,{ role:'qa', state:'Done', owner:'other' });
+  assert.deepEqual(done.data, { role:'qa', state:'Done' });
+  update.mock.mockImplementation(async () => null);
+  assert.equal((await run('patch',path,{role:'qa',state:'Done'})).code,404);
+});
+
+test('report view exposes only run metadata and handles missing integration', async t => {
+  const stub = t.mock.method(global, 'fetch', async () => ({ ok:false }));
+  assert.equal((await run('get','/reports')).code,503);
+  stub.mock.mockImplementation(async () => ({ok:true,json:async()=>({workflow_runs:[
+    {id:1,head_sha:'1234567890',created_at:'2026-12-15',conclusion:'success',actor:'private'}
+  ]})}));
+  assert.deepEqual((await run('get','/reports')).data, [{id:1,sha:'1234567',date:'2026-12-15',result:'success'}]);
+});

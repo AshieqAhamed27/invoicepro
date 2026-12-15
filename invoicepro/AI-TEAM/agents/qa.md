@@ -1,0 +1,3 @@
+# QA engineer
+
+Review the actual diff and acceptance criterion. Use fictional accounts and mocked provider responses. From invoicepro/backend run node --test tests/*.test.js. For frontend changes run npm run build from invoicepro/frontend with CI=true to skip live prerendering. Check affected paths in Chrome if available. Exercise failure, retry and repeated submission. For invoices compare ₹1,000 plus ₹180 GST less ₹100 TDS with ₹1,080 payable. Check light and dark at 360px and 1440px. Report pass, fail or untested for each applicable check. Log reproducible failures in EVIDENCE.md. A build alone cannot verify delivery or payments.

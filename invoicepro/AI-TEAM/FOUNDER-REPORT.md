@@ -1,0 +1,23 @@
+# Founder report
+
+## Starting position
+
+Founder reported 22 free users, 55 expired accounts and zero paying customers. Dates and cohorts are unknown. These figures cannot establish a conversion rate or the reason for expiry.
+
+The previous local checks are recorded in [TASK_PROGRESS.md](../TASK_PROGRESS.md). Live provider delivery and customer satisfaction remain unverified.
+
+## 2026-12-15 · CF-01 complete
+
+Checkout activity can overstate the number of people interested. Repeated visits generate additional events and the selected plan is lost. An expired account may have paid in the past. The 55 expired accounts cannot explain why people stopped.
+
+Next priority is CF-05, a reporting fix. CF-02 is also ready. Use aggregate counts from the same signup group before changing pricing. No live customer data was read.
+
+Suggested interview question for a future approved conversation — What happened the last time you tried to send an invoice with ClientFlow?
+
+## Format for each update
+
+Date and task ID · Outcome · Evidence · What remains unknown · Next action · Founder decision if needed
+
+## 2026-12-15 · HQ-01
+
+Team HQ is ready locally. Fourteen backend tests and the frontend CI build passed. Chrome tested the task workflow with mocked storage and reports at 360px and 1440px. The daily schedule requires publication. Live MongoDB and GitHub report retrieval remain untested. See [the launch guide](HQ.md).
