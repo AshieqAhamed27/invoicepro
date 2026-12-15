@@ -69,6 +69,17 @@ router.get('/reports', handle(async (req, res) => {
   catch { res.status(503).json({ message: 'Check workflow publication and GitHub access.' }); }
 }));
 
+router.post('/brief', handle(async (req, res) => {
+  const { decision, briefId } = req.body || {};
+  if (!['approved','rejected'].includes(decision) || typeof briefId !== 'string' || !briefId) {
+    return res.status(400).json({ message: 'Invalid review.' });
+  }
+  const summary = await Status.findOneAndUpdate({ _id:req.user._id, briefId, decision:'pending' },
+    { $set:{ decision } }, { new:true });
+  if (!summary) return res.status(409).json({ message: 'Refresh the review.' });
+  res.json(summary);
+}));
+
 router.post('/automation', handle(async (req, res) => {
   const owner = req.user._id;
   const action = req.body?.action;

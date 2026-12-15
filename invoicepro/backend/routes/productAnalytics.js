@@ -137,7 +137,13 @@ router.post('/event', async(req, res) => {
         const user = await getAuthUser(req);
         const eventName = normalizeEventName(req.body?.eventName);
 
+        const { eventId, plan, market } = req.body;
+        const dedupeKey = typeof eventId === 'string' && /^[a-f0-9-]{36}$/i.test(eventId)
+            ? JSON.stringify([visitorId,eventName,eventId]) : undefined;
         await ProductAnalyticsEvent.create({
+            dedupeKey,
+            selectedPlan: ['free','monthly','yearly','founder90'].includes(plan) ? plan : undefined,
+            market: ['india','global'].includes(market) ? market : undefined,
             eventName,
             visitorId,
             user: user?._id || null,
@@ -151,6 +157,7 @@ router.post('/event', async(req, res) => {
 
         res.status(201).json({ ok: true });
     } catch (err) {
+        if (err.code === 11000 && err.keyPattern?.dedupeKey) return res.json({ ok: true });
         console.error('PRODUCT ANALYTICS EVENT ERROR:', err.message);
         res.status(500).json({ message: 'Unable to save product analytics event' });
     }

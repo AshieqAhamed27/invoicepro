@@ -4,6 +4,8 @@ const User = require('../models/User');
 const Invoice = require('../models/Invoice');
 const Event = require('../models/ProductAnalyticsEvent');
 const { isAdminEmail } = require('../middleware/auth');
+const { Receipt } = require('./teamReceipts');
+const { draftBrief } = require('./teamBrief');
 const teamRuns = require('./teamRuns');
 
 const day = 86400000;
@@ -11,6 +13,8 @@ const Status = mongoose.model('FounderAutomation', new mongoose.Schema({
   _id: mongoose.Schema.Types.ObjectId,
   paused: { type: Boolean, default: false },
   cycle: String, checkedAt: Date, metrics: Object, result: String,
+  lastRuns: Array, runsAt: Date,
+  brief: String, briefSource: String, decision: String, briefId: String, aiCycle: String,
   suggested: Number, lease: Date, failedAt: Date
 }));
 
@@ -21,27 +25,42 @@ function cycleAt(now) {
 
 async function metricsAt(now) {
   const since = new Date(now.getTime() - 7 * day);
+  const month = new Date(now.getTime() - 30 * day);
   const [row] = await User.aggregate([
     { $match: { role: { $ne: 'admin' }, isDemo: { $ne: true }, isBanned: { $ne: true } } },
     { $project: { createdAt: 1, freeAccessExpiresAt: 1, plan: 1 } },
     { $lookup: { from: Invoice.collection.name, localField: '_id', foreignField: 'user',
       pipeline: [{ $match: { documentType: 'invoice' } }, { $limit: 2 }, { $project: { _id: 1 } }], as: 'docs' } },
     { $lookup: { from: Event.collection.name, localField: '_id', foreignField: 'user',
-      pipeline: [{ $match: { eventName: 'checkout_opened', createdAt: { $gte: since } } },
-        { $limit: 1 }, { $project: { _id: 1 } }], as: 'checkout' } },
+      pipeline: [{ $match: { eventName: { $in: ['checkout_opened','payment_attempted'] }, createdAt: { $gte: since, $lte: now } } },
+        { $group: { _id: '$eventName' } }], as: 'checkout' } },
+    { $lookup: { from: Receipt.collection.name, localField: '_id', foreignField: 'user',
+      pipeline: [{ $match: { captured: { $gte: month, $lte: now } } },
+        { $group: { _id: '$currency', amount: { $sum: '$minor' } } }], as: 'receipts' } },
+    { $addFields: {
+      cohort: { $and: [{ $gte: ['$createdAt', month] }, { $lte: ['$createdAt', new Date(now.getTime() - 7 * day)] }] },
+      paying: { $gt: [{ $size: '$receipts' }, 0] }
+    } },
     { $group: {
       _id: null, accounts: { $sum: 1 },
       joined: { $sum: { $cond: [{ $gte: ['$createdAt', since] }, 1, 0] } },
       first: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 1] }, 1, 0] } },
       repeat: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 2] }, 1, 0] } },
-      checkouts: { $sum: { $size: '$checkout' } },
+      checkouts: { $sum: { $cond: [{ $in: ['checkout_opened', '$checkout._id'] }, 1, 0] } },
+      attempts: { $sum: { $cond: [{ $in: ['payment_attempted', '$checkout._id'] }, 1, 0] } },
+      cohort: { $sum: { $cond: ['$cohort', 1, 0] } },
+      converted: { $sum: { $cond: [{ $and: ['$cohort','$paying'] }, 1, 0] } },
+      payers: { $sum: { $cond: ['$paying', 1, 0] } },
+      ...Object.fromEntries(['INR','USD'].map(code => [code, { $sum: {
+        $sum: { $map: { input: '$receipts', as: 'r', in: { $cond: [{ $eq: ['$r._id',code] }, '$r.amount', 0] } } }
+      } }])) ,
       expired: { $sum: { $cond: [{ $and: [
         { $in: ['$plan', ['free','trial','early_access']] },
         { $gt: ['$freeAccessExpiresAt', null] }, { $lte: ['$freeAccessExpiresAt', now] }
       ] }, 1, 0] } }
     } }
   ]).option({ maxTimeMS: 8000 });
-  return row || { accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
+  return row || { attempts: 0, cohort: 0, converted: 0, payers: 0, INR: 0, USD: 0, accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
 }
 
 function plan(metrics, result, blocked) {
@@ -98,7 +117,17 @@ async function review(owner, Task, force = false, now = new Date()) {
     const work = plan(metrics, result, blocked);
     if (await Status.exists({ ...guard, paused: false })) {
       await assign(Task, owner, cycle, work);
-      await Status.updateOne(guard, { $set: { metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null } });
+      const summary = { metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null };
+      if (runs.length) Object.assign(summary, { lastRuns: runs, runsAt: now });
+      if (lock.cycle !== cycle || !lock.brief || (lock.decision === 'pending' && lock.briefSource === 'Rules' && lock.result !== result)) {
+        const draft = await draftBrief(work, result, async () => {
+          const claimed = await Status.updateOne({ ...guard, paused: false, aiCycle: { $ne: cycle } },
+            { $set: { aiCycle: cycle } });
+          return claimed.modifiedCount === 1;
+        });
+        Object.assign(summary, draft, { decision: 'pending', briefId: crypto.randomUUID() });
+      }
+      await Status.updateOne(guard, { $set: summary });
     }
   } catch (err) {
     await Status.updateOne(guard, { $set: { failedAt: now } });

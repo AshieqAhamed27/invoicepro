@@ -3,14 +3,14 @@
 | ID | State | Role | Task and completion check |
 |---|---|---|---|
 | CF-01 | Done | data | Trace signup, first invoice, repeat invoice, checkout and verified purchase from frontend event to backend storage. Report event names, gaps and which counts can be trusted. No customer data required. |
-| CF-02 | Ready | qa | Check local checkout, signup and invoice regression coverage. Run existing tests and identify live checks still needed. |
-| CF-03 | Ready | product | Prepare a five-freelancer usability test covering first invoice, sharing and payment follow-up. Include a blank observation sheet and success criteria. |
-| CF-04 | Ready | growth | Draft one short invitation for expired users and one for active users. Ask one neutral question each. Leave unsent. |
-| CF-05 | Ready | developer | Fix A1 in EVIDENCE.md. Preserve account plan separately, validate selected plan and market, deduplicate retries using event IDs and report distinct accounts. Require a regression check and QA handoff. |
-| CF-06 | Blocked | chief | After CF-01 and approved aggregate counts, select one conversion experiment with a measurable outcome. |
+| CF-02 | Done | qa | Check local checkout, signup and invoice regression coverage. Run existing tests and identify live checks still needed. |
+| CF-03 | Done | product | Prepare a five-freelancer usability test covering first invoice, sharing and payment follow-up. Include a blank observation sheet and success criteria. |
+| CF-04 | Done | growth | Draft one short invitation for expired users and one for active users. Ask one neutral question each. Leave unsent. |
+| CF-05 | Done | developer | Fix A1 in EVIDENCE.md. Preserve account plan separately, validate selected plan and market, deduplicate retries using event IDs and report distinct accounts. Require a regression check and QA handoff. |
+| CF-06 | Done | chief | After CF-01 and approved aggregate counts, select one conversion experiment with a measurable outcome. |
 | HQ-01 | Done | developer | Build private dashboard, task management and daily checks. |
-
 | HQ-02 | Done | developer | Automate daily assignments from aggregate signals and QA results, preserve manual tasks and test pause and retries. |
+| HQ-03 | Done | developer | Measure checkout and captured subscription payments, create daily role briefs and controlled draft reviews. |
 
 ## Progress
 
@@ -19,3 +19,5 @@
 2026-12-15 HQ-01 · Local build and self-review complete. Pending founder approval for GitHub publication and deployment.
 
 2026-12-15 HQ-02 · Implemented automatic assignment and aggregate dashboard locally. Deployment pending.
+
+2026-12-15 CF-02 to CF-06 and HQ-03 · Local checks, instrumentation, study plan, unsent drafts and first-invoice experiment prepared. HQ-02 automatic tasks seen in founder dashboard. No live changes made.

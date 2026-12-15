@@ -74,6 +74,7 @@ const sendProductAnalytics = (payload) => {
   runWhenIdle(() => {
     api.post('/product-analytics/event', {
       visitorId: getVisitorId(),
+      eventId: window.crypto?.randomUUID?.(),
       ...payload,
       path, title,
       referrer: document.referrer.split('/').slice(0, 3).join('/')

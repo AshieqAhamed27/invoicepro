@@ -66,6 +66,8 @@ test('review combines account counts and GitHub results, saves a summary and rel
   assert.equal(tasks.length,6);
   assert.ok(tasks.every(item => item.state === 'Ready' && item.owner === 'one'));
   assert.equal(updates[1].$set.result, 'failure');
+  assert.equal(updates[1].$set.lastRuns[0].id,1);
+  assert.equal(updates[1].$set.runsAt,now);
   assert.equal(updates[1].$set.metrics.first,6);
   assert.deepEqual(updates.at(-1), { $unset: { lease: 1 } });
 });

@@ -9,7 +9,7 @@ const subtle = 'text-sm text-slate-600 dark:text-zinc-300';
 const field = 'min-w-0 w-full rounded-xl border border-slate-300 px-3 py-3 dark:bg-zinc-950 dark:border-zinc-600';
 const accent = 'text-indigo-700 dark:text-indigo-200 font-semibold';
 
-function Reports() {
+function Reports({ automation }) {
   const [runs, setRuns] = useState(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -22,15 +22,19 @@ function Reports() {
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [attempt]);
+  const history = failed ? automation?.lastRuns || [] : runs || [];
   return <section className={panel}>
     <div className="flex items-center justify-between gap-2">
       <h2 className="text-xl font-bold">Daily checks</h2>
       <button className={accent} onClick={() => setAttempt(n => n + 1)}>Refresh</button>
     </div>
     <p className={subtle + ' mt-2 mb-5'}>Backend tests and frontend build · Scheduled for 9 AM IST after activation</p>
-    {failed ? <p role="status">Reports unavailable. Check the workflow and GitHub access.</p>
-      : !runs ? <p>Checking GitHub…</p> : !runs.length ? <p>No runs yet.</p>
-      : runs.map(run => <a key={run.id} href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer"
+    {failed && <p role="status">{history.length
+      ? 'Live reports unavailable. Saved on ' + new Date(automation.runsAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}) + ' IST.'
+      : 'Reports unavailable. Check the workflow and GitHub access.'}</p>}
+    {!failed && !runs && <p>Checking GitHub…</p>}
+    {!failed && runs && !runs.length && <p>No runs yet.</p>}
+    {history.map(run => <a key={run.id} href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer"
         className="block border-t border-slate-200 dark:border-zinc-700 py-3 hover:underline">
         <div className="flex justify-between gap-2 flex-wrap">
           <strong>{new Date(run.date).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</strong>
@@ -60,6 +64,15 @@ export default function TeamHQ() {
 
   const automation = board?.automation;
   const metrics = automation?.metrics;
+  async function decide(decision) {
+    setBusy(true);
+    setError('');
+    try {
+      const { data } = await api.post('/team-hq/brief', { decision, briefId: automation.briefId });
+      setBoard(old => ({ ...old, automation:data }));
+    } catch { setError('Unable to record the decision. Refresh the board and retry.'); }
+    finally { setBusy(false); }
+  }
   async function automate(action) {
     if (busy) return;
     setBusy(true);
@@ -150,11 +163,31 @@ export default function TeamHQ() {
                       <dt className={subtle}>{label}</dt><dd className="text-2xl font-bold">{metrics[key]}</dd>
                     </div>)}
                 </dl>
+                {metrics.attempts != null && <div className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
+                  <h3 className="font-bold">Subscription activity</h3>
+                  <p className="mt-2">{metrics.attempts} accounts started payment in 7 days.</p>
+                  <p className="mt-2">{metrics.payers} paying accounts in 30 days · Gross captured</p>
+                  <p className="text-2xl font-bold tabular-nums my-1">{['INR','USD'].map(currency =>
+                    new Intl.NumberFormat('en-IN', {style:'currency',currency}).format(metrics[currency]/100)).join(' · ')}</p>
+                  <p>{metrics.cohort ? metrics.converted + ' of ' + metrics.cohort + ' accounts created 7–30 days ago have a recorded payment (' +
+                    (metrics.converted * 100 / metrics.cohort).toFixed(1) + '%).' : 'No accounts in the 7–30 day signup group.'}</p>
+                  <p className={subtle + ' mt-2'}>Partial history from rollout. Only recorded live Razorpay plan captures. Excludes manual payments and client invoices. Refunds and fees are not deducted. Confirm totals with Razorpay.</p>
+                </div>}
                 <p className={subtle}>Counts are accounts. Invoice counts use saved invoices. Checkout means a signed-in visit, not a purchase.</p>
               </> : <p>Business totals unavailable. Check the data task.</p>}
             </> : <p>Waiting for the first review.</p>}
           </div>
         </section>
+        {automation?.brief && <section className={panel + ' mt-5'}>
+          <h2 className="text-xl font-bold">Daily founder brief</h2>
+          <p className={subtle}>{automation.cycle} · {automation.briefSource} · {automation.decision}</p>
+          <p className="my-4 whitespace-pre-wrap break-words">{automation.brief}</p>
+          {automation.decision === 'pending' && <div className="flex flex-wrap gap-3 mb-3">
+            <button className="btn btn-primary" disabled={busy} onClick={() => decide('approved')}>Approve brief</button>
+            <button className="btn btn-secondary" disabled={busy} onClick={() => decide('rejected')}>Reject brief</button>
+          </div>}
+          <p className={subtle}>For planning only. No messages, code changes or deployments are triggered by approval.</p>
+        </section>}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
           {board.states.map(state => <button key={state} aria-pressed={filter === state}
             onClick={() => setFilter(state === filter ? 'All' : state)}
@@ -201,7 +234,7 @@ export default function TeamHQ() {
             </article>)}
           </section>
           <div className="grid gap-5">
-            <Reports />
+            <Reports automation={automation} />
             <section className={panel}>
               <h2 className="font-bold text-xl">Team roles</h2>
               {roles.map(([id,[name,focus]]) => <div className="mt-4" key={id}>

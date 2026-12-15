@@ -7,7 +7,7 @@ Keep this file anonymous. Never store invoice numbers, links, message screenshot
 | ID | Task | Expected | Observed | Local reproduction | Severity | State and retest |
 |---|---|---|---|---|---|---|
 
-| A1 | CF-01 | Capture checkout choice and distinguish retries | Selected plan and market lost, identical events counted twice | Call event handler twice with synthetic visitor, founder90 and india, intercept model create | High for reporting | Open. Retest duplicate ID and two distinct visits. |
+| A1 | CF-01 | Capture checkout choice and distinguish retries | Selected plan and market lost, identical events counted twice | Call event handler twice with synthetic visitor, founder90 and india, intercept model create | High for reporting | Local fix tested for repeated IDs. Verify MongoDB index and distinct visits during rollout. |
 
 ## Customer feedback
 

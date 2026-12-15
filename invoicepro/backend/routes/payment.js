@@ -1,3 +1,4 @@
+const { record: recordTeamReceipt } = require('../utils/teamReceipts');
 const invoiceBalance = require('../utils/invoiceBalance');
 const express = require('express');
 const router = express.Router();
@@ -1301,6 +1302,7 @@ router.post('/razorpay/verify', protect, async(req, res) => {
                             paid.currency !== expectedCurrency || Number(paid.amount) !== Number(orderRes.body.amount)) {
                             return res.status(400).json({ message: 'Could not confirm the captured payment for this order.' });
                         }
+                        await recordTeamReceipt(req.user._id, paid);
                         verifiedPlan = orderPlan;
                         orderVerified = true;
                     }
@@ -1804,6 +1806,7 @@ const syncSubscriptionFromWebhook = async(event, subscriptionEntity, paymentEnti
     const user = await User.findById(userId);
     if (!user) return;
 
+    if (event === 'subscription.charged') await recordTeamReceipt(user._id, paymentEntity);
     const status = subscriptionEntity.status || subscription.status;
     const shouldActivate = [
         'subscription.authenticated',
@@ -1948,6 +1951,7 @@ router.post('/webhook', async (req, res) => {
                         update.$addToSet = { processedPaymentIds: paymentId };
                     }
                     await User.findOneAndUpdate(query, update, { new: true });
+                    if (!notes.invoiceId && !notes.agencySetupId) await recordTeamReceipt(notes.userId, paymentEntity);
                 }
             }
             if (notes?.agencySetupId && isValidObjectId(notes.agencySetupId)) {

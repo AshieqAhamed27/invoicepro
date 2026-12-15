@@ -1,6 +1,9 @@
 const mongoose = require('mongoose');
 
 const productAnalyticsEventSchema = new mongoose.Schema({
+    dedupeKey: { type: String, unique: true, sparse: true },
+    selectedPlan: { type: String, enum: ['free','monthly','yearly','founder90'] },
+    market: { type: String, enum: ['india','global'] },
     eventName: {
         type: String,
         required: true,

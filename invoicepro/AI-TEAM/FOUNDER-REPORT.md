@@ -25,3 +25,9 @@ Team HQ is ready locally. Fourteen backend tests and the frontend CI build passe
 ## HQ-02 · 2026-12-15
 
 Daily rules assign tasks to the relevant roles. Aggregate metrics, pause and manual review are included. Local self-review only. Confirm the first live review after deployment.
+
+## 2026-12-15 · Next phase
+
+Automatic assignments are visible on the deployed dashboard. A read-only review found the GitHub reports panel unavailable. Local changes preserve a dated copy of successful report fetches. Live fallback depends on a successful fetch after deployment.
+
+Prioritize a correct first invoice. See [the pilot and unsent invitations](FREELANCER-STUDY.md). The new business totals are partial forward-only records. Self-review used mocked storage and payment providers. Staging MongoDB, signed provider delivery and customer trials remain open. AI requests remain disabled pending configuration and explicit spending approval.
