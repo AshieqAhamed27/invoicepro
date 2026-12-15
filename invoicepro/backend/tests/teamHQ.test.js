@@ -53,3 +53,28 @@ test('report view exposes only run metadata and handles missing integration', as
   ]})}));
   assert.deepEqual((await run('get','/reports')).data, [{id:1,sha:'1234567',date:'2026-12-15',result:'success'}]);
 });
+
+test('failed checks expose only known repair instructions and survive a jobs outage', async t => {
+  let outage = false;
+  t.mock.method(global, 'fetch', async url => {
+    if (url.endsWith('/runs/42/jobs')) {
+      if (outage) throw new Error('offline');
+      return {ok:true,json:async()=>({jobs:[{steps:[
+        {name:'Backend regression suite',conclusion:'failure'},
+        {name:'Frontend production build',conclusion:'success'},
+        {name:'untrusted',conclusion:'failure'}
+      ]}]})};
+    }
+    return {ok:true,json:async()=>({workflow_runs:[{id:42,head_sha:'abcdef01',conclusion:'failure'}]})};
+  });
+  const [report] = (await run('get','/reports')).data;
+  assert.deepEqual(report.failedChecks.map(item=>item.name), ['Backend regression suite']);
+  assert.match(report.failedChecks[0].instruction,/node --test/);
+  const tasks = require('../utils/teamAutomation').plan(null, report.result, 0, report.failedChecks);
+  assert.match(tasks.find(task => task.role === 'developer').title, /Backend regression suite/);
+  assert.ok(tasks.some(task => task.role === 'qa' && task.rule === 'retest'));
+  outage = true;
+  const [fallback] = (await run('get','/reports')).data;
+  assert.equal(fallback.result,'failure');
+  assert.deepEqual(fallback.failedChecks,[]);
+});

@@ -11,6 +11,7 @@
 | HQ-01 | Done | developer | Build private dashboard, task management and daily checks. |
 | HQ-02 | Done | developer | Automate daily assignments from aggregate signals and QA results, preserve manual tasks and test pause and retries. |
 | HQ-03 | Done | developer | Measure checkout and captured subscription payments, create daily role briefs and controlled draft reviews. |
+| HQ-04 | Done | developer | Identify failed daily checks and prepare local repair instructions. |
 
 ## Progress
 

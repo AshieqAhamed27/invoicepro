@@ -34,14 +34,22 @@ function Reports({ automation }) {
       : 'Reports unavailable. Check the workflow and GitHub access.'}</p>}
     {!failed && !runs && <p>Checking GitHub…</p>}
     {!failed && runs && !runs.length && <p>No runs yet.</p>}
-    {history.map(run => <a key={run.id} href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer"
+    {history.map(run => <div key={run.id}><a href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer"
         className="block border-t border-slate-200 dark:border-zinc-700 py-3 hover:underline">
         <div className="flex justify-between gap-2 flex-wrap">
           <strong>{new Date(run.date).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</strong>
           <span className={run.result === 'success' ? 'text-emerald-700 dark:text-emerald-300' : 'font-semibold'}>{run.result.replaceAll('_',' ')}</span>
         </div>
         <span className={subtle}>View report · {run.sha} ↗</span>
-      </a>)}
+      </a>
+      {run.failedChecks && <div className="pb-4 text-sm space-y-2">
+        {run.failedChecks.length ? <>
+          <strong>Repair checklist</strong>
+          {run.failedChecks.map(check => <p key={check.name}><b>{check.name}</b> · {check.instruction}</p>)}
+          <p>Reproduce on this revision using test data. Prepare a minimal fix and rerun the checks for review before release.</p>
+        </> : <p>Failed step details unavailable. Open the report to investigate.</p>}
+      </div>}
+    </div>)}
     <a className={accent + ' inline-block mt-5'} href={actions + '/workflows/daily-health.yml'} target="_blank" rel="noreferrer">Manage schedule on GitHub ↗</a>
   </section>;
 }

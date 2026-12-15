@@ -35,3 +35,7 @@ Rules work without a provider. Optional AI drafting is disabled by default. Only
 Amounts cover new recorded captures only. One-time payment verification and signed billing webhooks feed a separate receipt collection keyed by provider payment ID. Requires live Razorpay mode. Failed writes, missing webhooks, historic payments, manual approvals and other currencies are outside coverage. Do not use this for bookkeeping. Gross INR and USD totals include renewals and do not deduct refunds. The signup group covers accounts 7–30 days old at review time. The numerator is group members with a recorded capture in the last 30 days. No historical backfill is performed.
 
 Release checks — confirm MongoDB created the sparse unique dedupeKey index on ProductAnalyticsEvent, test the aggregate pipeline in staging, confirm signed billing notifications arrive and reconcile counts against approved provider records. Confirm founder read access and verify the daily schedule after publishing. Do not test with production payments. Roll back the app release if necessary, preserving all stored records.
+
+## Failed daily checks
+
+For the latest failed main run, Reports shows local reproduction guidance for recognized steps. Daily review names those steps in the developer task and assigns QA a retest. If step details are unavailable, open the run directly. Instructions are fixed locally. No logs are imported and no code is executed by Team HQ.

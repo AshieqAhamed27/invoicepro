@@ -63,11 +63,12 @@ async function metricsAt(now) {
   return row || { attempts: 0, cohort: 0, converted: 0, payers: 0, INR: 0, USD: 0, accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
 }
 
-function plan(metrics, result, blocked) {
+function plan(metrics, result, blocked, checks = []) {
   const work = [];
   function add(rule, role, title) { work.push({ rule, role, title }); }
   if (['failure','timed_out','startup_failure'].includes(result)) {
-    add('repair','developer','Investigate the failed daily checks. Reproduce locally and prepare a tested fix.');
+    const names = checks.map(check => check.name).join(', ');
+    add('repair','developer', names ? 'Investigate ' + names + '. See Team HQ reports for steps.' : 'Investigate the failed daily checks. Reproduce locally and prepare a tested fix.');
     add('retest','qa','Review the failed workflow steps and verify the fix before release.');
   } else if (result !== 'success') {
     add('checks','qa','Verify the daily workflow and report connection. No recent successful result was confirmed.');
@@ -114,7 +115,7 @@ async function review(owner, Task, force = false, now = new Date()) {
     ]);
     const latest = runs[0];
     const result = !latest ? 'unavailable' : now - new Date(latest.date) > day * 1.25 ? 'stale' : latest.result;
-    const work = plan(metrics, result, blocked);
+    const work = plan(metrics, result, blocked, latest?.failedChecks);
     if (await Status.exists({ ...guard, paused: false })) {
       await assign(Task, owner, cycle, work);
       const summary = { metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null };
