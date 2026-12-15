@@ -1,0 +1,125 @@
+const mongoose = require('mongoose');
+const crypto = require('node:crypto');
+const User = require('../models/User');
+const Invoice = require('../models/Invoice');
+const Event = require('../models/ProductAnalyticsEvent');
+const { isAdminEmail } = require('../middleware/auth');
+const teamRuns = require('./teamRuns');
+
+const day = 86400000;
+const Status = mongoose.model('FounderAutomation', new mongoose.Schema({
+  _id: mongoose.Schema.Types.ObjectId,
+  paused: { type: Boolean, default: false },
+  cycle: String, checkedAt: Date, metrics: Object, result: String,
+  suggested: Number, lease: Date, failedAt: Date
+}));
+
+// Each day's review becomes due at 04:00 UTC (09:30 IST).
+function cycleAt(now) {
+  return new Date(now.getTime() - 4 * 3600000).toISOString().slice(0, 10);
+}
+
+async function metricsAt(now) {
+  const since = new Date(now.getTime() - 7 * day);
+  const [row] = await User.aggregate([
+    { $match: { role: { $ne: 'admin' }, isDemo: { $ne: true }, isBanned: { $ne: true } } },
+    { $project: { createdAt: 1, freeAccessExpiresAt: 1, plan: 1 } },
+    { $lookup: { from: Invoice.collection.name, localField: '_id', foreignField: 'user',
+      pipeline: [{ $match: { documentType: 'invoice' } }, { $limit: 2 }, { $project: { _id: 1 } }], as: 'docs' } },
+    { $lookup: { from: Event.collection.name, localField: '_id', foreignField: 'user',
+      pipeline: [{ $match: { eventName: 'checkout_opened', createdAt: { $gte: since } } },
+        { $limit: 1 }, { $project: { _id: 1 } }], as: 'checkout' } },
+    { $group: {
+      _id: null, accounts: { $sum: 1 },
+      joined: { $sum: { $cond: [{ $gte: ['$createdAt', since] }, 1, 0] } },
+      first: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 1] }, 1, 0] } },
+      repeat: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 2] }, 1, 0] } },
+      checkouts: { $sum: { $size: '$checkout' } },
+      expired: { $sum: { $cond: [{ $and: [
+        { $in: ['$plan', ['free','trial','early_access']] },
+        { $gt: ['$freeAccessExpiresAt', null] }, { $lte: ['$freeAccessExpiresAt', now] }
+      ] }, 1, 0] } }
+    } }
+  ]).option({ maxTimeMS: 8000 });
+  return row || { accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
+}
+
+function plan(metrics, result, blocked) {
+  const work = [];
+  function add(rule, role, title) { work.push({ rule, role, title }); }
+  if (['failure','timed_out','startup_failure'].includes(result)) {
+    add('repair','developer','Investigate the failed daily checks. Reproduce locally and prepare a tested fix.');
+    add('retest','qa','Review the failed workflow steps and verify the fix before release.');
+  } else if (result !== 'success') {
+    add('checks','qa','Verify the daily workflow and report connection. No recent successful result was confirmed.');
+  }
+  if (blocked) add('blocked','chief','Review blocked work and identify the next decision required.');
+  if (!metrics) {
+    add('metrics','data','Check the unavailable account and invoice summary before making recommendations.');
+    return work;
+  }
+  const { accounts, joined, first, repeat, checkouts, expired } = metrics;
+  if (accounts > first) add('activation','product','Review the first-invoice journey for accounts with no saved invoice. Identify one step to simplify.');
+  if (first > repeat) add('repeat','data','Investigate repeat invoicing using a cohort with seven full days of history.');
+  if (expired) add('feedback','growth','Draft one feedback question for expired free accounts. Leave it unsent for founder review.');
+  else if (!joined) add('acquisition','growth','Draft a freelancer acquisition experiment. Do not publish or spend money.');
+  if (checkouts) add('conversion','chief','Compare recent checkout interest with confirmed payments before changing prices.');
+  return work;
+}
+
+async function assign(Task, owner, cycle, work) {
+  for (const item of work) {
+    if (await Task.exists({ owner, rule: item.rule, state: { $ne: 'Done' } })) continue;
+    // Same owner, rule and day always target one record, even on retry.
+    const _id = crypto.createHash('sha256').update([owner, cycle, item.rule].join('/')).digest('hex').slice(0,24);
+    await Task.updateOne({ _id, owner }, { $setOnInsert: {
+      ...item, owner, cycle, state: 'Ready', createdAt: new Date(), updatedAt: new Date()
+    } }, { upsert: true, timestamps: false, runValidators: true });
+  }
+}
+
+async function review(owner, Task, force = false, now = new Date()) {
+  const cycle = cycleAt(now);
+  await Status.updateOne({ _id: owner }, { $setOnInsert: { paused: false } }, { upsert: true });
+  const lease = new Date(now.getTime() + 120000);
+  const lock = await Status.findOneAndUpdate({
+    _id: owner, paused: { $ne: true }, ...(force ? {} : { cycle: { $ne: cycle } }),
+    $or: [{ lease: null }, { lease: { $lte: now } }]
+  }, { $set: { lease } }, { new: true });
+  if (!lock) return;
+  const guard = { _id: owner, lease };
+  try {
+    const [metrics, runs, blocked] = await Promise.all([
+      metricsAt(now).catch(() => null), teamRuns().catch(() => []),
+      Task.exists({ owner, state: 'Blocked' })
+    ]);
+    const latest = runs[0];
+    const result = !latest ? 'unavailable' : now - new Date(latest.date) > day * 1.25 ? 'stale' : latest.result;
+    const work = plan(metrics, result, blocked);
+    if (await Status.exists({ ...guard, paused: false })) {
+      await assign(Task, owner, cycle, work);
+      await Status.updateOne(guard, { $set: { metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null } });
+    }
+  } catch (err) {
+    await Status.updateOne(guard, { $set: { failedAt: now } });
+    throw err;
+  } finally {
+    await Status.updateOne(guard, { $unset: { lease: 1 } });
+  }
+}
+
+function start(server) {
+  async function tick() {
+    try {
+      const owners = await User.find({ role:'admin', isBanned: { $ne:true }, isDemo: { $ne:true } }).select('email').lean();
+      for (const owner of owners) {
+        if (isAdminEmail(owner.email)) await review(owner._id, mongoose.model('FounderTask'));
+      }
+    } catch { console.warn('Team HQ review failed. Will retry on next check.'); }
+  }
+  const timer = setInterval(tick, 15 * 60000);
+  timer.unref();
+  server.once('close', () => clearInterval(timer));
+  void tick();
+}
+module.exports = { Status, start, review, plan, assign, cycleAt };

@@ -46,8 +46,8 @@ export default function TeamHQ() {
   const [board, setBoard] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [title, setTitle] = useState('');
-  const [role, setRole] = useState('chief');
+  const [drafts, setDrafts] = useState({});
+  const [notice, setNotice] = useState('');
   const [filter, setFilter] = useState('All');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -58,22 +58,63 @@ export default function TeamHQ() {
     return () => { active = false; };
   }, [attempt]);
 
+  const automation = board?.automation;
+  const metrics = automation?.metrics;
+  async function automate(action) {
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const { data } = await api.post('/team-hq/automation', { action });
+      setBoard(old => ({ ...old, ...data }));
+      setFilter('All');
+    } catch {
+      setError('Could not confirm the automation update. Refresh the board and retry.');
+    } finally { setBusy(false); }
+  }
+
+  const tasks = board?.tasks || [];
+  const roles = Object.entries(board?.roles || {});
+  const assignments = roles.map(([role]) => ({ role, title: drafts[role]?.trim() }))
+    .filter(item => item.title);
+
+  async function assign(event) {
+    event.preventDefault();
+    if (busy || !assignments.length) return;
+    setBusy(true);
+    setNotice('');
+    setError('');
+    try {
+      const results = await Promise.allSettled(assignments.map(item => api.post('/team-hq/tasks', item)));
+      const saved = [];
+      const remaining = {};
+      results.forEach((result, index) => {
+        const { role, title } = assignments[index];
+        if (result.status === 'fulfilled' && result.value.data?._id) saved.push(result.value.data);
+        else remaining[role] = title;
+      });
+      setBoard(old => ({ ...old, tasks: [...saved, ...old.tasks] }));
+      setDrafts(remaining);
+      setFilter('All');
+      setNotice(saved.length + ' of ' + assignments.length + ' saved to the board.');
+      if (saved.length !== assignments.length) {
+        setError('Unconfirmed tasks are still in the form. Refresh the board and check for duplicates before retrying.');
+      }
+    } finally { setBusy(false); }
+  }
+
   async function save(task, change) {
     if (busy) return;
     setBusy(true);
     setError('');
     try {
-      const { data } = task
-        ? await api.patch('/team-hq/tasks/' + task._id, { role: task.role, state: task.state, ...change })
-        : await api.post('/team-hq/tasks', { title: title.trim(), role });
+      const { data } = await api.patch('/team-hq/tasks/' + task._id, { role: task.role, state: task.state, ...change });
       setBoard(old => ({ ...old, tasks: [data, ...old.tasks.filter(item => item._id !== data._id)] }));
-      if (!task) { setTitle(''); setFilter('All'); }
     } catch {
       setError('Could not confirm the change. Refresh the board before retrying.');
     } finally { setBusy(false); }
   }
-  const tasks = board?.tasks || [];
-  const roles = Object.entries(board?.roles || {});
   const visible = tasks.filter(task => filter === 'All' || filter === task.state);
   const roleOptions = roles.map(([key,[name]]) => <option key={key} value={key}>{name}</option>);
   return <div className="premium-page min-h-screen">
@@ -81,10 +122,39 @@ export default function TeamHQ() {
     <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8">
       <Link to="/admin" className={accent}>← Admin</Link>
       <h1 className="text-4xl font-black tracking-tight mt-4">Team HQ</h1>
-      <p className={subtle + ' mt-2'}>Private founder workspace · Assignments are for planning. Run AI roles in your editor.</p>
+      <p className={subtle + ' mt-2'}>Daily rules assign work. Use your editor to carry out the tasks.</p>
       {error && <div role="alert" className={panel + ' mt-4'}>{error} <button className={accent} onClick={() => setAttempt(n => n + 1)}>Refresh board</button></div>}
       {!board && !error && <p className="mt-6">Loading workspace…</p>}
       {board && <>
+        <section className={panel + ' mt-6'}>
+          <div className="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h2 className="font-bold text-xl">Automatic assignments · {automation?.paused ? 'Paused' : 'On'}</h2>
+              <p className={subtle}>Daily after 9:30 AM IST or when the server wakes up</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button disabled={busy} className="btn btn-secondary" onClick={() => automate(automation?.paused ? 'resume' : 'pause')}>
+                {automation?.paused ? 'Resume' : 'Pause'}
+              </button>
+              {!automation?.paused && <button disabled={busy} className="btn btn-primary" onClick={() => automate('review')}>Review now</button>}
+            </div>
+          </div>
+          <div role="status" className="mt-4">
+            {automation?.failedAt && <p>Review failed. The next automatic check will retry.</p>}
+            {automation?.checkedAt ? <>
+              <p className={subtle}>Last review · {new Date(automation.checkedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST · Checks {automation.result} · {automation.suggested} matching rules</p>
+              {metrics ? <>
+                <dl className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 my-4">
+                  {Object.entries({ accounts:'Accounts', joined:'Joined · 7 days', first:'1+ invoice', repeat:'2+ invoices', checkouts:'Checkout · 7 days', expired:'Expired free access' }).map(([key,label]) =>
+                    <div key={key} className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-3">
+                      <dt className={subtle}>{label}</dt><dd className="text-2xl font-bold">{metrics[key]}</dd>
+                    </div>)}
+                </dl>
+                <p className={subtle}>Counts are accounts. Invoice counts use saved invoices. Checkout means a signed-in visit, not a purchase.</p>
+              </> : <p>Business totals unavailable. Check the data task.</p>}
+            </> : <p>Waiting for the first review.</p>}
+          </div>
+        </section>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
           {board.states.map(state => <button key={state} aria-pressed={filter === state}
             onClick={() => setFilter(state === filter ? 'All' : state)}
@@ -93,20 +163,34 @@ export default function TeamHQ() {
             <strong className="block mt-1 text-3xl tabular-nums">{tasks.filter(t => t.state === state).length}</strong>
           </button>)}
         </div>
+        <form onSubmit={assign} className={panel + ' mb-6'}>
+          <h2 className="font-bold text-xl">Assign tasks</h2>
+          <p className={subtle + ' mt-1'}>Write one task per role. Leave any role blank to skip it.</p>
+          <div className="grid gap-4 my-5 sm:grid-cols-2 lg:grid-cols-3">
+            {roles.map(([id,[name,focus]]) => <label key={id} className="min-w-0">
+              <strong>{name}</strong>
+              <span className={subtle + ' block mb-2'}>{focus}</span>
+              <textarea aria-label={'Task for ' + name} rows={2} maxLength={160} disabled={busy}
+                placeholder="Enter a task…" value={drafts[id] || ''} className={field + ' resize-y'}
+                onChange={e => { setNotice(''); setDrafts({ ...drafts, [id]: e.target.value }); }} />
+            </label>)}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button disabled={busy || !assignments.length} className="btn btn-primary px-5 disabled:opacity-60">
+              {busy ? 'Saving…' : assignments.length ? 'Assign ' + assignments.length + (assignments.length === 1 ? ' task' : ' tasks') : 'Assign tasks'}
+            </button>
+            <span role="status" className={subtle}>{notice}</span>
+          </div>
+        </form>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start">
           <section className={panel}>
             <div className="flex justify-between items-center gap-2">
               <h2 className="font-bold text-xl">Task board</h2>
               {filter !== 'All' && <button className={accent} onClick={() => setFilter('All')}>Show all</button>}
             </div>
-            <form onSubmit={e => { e.preventDefault(); if (title.trim()) save(); }} className="grid gap-3 my-5 sm:grid-cols-[1fr_auto]">
-              <input className={field + ' sm:col-span-2'} aria-label="Task title" maxLength={160} required disabled={busy}
-                value={title} onChange={e => setTitle(e.target.value)} placeholder="What needs doing?" />
-              <select aria-label="Assign role" value={role} onChange={e => setRole(e.target.value)} disabled={busy} className={field}>{roleOptions}</select>
-              <button disabled={busy || !title.trim()} className="btn btn-primary px-5 disabled:opacity-60">Add task</button>
-            </form>
             {!visible.length && <p className={subtle}>{tasks.length ? 'No tasks in this view.' : 'Add your first task above. The editor task board is kept separately.'}</p>}
             {visible.map(task => <article key={task._id} className="border-t border-slate-200 dark:border-zinc-700 py-4">
+              {task.rule && <p className={accent + ' text-xs mb-1'}>Automatically assigned · {task.cycle}</p>}
               <h3 className="font-semibold break-words">{task.title}</h3>
               <div className="grid gap-2 sm:grid-cols-2 mt-3">
                 <select disabled={busy} className={field} aria-label={'Owner of ' + task.title} value={task.role} onChange={e => save(task,{role:e.target.value})}>{roleOptions}</select>

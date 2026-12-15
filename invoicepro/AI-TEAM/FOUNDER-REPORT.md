@@ -21,3 +21,7 @@ Date and task ID · Outcome · Evidence · What remains unknown · Next action �
 ## 2026-12-15 · HQ-01
 
 Team HQ is ready locally. Fourteen backend tests and the frontend CI build passed. Chrome tested the task workflow with mocked storage and reports at 360px and 1440px. The daily schedule requires publication. Live MongoDB and GitHub report retrieval remain untested. See [the launch guide](HQ.md).
+
+## HQ-02 · 2026-12-15
+
+Daily rules assign tasks to the relevant roles. Aggregate metrics, pause and manual review are included. Local self-review only. Confirm the first live review after deployment.

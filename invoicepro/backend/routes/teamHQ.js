@@ -13,11 +13,15 @@ const roles = {
 const states = ['Ready', 'In progress', 'Blocked', 'Done'];
 const Task = mongoose.model('FounderTask', new mongoose.Schema({
   owner: { type: mongoose.Schema.Types.ObjectId, required: true, index: true },
+  rule: String,
+  cycle: String,
   title: { type: String, trim: true, maxlength: 160, required: true },
   role: { type: String, enum: Object.keys(roles), required: true },
   state: { type: String, enum: states, default: 'Ready' }
 }, { timestamps: true }));
 
+const runs = require('../utils/teamRuns');
+const { review, Status } = require('../utils/teamAutomation');
 const router = express.Router();
 router.use(protect, (req, res, next) => {
   res.set('Cache-Control', 'private, no-store');
@@ -34,7 +38,8 @@ const handle = fn => async (req, res) => {
 
 router.get('/', handle(async (req, res) => {
   const tasks = await Task.find({ owner: req.user._id }).sort({ updatedAt: -1 }).lean();
-  res.json({ roles, states, tasks });
+  const automation = await Status.findById(req.user._id).lean();
+  res.json({ roles, states, tasks, automation });
 }));
 
 router.post('/tasks', handle(async (req, res) => {
@@ -60,15 +65,20 @@ router.patch('/tasks/:id', handle(async (req, res) => {
 }));
 
 router.get('/reports', handle(async (req, res) => {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'ClientFlow-HQ' };
-  if (process.env.HQ_GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.HQ_GITHUB_TOKEN;
-  const response = await fetch('https://api.github.com/repos/AshieqAhamed27/invoicepro/actions/workflows/daily-health.yml/runs?branch=main&per_page=7',
-    { headers, redirect: 'error', signal: AbortSignal.timeout(6000) });
-  if (!response.ok) return res.status(503).json({ message: 'Check workflow publication and GitHub access.' });
-  const data = await response.json();
-  res.json(data.workflow_runs.map(run => ({
-    id: run.id, date: run.created_at, result: run.conclusion || run.status, sha: run.head_sha.slice(0, 7)
-  })));
+  try { res.json(await runs()); }
+  catch { res.status(503).json({ message: 'Check workflow publication and GitHub access.' }); }
+}));
+
+router.post('/automation', handle(async (req, res) => {
+  const owner = req.user._id;
+  const action = req.body?.action;
+  if (!['pause','resume','review'].includes(action)) return res.status(400).json({ message: 'Unknown action.' });
+  if (action !== 'review') {
+    await Status.updateOne({ _id: owner }, { $set: { paused: action === 'pause' } }, { upsert: true });
+  }
+  if (action !== 'pause') await review(owner, Task, true);
+  res.json({ automation: await Status.findById(owner).lean(),
+    tasks: await Task.find({ owner }).sort({ updatedAt: -1 }).lean() });
 }));
 
 module.exports = router;

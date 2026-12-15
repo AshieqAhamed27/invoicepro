@@ -10,8 +10,12 @@
 | CF-06 | Blocked | chief | After CF-01 and approved aggregate counts, select one conversion experiment with a measurable outcome. |
 | HQ-01 | Done | developer | Build private dashboard, task management and daily checks. |
 
+| HQ-02 | Done | developer | Automate daily assignments from aggregate signals and QA results, preserve manual tasks and test pause and retries. |
+
 ## Progress
 
 2026-12-15 CF-01 · Completed event audit. See EVIDENCE.md. CF-05 unblocked. CF-06 requires approved aggregate counts.
 
 2026-12-15 HQ-01 · Local build and self-review complete. Pending founder approval for GitHub publication and deployment.
+
+2026-12-15 HQ-02 · Implemented automatic assignment and aggregate dashboard locally. Deployment pending.

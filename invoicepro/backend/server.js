@@ -94,6 +94,10 @@ const startServer = async(options = {}) => {
     return new Promise((resolve, reject) => {
         const server = app.listen(port, () => {
             console.log(`Server running on port ${port}`);
+            if (process.env.RENDER === 'true' || process.env.NODE_ENV === 'production' ||
+                process.env.HQ_ENABLE_SCHEDULER === 'true') {
+                require('./utils/teamAutomation').start(server);
+            }
             resolve(server);
         });
 

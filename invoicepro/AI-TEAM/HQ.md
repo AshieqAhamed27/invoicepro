@@ -14,6 +14,14 @@ The GitHub workflow checks the backend tests and frontend build at 09:00 India t
 
 ## Using the board
 
-Choose a role, enter a short task and select Add task. Use the role and state menus to update it. Select a status count to filter. Tasks are saved per approved account in MongoDB. Use Refresh on Daily checks to fetch reports. An unavailable integration does not prevent task management.
+Under Assign tasks, enter a short task for each role you need. Leave other roles blank and select Assign. If a save fails, refresh the board and check the unconfirmed entries before retrying. Use the role and state menus to update it. Select a status count to filter. Tasks are saved per approved account in MongoDB. Use Refresh on Daily checks to fetch reports. An unavailable integration does not prevent task management.
 
 Role assignments do not launch AI. Copy a task into your editor to run that role. The repository task board and private database board are separate so founder notes stay out of Git. Never put personal data in either board. There is no scheduled publishing, deployment, outreach, billing or production data access in this workflow.
+
+## Automatic assignments
+
+After deployment the Render or production backend checks every 15 minutes and at startup. A new review becomes due at 09:30 India time. A sleeping server catches up on the latest due review when it wakes. Local development requires HQ_ENABLE_SCHEDULER=true to run the timer. Review now runs on request. Pause stops new reviews for the signed-in founder, leaving current tasks and GitHub checks intact. Resume requests a fresh review.
+
+Only approved administrator accounts get assignments. The review reads aggregate counts, writes an owner-specific summary and inserts tasks. Test and staff accounts without admin, banned or demo flags may affect totals. Invoice counts reflect current documents. Checkout interest counts distinct signed-in accounts in seven days. Expired free access requires a recorded expiry. These signals cannot establish paid revenue or customer intent.
+
+A failed run assigns investigation and retesting. Missing reports go to QA. Missing data, first-invoice gaps, repeat use, feedback and checkout review route to their respective roles. An open automated task suppresses another for that rule. A completed rule can recur in a later daily cycle. Manual work is never edited. There is no automatic code generation, outreach or approval of changes.
