@@ -15,6 +15,7 @@
 | HQ-05 | Done | developer | Require owner approval and matching failed checks before preparing a tested dependency lockfile patch. |
 | HQ-06 | Done | developer | Identify lockfile failures and link eligible reports to owner review. |
 | HQ-07 | Done | developer | Show owner-requested repair outcomes separately from daily checks. |
+| HQ-08 | Done | developer | Compare first-week milestones for the same signup group and recommend one investigation. |
 
 ## Progress
 
@@ -33,3 +34,5 @@
 2026-12-16 HQ-06 - Added mismatch detection and review links. Local tests passed. Hosted verification pending.
 
 2026-12-16 HQ-07 - Added founder-only repair history. Local API, build and isolated Chrome checks passed. Hosted verification pending.
+
+2026-12-16 HQ-08 - First-week view and recommendations implemented locally. Database validation pending in staging.

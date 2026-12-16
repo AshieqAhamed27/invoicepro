@@ -59,3 +59,9 @@ QA after publication: verify an isolated mismatch in a disposable repository and
 In Team HQ choose Check status under Repair history. Refresh requests the latest five manual main repair runs. Open a run to inspect its steps and available files. Older runs may omit the component. Passed describes the workflow only. Files may expire or be deleted. This view cannot approve, apply or deploy a change.
 
 After publication compare a report with GitHub Actions under the founder account. Roll back HQ-07 together if needed. No database changes.
+
+## First week after signup
+
+The next successful founder review populates this panel. Accounts created 7 to 30 days before review have a complete first week. Each milestone is independent. Times start at signup and exclude the exact 24-hour or seven-day endpoint. Invoice counts use surviving saved documents. Checkout counts signed-in events. Payments use the recorded payment creation time on captured receipts. Missing tracking can undercount results. Recommendations are rules, not evidence of customer intent.
+
+Before release verify in a test database with fictional accounts at 7 and 30 days, duplicate checkout events, a payment without checkout, and invoices on both sides of each cutoff. Confirm existing seven-day metrics and 30-day gross totals remain unchanged. Roll back the Team HQ page and automation module together if needed. No migration required.

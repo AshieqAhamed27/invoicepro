@@ -15,6 +15,29 @@ const repairLabels = {
   skipped: 'Skipped', cancelled: 'Cancelled', timed_out: 'Timed out'
 };
 
+function FirstWeek({ metrics }) {
+  if (metrics.weekInvoice == null) return null;
+  return <section className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
+    <h3 className="font-bold">First week after signup</h3>
+    {metrics.cohort ? <>
+      <p className={subtle + ' mt-1'}>Accounts created 7–30 days ago. Each row counts the same group independently.</p>
+      <dl className="my-3 space-y-3">
+        {Object.entries({dayInvoice:'Saved an invoice within 24 hours', weekInvoice:'Saved an invoice',
+          weekRepeat:'Saved at least two invoices', weekCheckout:'Opened checkout', weekPaid:'Recorded plan payment'}).map(([key,label]) =>
+          <div key={key}>
+            <div className="flex flex-wrap justify-between gap-x-2"><dt>{label}</dt><dd className="font-semibold">{metrics[key]} of {metrics.cohort}</dd></div>
+            <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-slate-200 dark:bg-zinc-700">
+              <div className="h-full rounded-full bg-indigo-600 dark:bg-indigo-400" style={{width: metrics[key]*100/metrics.cohort + '%'}} />
+            </div>
+          </div>)}
+      </dl>
+      <p>{metrics.weekCheckoutUnpaid} opened checkout without a recorded plan payment that week.</p>
+      <p className={subtle + ' mt-2'}>Deleted invoices and missing tracking events can lower counts. Payment history starts when tracking began.</p>
+    </> : <p>No accounts in this signup group yet.</p>}
+    <p className="mt-3"><strong>Next step</strong> · {metrics.weekAdvice}</p>
+  </section>;
+}
+
 function RepairHistory() {
   const [runs, setRuns] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -219,6 +242,7 @@ export default function TeamHQ() {
                       <dt className={subtle}>{label}</dt><dd className="text-2xl font-bold">{metrics[key]}</dd>
                     </div>)}
                 </dl>
+                <FirstWeek metrics={metrics} />
                 {metrics.attempts != null && <div className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
                   <h3 className="font-bold">Subscription activity</h3>
                   <p className="mt-2">{metrics.attempts} accounts started payment in 7 days.</p>

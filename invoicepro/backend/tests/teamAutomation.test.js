@@ -71,3 +71,18 @@ test('review combines account counts and GitHub results, saves a summary and rel
   assert.equal(updates[1].$set.metrics.first,6);
   assert.deepEqual(updates.at(-1), { $unset: { lease: 1 } });
 });
+
+test('first-week advice prioritizes checking evidence and handles empty groups', () => {
+  const {weekAdvice} = require('../utils/teamAutomation');
+  const group = {cohort:4,weekInvoice:3,weekRepeat:1,weekPaid:0,weekCheckoutUnpaid:1};
+  assert.match(weekAdvice({...group,cohort:0}), /Wait/);
+  assert.match(weekAdvice(group), /payment records/);
+  group.weekCheckoutUnpaid = 0;
+  assert.match(weekAdvice(group), /first invoice/);
+  group.weekInvoice = 4;
+  assert.match(weekAdvice(group), /seven-day gap/);
+  group.weekRepeat = 4;
+  assert.match(weekAdvice(group), /paid plan/);
+  group.weekPaid = 1;
+  assert.match(weekAdvice(group), /next signup group/);
+});

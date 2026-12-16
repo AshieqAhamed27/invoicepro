@@ -23,20 +23,44 @@ function cycleAt(now) {
   return new Date(now.getTime() - 4 * 3600000).toISOString().slice(0, 10);
 }
 
+function weekAdvice(m) {
+  if (!m.cohort) return 'Wait for accounts to complete seven days before comparing milestones.';
+  if (m.weekCheckoutUnpaid) return 'Check payment records and test checkout before contacting anyone. Some checkout visits have no recorded first-week payment.';
+  if (m.weekInvoice < m.cohort) return 'Watch a freelancer create a first invoice with sample details. Note the first step where they need help.';
+  if (m.weekRepeat < m.weekInvoice) return 'Ask when freelancers normally send their next invoice. A seven-day gap may be normal.';
+  if (!m.weekPaid) return 'Ask repeat users what would make a paid plan useful.';
+  return 'Compare these counts with the next signup group before changing pricing.';
+}
+
 async function metricsAt(now) {
+  const inWeek = field => ({ $and: [
+    { $gte: [field, '$signup'] }, { $lt: [field, { $add: ['$signup', 7 * day] }] }
+  ] });
+  const count = condition => ({ $sum: { $cond: [{ $and: ['$cohort', condition] }, 1, 0] } });
+  const invoiceBy = (days, n) => ({ $gte: [{ $size: { $filter: {
+    input: '$docs', as: 'doc', cond: { $and: [
+      { $gte: ['$doc.createdAt', '$createdAt'] },
+      { $lt: ['$doc.createdAt', { $add: ['$createdAt', days * day] }] }
+    ] }
+  } } }, n] });
+  const opened = { $in: ['checkout_opened', '$checkout.week'] };
+  const paid = { $in: [true, '$receipts.week'] };
   const since = new Date(now.getTime() - 7 * day);
   const month = new Date(now.getTime() - 30 * day);
   const [row] = await User.aggregate([
     { $match: { role: { $ne: 'admin' }, isDemo: { $ne: true }, isBanned: { $ne: true } } },
     { $project: { createdAt: 1, freeAccessExpiresAt: 1, plan: 1 } },
     { $lookup: { from: Invoice.collection.name, localField: '_id', foreignField: 'user',
-      pipeline: [{ $match: { documentType: 'invoice' } }, { $limit: 2 }, { $project: { _id: 1 } }], as: 'docs' } },
-    { $lookup: { from: Event.collection.name, localField: '_id', foreignField: 'user',
-      pipeline: [{ $match: { eventName: { $in: ['checkout_opened','payment_attempted'] }, createdAt: { $gte: since, $lte: now } } },
-        { $group: { _id: '$eventName' } }], as: 'checkout' } },
-    { $lookup: { from: Receipt.collection.name, localField: '_id', foreignField: 'user',
+      pipeline: [{ $match: { documentType: 'invoice' } }, { $sort: { createdAt: 1 } }, { $limit: 2 }, { $project: { createdAt: 1 } }], as: 'docs' } },
+    { $lookup: { from: Event.collection.name, let: { signup: '$createdAt' }, localField: '_id', foreignField: 'user',
+      pipeline: [{ $match: { eventName: { $in: ['checkout_opened','payment_attempted'] }, createdAt: { $gte: month, $lte: now } } },
+        { $group: { _id: '$eventName',
+          recent: { $max: { $cond: [{ $gte: ['$createdAt', since] }, '$eventName', null] } },
+          week: { $max: { $cond: [inWeek('$createdAt'), '$eventName', null] } }
+        } }], as: 'checkout' } },
+    { $lookup: { from: Receipt.collection.name, let: { signup: '$createdAt' }, localField: '_id', foreignField: 'user',
       pipeline: [{ $match: { captured: { $gte: month, $lte: now } } },
-        { $group: { _id: '$currency', amount: { $sum: '$minor' } } }], as: 'receipts' } },
+        { $group: { _id: '$currency', amount: { $sum: '$minor' }, week: { $max: inWeek('$captured') } } }], as: 'receipts' } },
     { $addFields: {
       cohort: { $and: [{ $gte: ['$createdAt', month] }, { $lte: ['$createdAt', new Date(now.getTime() - 7 * day)] }] },
       paying: { $gt: [{ $size: '$receipts' }, 0] }
@@ -46,9 +70,12 @@ async function metricsAt(now) {
       joined: { $sum: { $cond: [{ $gte: ['$createdAt', since] }, 1, 0] } },
       first: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 1] }, 1, 0] } },
       repeat: { $sum: { $cond: [{ $gte: [{ $size: '$docs' }, 2] }, 1, 0] } },
-      checkouts: { $sum: { $cond: [{ $in: ['checkout_opened', '$checkout._id'] }, 1, 0] } },
-      attempts: { $sum: { $cond: [{ $in: ['payment_attempted', '$checkout._id'] }, 1, 0] } },
+      checkouts: { $sum: { $cond: [{ $in: ['checkout_opened', '$checkout.recent'] }, 1, 0] } },
+      attempts: { $sum: { $cond: [{ $in: ['payment_attempted', '$checkout.recent'] }, 1, 0] } },
       cohort: { $sum: { $cond: ['$cohort', 1, 0] } },
+      dayInvoice: count(invoiceBy(1, 1)), weekInvoice: count(invoiceBy(7, 1)), weekRepeat: count(invoiceBy(7, 2)),
+      weekCheckout: count(opened), weekPaid: count(paid),
+      weekCheckoutUnpaid: count({ $and: [opened, { $not: [paid] }] }),
       converted: { $sum: { $cond: [{ $and: ['$cohort','$paying'] }, 1, 0] } },
       payers: { $sum: { $cond: ['$paying', 1, 0] } },
       ...Object.fromEntries(['INR','USD'].map(code => [code, { $sum: {
@@ -60,7 +87,8 @@ async function metricsAt(now) {
       ] }, 1, 0] } }
     } }
   ]).option({ maxTimeMS: 8000 });
-  return row || { attempts: 0, cohort: 0, converted: 0, payers: 0, INR: 0, USD: 0, accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
+  const summary = row || { dayInvoice: 0, weekInvoice: 0, weekRepeat: 0, weekCheckout: 0, weekPaid: 0, weekCheckoutUnpaid: 0, attempts: 0, cohort: 0, converted: 0, payers: 0, INR: 0, USD: 0, accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
+  return { ...summary, weekAdvice: weekAdvice(summary) };
 }
 
 function plan(metrics, result, blocked, checks = []) {
@@ -152,4 +180,4 @@ function start(server) {
   server.once('close', () => clearInterval(timer));
   void tick();
 }
-module.exports = { Status, start, review, plan, assign, cycleAt };
+module.exports = { weekAdvice, Status, start, review, plan, assign, cycleAt };
