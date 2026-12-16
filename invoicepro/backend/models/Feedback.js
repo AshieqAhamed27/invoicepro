@@ -27,7 +27,7 @@ const feedbackSchema = new mongoose.Schema({
         type: Number,
         min: 1,
         max: 5,
-        default: 5
+        required: true
     },
     category: {
         type: String,

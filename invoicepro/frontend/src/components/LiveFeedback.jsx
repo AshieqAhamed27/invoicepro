@@ -1,3 +1,4 @@
+import { QuickFeedback } from './QuickFeedback';
 import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
@@ -48,7 +49,7 @@ const LiveFeedback = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!rating || !message.trim() || status === 'loading') return;
 
     setStatus('loading');
     try {
@@ -77,7 +78,7 @@ const LiveFeedback = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex flex-col items-center gap-2 bg-white dark:bg-[#1A1A1E] backdrop-blur-md border border-r-0 border-yellow-500/30 hover:border-yellow-400 hover:bg-amber-50 text-yellow-400 hover:text-yellow-300 py-4 px-2.5 rounded-l-2xl shadow-2xl shadow-black/80 transition-all duration-300"
+          className="group flex flex-col items-center gap-2 bg-white dark:bg-[#1A1A1E] backdrop-blur-md border border-r-0 border-yellow-500/30 hover:border-yellow-400 hover:bg-amber-50 text-amber-800 dark:text-yellow-300 hover:text-amber-900 dark:hover:text-yellow-200 py-4 px-2.5 rounded-l-2xl shadow-2xl shadow-black/80 transition-all duration-300"
           title="Rate ClientFlow AI & Share Feedback"
         >
           <span className="text-base transition-transform group-hover:scale-125">⭐</span>
@@ -92,13 +93,13 @@ const LiveFeedback = () => {
 
       {/* Feedback Modal / Popover */}
       {isOpen && (
-        <div className="bg-white dark:bg-[#1A1A1E] backdrop-blur-xl border border-r-0 border-slate-200 dark:border-[#38383F] rounded-l-3xl shadow-2xl shadow-black/90 w-[350px] sm:w-[380px] max-h-[92vh] overflow-y-auto flex flex-col animate-in slide-in-from-right-8 fade-in duration-300">
+        <div className="bg-white dark:bg-[#1A1A1E] backdrop-blur-xl border border-r-0 border-slate-200 dark:border-[#38383F] rounded-l-3xl shadow-2xl shadow-black/90 w-[350px] max-w-[100vw] sm:w-[380px] max-h-[92vh] overflow-y-auto flex flex-col animate-in slide-in-from-right-8 fade-in duration-300">
           <div className="bg-slate-50 dark:bg-[#161619] px-5 py-4 flex justify-between items-center border-b border-slate-200 dark:border-[#38383F]">
             <div>
               <h3 className="font-black text-slate-900 dark:text-[#F4F4F5] text-base flex items-center gap-2">
                 <span>💬</span> Share feedback
               </h3>
-              <p className="text-[11px] font-medium text-slate-600 dark:text-[#C4C4CC] mt-0.5">Help fellow Indian freelancers discover us</p>
+              <p className="text-[11px] font-medium text-slate-600 dark:text-[#C4C4CC] mt-0.5">Tell us what works and what gets in your way</p>
             </div>
             <button 
               onClick={() => {
@@ -153,6 +154,8 @@ const LiveFeedback = () => {
                     setIsOpen(false);
                     setStatus('idle');
                     setMessage('');
+                    setRating(0);
+                    setPostedToGoogle(false);
                   }}
                   className="mt-2 w-full rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] py-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC] hover:text-indigo-700 dark:text-[#C7D2FE] transition"
                 >
@@ -161,7 +164,8 @@ const LiveFeedback = () => {
               </div>
             ) : (
               <>
-                {/* 5-Star Rating Selector */}
+                {isLoggedIn() && getUser()?.role !== 'admin' && !getUser()?.isDemo && <QuickFeedback />}
+                <p className="text-sm font-semibold text-slate-800 dark:text-zinc-100">Write a review</p>
                 <div className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-4 text-center">
                   <p className="text-[11px] font-black uppercase tracking-widest text-slate-600 dark:text-[#C4C4CC]">
                     How is your experience with ClientFlow?
@@ -169,7 +173,7 @@ const LiveFeedback = () => {
                   <div className="flex items-center gap-2 my-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
-                        key={star}
+                        key={star} aria-label={star + ' out of 5'} aria-pressed={rating === star}
                         type="button"
                         onClick={() => setRating(star)}
                         onMouseEnter={() => setHoverRating(star)}
@@ -181,7 +185,7 @@ const LiveFeedback = () => {
                     ))}
                   </div>
                   <p className="text-xs font-bold text-amber-700 dark:text-[#FCD34D] transition-all">
-                    {RATING_LABELS[activeRating] || RATING_LABELS[5]}
+                    {RATING_LABELS[activeRating] || 'Select a rating to submit a review'}
                   </p>
                 </div>
 
@@ -220,7 +224,7 @@ const LiveFeedback = () => {
                 )}
 
                 {/* Unhappy User: Direct Help via WhatsApp */}
-                {rating < 4 && (
+                {rating > 0 && rating < 4 && (
                   <div className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-3.5">
                     <p className="text-xs font-bold text-amber-700 dark:text-[#FCD34D]">
                       We want to make this right for you.
@@ -301,7 +305,7 @@ const LiveFeedback = () => {
 
                 <button
                   type="submit"
-                  disabled={status === 'loading' || !message.trim()}
+                  disabled={status === 'loading' || !rating || !message.trim()}
                   className="w-full bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 disabled:opacity-50 text-slate-950 dark:text-[#F4F4F5] font-black py-3 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-yellow-500/20 mt-1 active:scale-[0.98]"
                 >
                   {status === 'loading' ? 'Submitting...' : 'Submit Review & Rating'}

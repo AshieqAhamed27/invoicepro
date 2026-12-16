@@ -33,3 +33,5 @@ For the next report use one signup cohort with a complete observation window. Re
 ## HQ-09 - Team HQ undercounted first-week activity and gross captures
 
 On publication abf02e6, run teamMetrics.test.js against disposable MongoDB 8.0.12. The day-one invoice count was zero instead of one. After fixing document and signup scope, INR was zero instead of 600 minor units. Correcting receipt scope also restored gross totals. All fixture checks passed locally, including USD. No live data examined.
+
+HQ-13 - A zero rating from the old form became five stars on submission. Empty admin lists also displayed five stars. New written reviews require an explicit selection. Historical automatic ratings cannot be distinguished from genuine five-star choices.

@@ -1,3 +1,4 @@
+import { FeedbackSummary } from '../components/QuickFeedback';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -356,6 +357,7 @@ export default function TeamHQ() {
             </article>)}
           </section>
           <div className="grid gap-5">
+            <FeedbackSummary />
             <Reports automation={automation} />
             <RepairHistory />
             <section className={panel}>

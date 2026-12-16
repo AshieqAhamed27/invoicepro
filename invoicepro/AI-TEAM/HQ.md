@@ -87,3 +87,9 @@ After publication compare the health commit with GitHub and refresh Team HQ afte
 After installation succeeds, a failed backend test step triggers one serial retry with a three-minute timeout inside the existing job. The original failure remains. Compare both logs because different tests can fail. The GitHub summary suggests possible fixes based on recognized retry filenames only. It does not infer a proven cause or edit code. Team HQ shows the retry outcome after refresh. Existing open tasks retain their titles.
 
 QA after publication should use a disposable repository to verify failure and retry outcomes. To disable retries remove the serial retry step and installed output from daily-health.yml. Existing reports still work.
+
+## Freelancer feedback
+
+Signed-in customers can open Share feedback and tap a choice without writing a review. The latest answer replaces any previous one for the account. The new collection stores account ID, choice and answer time. The summary excludes answers older than 30 days. Verify the 30-day expiry index after deployment as background deletion can lag.
+
+Under Team HQ choose Freelancer feedback and View answers. A suggested investigation appears for a unique leading obstacle with at least three answers, excluding Nothing right now. This is a heuristic for volunteers only. Existing written reviews remain separate. Roll back the customer form, summary and API together, preserving stored answers.

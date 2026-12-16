@@ -64,6 +64,17 @@ router.patch('/tasks/:id', handle(async (req, res) => {
   res.json(task);
 }));
 
+router.get('/feedback-summary', handle(async (req, res) => {
+  const Pulse = require('../models/FeedbackPulse');
+  const now = new Date();
+  const rows = await Pulse.aggregate([
+    { $match: { answeredAt: { $gte: new Date(+now - 30 * 86400000), $lte: now } } },
+    { $group: { _id: '$choice', count: { $sum: 1 } } }
+  ]).option({ maxTimeMS: 5000 });
+  const counts = Pulse.choices.map(choice => ({ choice, count: rows.find(row => row._id === choice)?.count || 0 }));
+  res.json(counts.sort((a,b) => b.count - a.count));
+}));
+
 router.get('/reports', handle(async (req, res) => {
   try { res.json(await runs()); }
   catch { res.status(503).json({ message: 'Check workflow publication and GitHub access.' }); }

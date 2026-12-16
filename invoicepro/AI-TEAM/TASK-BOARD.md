@@ -20,6 +20,7 @@
 | HQ-10 | Done | developer | Hide unversioned founder totals and warn when a new review is due. |
 | HQ-11 | Done | developer | Identify the serving backend revision and compare it to the latest live daily run. |
 | HQ-12 | Done | developer | Retry backend failures once and suggest fixes from known test files. |
+| HQ-13 | Done | developer | Collect optional one-tap feedback and show founder-only totals without default ratings. |
 
 ## Progress
 
@@ -50,3 +51,5 @@
 2026-12-16 HQ-11 - Backend revision comparison and five display states tested locally. Hosted verification pending.
 
 2026-12-16 HQ-12 - Verified retry messages and a controlled failing test report locally. Hosted verification pending.
+
+2026-12-16 HQ-13 - Tested optional feedback, account-specific updates, grouped counts and explicit ratings locally.

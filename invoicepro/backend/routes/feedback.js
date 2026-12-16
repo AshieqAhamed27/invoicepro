@@ -3,6 +3,7 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Feedback = require('../models/Feedback');
+const Pulse = require('../models/FeedbackPulse');
 const { protect } = require('../middleware/auth');
 const sendEmail = require('../utils/sendEmail');
 const { getJwtSecret } = require('../utils/env');
@@ -23,6 +24,21 @@ const resolveUser = async (req) => {
     return null;
 };
 
+router.post('/pulse', protect, async (req, res) => {
+    if (req.user.role === 'admin' || req.user.isDemo || req.user.isBanned) {
+        return res.status(403).json({ message: 'Customer accounts only.' });
+    }
+    const choice = req.body?.choice;
+    if (!Pulse.choices.includes(choice)) return res.status(400).json({ message: 'Choose one option.' });
+    try {
+        await Pulse.updateOne({ _id: req.user._id }, { $set: { choice, answeredAt: new Date() } },
+            { upsert: true, runValidators: true });
+        res.json({ success: true });
+    } catch {
+        res.status(503).json({ message: 'Could not save your answer.' });
+    }
+});
+
 // POST /api/feedback - Submit a review or feedback with 1-5 stars
 router.post('/', async (req, res) => {
     try {
@@ -30,7 +46,7 @@ router.post('/', async (req, res) => {
         const {
             message,
             category = 'Review',
-            rating = 5,
+            rating,
             name = '',
             email = '',
             phone = '',
@@ -42,7 +58,10 @@ router.post('/', async (req, res) => {
             return res.status(400).json({ message: 'Feedback or review message is required.' });
         }
 
-        const numericRating = Math.min(Math.max(Number(rating) || 5, 1), 5);
+        if (![1, 2, 3, 4, 5].includes(rating)) {
+            return res.status(400).json({ message: 'Select a rating from 1 to 5.' });
+        }
+        const numericRating = rating;
         const userName = (user && user.name) || name.trim() || 'ClientFlow User';
         const userEmail = (user && user.email) || email.trim() || '';
         const userPhone = (user && user.phone) || phone.trim() || '';
@@ -113,11 +132,10 @@ router.get('/', protect, async (req, res) => {
         const items = await Feedback.find().sort({ createdAt: -1 }).limit(100);
         const total = await Feedback.countDocuments();
         
-        let avgRating = 5;
-        if (items.length > 0) {
-            const sum = items.reduce((acc, curr) => acc + (curr.rating || 5), 0);
-            avgRating = Number((sum / items.length).toFixed(1));
-        }
+        const ratings = items.map(row => row.rating).filter(value => [1,2,3,4,5].includes(value));
+        const avgRating = ratings.length
+            ? Number((ratings.reduce((sum, value) => sum + value, 0) / ratings.length).toFixed(1))
+            : null;
 
         res.json({
             total,

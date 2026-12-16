@@ -67,3 +67,7 @@ Team HQ distinguishes a passing check for a different release from one for the s
 ## 2026-12-16 HQ-12 local self-review
 
 A controlled test failure produced a file-specific investigation report and preserved the failure. Chrome displayed all three simulated retry results. Build passed. 32 tests passed and the disposable MongoDB test skipped. Hosted retry execution remains unverified. No AI provider or automatic code edits are involved.
+
+## 2026-12-16 HQ-13 local self-review
+
+Added optional account-linked feedback and founder-only counts. Corrected default five-star ratings for new reviews. The build and 35 backend tests passed. MongoDB integration skipped without a disposable server. Isolated Chrome checks with mocked responses covered retries, changing answers and empty and populated summaries at phone and desktop widths in both themes. No live submissions made.

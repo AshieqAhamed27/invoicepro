@@ -164,7 +164,7 @@ export default function Admin() {
   const [agencyError, setAgencyError] = useState('');
   const [reviews, setReviews] = useState([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
-  const [reviewStats, setReviewStats] = useState({ total: 0, avgRating: 5 });
+  const [reviewStats, setReviewStats] = useState({ total: 0, avgRating: null });
   const [revenueSummary, setRevenueSummary] = useState(null);
   const [revenueSummaryLoading, setRevenueSummaryLoading] = useState(true);
   const [adminActionLoadingId, setAdminActionLoadingId] = useState(null);
@@ -306,7 +306,7 @@ export default function Admin() {
       setReviews(res.data?.items || []);
       setReviewStats({
         total: res.data?.total || 0,
-        avgRating: res.data?.avgRating || 5
+        avgRating: res.data?.avgRating ?? null
       });
     } catch (err) {
       console.log('Feedback fetch error:', err);
@@ -1824,7 +1824,7 @@ export default function Admin() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-xs font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">
-                  ⭐ {reviewStats.avgRating} / 5 Avg Rating
+                  {reviewStats.avgRating == null ? 'No ratings yet' : reviewStats.avgRating + ' / 5 Avg Rating'}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-[#38383F] bg-slate-100 dark:bg-[#242429] px-3.5 py-1.5 text-xs font-black uppercase tracking-widest text-slate-700 dark:text-[#C4C4CC]">
                   {reviews.length} Submissions
@@ -1855,8 +1855,8 @@ export default function Admin() {
             ) : (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {reviews.map((r) => {
-                  const stars = '★'.repeat(r.rating || 5);
-                  const isPositive = (r.rating || 5) >= 4;
+                  const stars = r.rating ? '★'.repeat(r.rating) : 'Unrated';
+                  const isPositive = r.rating >= 4;
                   return (
                     <div
                       key={r._id}
