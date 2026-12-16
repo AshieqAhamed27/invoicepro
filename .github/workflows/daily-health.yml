@@ -38,7 +38,17 @@ jobs:
         working-directory: invoicepro/backend
         run: |
           bash ../../.github/install-check.sh
+          echo "installed=true" >> "$GITHUB_OUTPUT"
           node --test tests/*.test.js
+      - name: Backend serial retry
+        if: ${{ failure() && steps.tests.outcome == 'failure' && steps.tests.outputs.installed == 'true' }}
+        timeout-minutes: 3
+        working-directory: invoicepro/backend
+        env:
+          HQ_TEST_MONGO_PORT: ${{ job.services.mongo.ports[27017] }}
+        run: |
+          node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=../../.github/investigate.cjs --test-reporter-destination="$GITHUB_STEP_SUMMARY" tests/*.test.js
       - name: Backend lockfile mismatch
         if: ${{ failure() && steps.tests.outputs.mismatch == 'true' }}
         run: echo "Review the backend dependency lockfile in Team HQ." >> "$GITHUB_STEP_SUMMARY"

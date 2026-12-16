@@ -51,6 +51,20 @@ module.exports = async function teamRuns() {
     latest.failedChecks = [...checks].filter(([name]) =>
       steps.some(step => step.name === name && failed(step.conclusion))
     ).map(([name, instruction]) => ({ name, instruction }));
+    const suite = latest.failedChecks.find(check => check.name === 'Backend regression suite');
+    const retry = job?.steps?.find(step => step.name === 'Backend serial retry');
+    if (suite && job?.steps?.some(step => step.name === suite.name && step.conclusion === 'failure')) {
+      if (retry?.conclusion === 'success') {
+        suite.finding = 'Backend passed on retry';
+        suite.instruction = 'Compare parallel and one-at-a-time runs for shared data, timing or resource limits. Confirm with another normal run before changing code.';
+      } else if (retry?.conclusion === 'failure') {
+        suite.finding = 'Backend retry also failed';
+        suite.instruction = 'Open the GitHub report for affected tests and proposed fixes. Compare both failures before editing. They may have different causes.';
+      } else if (retry?.conclusion === 'timed_out') {
+        suite.finding = 'Backend retry timed out';
+        suite.instruction = 'Check slow tests and database startup before attempting a code fix.';
+      }
+    }
   } catch {
     // Keep the run status even when GitHub cannot provide step details.
   }

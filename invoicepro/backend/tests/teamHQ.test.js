@@ -132,3 +132,29 @@ test('live reports compare full backend revisions and never show arbitrary envir
   assert.equal(await backend(),undefined);
   assert.equal(require('../utils/release')().commit,null);
 });
+
+test('serial retry updates developer guidance without clearing the original failure', async t => {
+  const retry = {name:'Backend serial retry',conclusion:'success'};
+  const steps = [{name:'Backend regression suite',conclusion:'failure'},retry];
+  t.mock.method(global,'fetch',async url => ({ok:true,json:async()=>url.endsWith('/jobs')
+    ? {jobs:[{name:'check',steps}]}
+    : {workflow_runs:[{id:42,head_sha:'abcdef01',conclusion:'failure'}]}}));
+  for (const [status,expected] of [['success','passed on retry'],['failure','also failed'],['timed_out','timed out'],['skipped','regression suite']]) {
+    retry.conclusion = status;
+    const [report] = (await run('get','/reports')).data;
+    assert.equal(report.result,'failure');
+    const tasks = require('../utils/teamAutomation').plan(null,report.result,0,report.failedChecks);
+    assert.ok(tasks.find(item=>item.rule==='repair').title.includes(expected));
+    assert.ok(tasks.some(item=>item.rule==='retest'));
+  }
+});
+
+test('investigation lists known files once and omits raw errors and arbitrary filenames', async () => {
+  const investigate = require('../../../.github/investigate.cjs');
+  const fail = file => ({type:'test:fail',data:{file,message:'sensitive'}});
+  let report = '';
+  for await (const line of investigate([fail('tests/teamMetrics.test.js'),fail('tests/teamMetrics.test.js'),fail('private.test.js')])) report += line;
+  assert.equal(report.match(/Reproduce in/g).length,1);
+  assert.match(report,/HQ_TEST_MONGO_PORT/);
+  assert.doesNotMatch(report,/private|sensitive/);
+});

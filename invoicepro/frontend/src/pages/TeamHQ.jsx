@@ -156,7 +156,7 @@ function Reports({ automation }) {
       {run.failedChecks && <div className="pb-4 text-sm space-y-2">
         {run.failedChecks.length ? <>
           <strong>Repair checklist</strong>
-          {run.failedChecks.map(check => <p key={check.name}><b>{check.name}</b> · {check.instruction}</p>)}
+          {run.failedChecks.map(check => <p key={check.name}><b>{check.finding || check.name}</b> · {check.instruction}</p>)}
           <p>Reproduce on this revision using test data. Prepare a minimal fix and rerun the checks for review before release.</p>
         </> : <p>Failed step details unavailable. Open the report to investigate.</p>}
       </div>}

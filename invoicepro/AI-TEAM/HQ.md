@@ -81,3 +81,9 @@ New reviews mark the corrected totals with calculationVersion 1. Older unmarked 
 The health response includes the first 12 characters of a valid RENDER_GIT_COMMIT or null. Daily checks compares the complete serving revision with the latest GitHub run on main. Refresh to request a new comparison. Saved reports never display a live match. A match covers the tested revision only. It cannot verify frontend deployment, payment delivery or database health.
 
 After publication compare the health commit with GitHub and refresh Team HQ after a daily run. Roll back the release helper, health route, report mapping and dashboard together if needed.
+
+## Daily backend investigation
+
+After installation succeeds, a failed backend test step triggers one serial retry with a three-minute timeout inside the existing job. The original failure remains. Compare both logs because different tests can fail. The GitHub summary suggests possible fixes based on recognized retry filenames only. It does not infer a proven cause or edit code. Team HQ shows the retry outcome after refresh. Existing open tasks retain their titles.
+
+QA after publication should use a disposable repository to verify failure and retry outcomes. To disable retries remove the serial retry step and installed output from daily-health.yml. Existing reports still work.

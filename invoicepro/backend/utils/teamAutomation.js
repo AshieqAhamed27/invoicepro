@@ -95,7 +95,7 @@ function plan(metrics, result, blocked, checks = []) {
   const work = [];
   function add(rule, role, title) { work.push({ rule, role, title }); }
   if (['failure','timed_out','startup_failure'].includes(result)) {
-    const names = checks.map(check => check.name).join(', ');
+    const names = checks.map(check => check.finding || check.name).join(', ').slice(0,108);
     add('repair','developer', names ? 'Investigate ' + names + '. See Team HQ reports for steps.' : 'Investigate the failed daily checks. Reproduce locally and prepare a tested fix.');
     add('retest','qa','Review the failed workflow steps and verify the fix before release.');
   } else if (result !== 'success') {

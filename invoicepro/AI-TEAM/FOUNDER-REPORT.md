@@ -63,3 +63,7 @@ Saved totals without the corrected version marker are hidden. A warning identifi
 ## 2026-12-16 HQ-11 local self-review
 
 Team HQ distinguishes a passing check for a different release from one for the serving backend. 30 backend tests passed. The database test skipped without its temporary server. The frontend build passed. The first browser test used obsolete fixtures. Corrected isolated Chrome checks passed for five statuses and both themes at phone and desktop widths. Live verification remains pending.
+
+## 2026-12-16 HQ-12 local self-review
+
+A controlled test failure produced a file-specific investigation report and preserved the failure. Chrome displayed all three simulated retry results. Build passed. 32 tests passed and the disposable MongoDB test skipped. Hosted retry execution remains unverified. No AI provider or automatic code edits are involved.
