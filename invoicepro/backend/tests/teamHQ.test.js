@@ -112,3 +112,23 @@ test('repair history limits metadata to manual main runs and handles outage and 
   stub.mock.mockImplementation(async()=>({ok:true,json:async()=>({workflow_runs:[]})}));
   assert.deepEqual((await run('get','/repairs')).data,[]);
 });
+
+test('live reports compare full backend revisions and never show arbitrary environment values', async t => {
+  const previous = process.env.RENDER_GIT_COMMIT;
+  t.after(() => {
+    if (previous === undefined) delete process.env.RENDER_GIT_COMMIT;
+    else process.env.RENDER_GIT_COMMIT = previous;
+  });
+  const sha = 'a'.repeat(40);
+  t.mock.method(global, 'fetch', async () => ({ok:true,json:async()=>({workflow_runs:[
+    {id:42,head_sha:sha,conclusion:'success'}
+  ]})}));
+  const backend = async () => (await run('get','/reports')).data[0].backend;
+  process.env.RENDER_GIT_COMMIT = sha.toUpperCase();
+  assert.deepEqual(await backend(), {commit:sha.slice(0,12),matches:true});
+  process.env.RENDER_GIT_COMMIT = sha.slice(0,39)+'b';
+  assert.equal((await backend()).matches,false);
+  process.env.RENDER_GIT_COMMIT = 'unavailable';
+  assert.equal(await backend(),undefined);
+  assert.equal(require('../utils/release')().commit,null);
+});

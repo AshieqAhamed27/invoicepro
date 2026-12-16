@@ -98,6 +98,21 @@ function RepairHistory() {
   </section>;
 }
 
+function ReleaseCheck({ run }) {
+  const { commit, matches } = run.backend || {};
+  let message = 'Cannot verify which backend version was checked.';
+  if (matches === false) message = 'The latest daily check used a different version. Run the checks on main again after confirming the deployment.';
+  if (matches === true) {
+    if (run.result === 'success') message = 'Daily checks passed for this backend version.';
+    else if (['queued', 'in_progress', 'waiting', 'pending'].includes(run.result)) message = 'Checks for this version are pending.';
+    else message = 'Checks for this version did not pass. Open the report below.';
+  }
+  return <div role="status" className="mb-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-zinc-800">
+    <strong>Backend version <code>{commit || 'unavailable'}</code></strong>
+    <p className="mt-1">{message}</p>
+  </div>;
+}
+
 function Reports({ automation }) {
   const [runs, setRuns] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -123,6 +138,7 @@ function Reports({ automation }) {
       : 'Reports unavailable. Check the workflow and GitHub access.'}</p>}
     {!failed && !runs && <p>Checking GitHub…</p>}
     {!failed && runs && !runs.length && <p>No runs yet.</p>}
+    {!failed && runs?.[0] && <ReleaseCheck run={runs[0]} />}
     {history.map(run => <div key={run.id}><a href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer"
         className="block border-t border-slate-200 dark:border-zinc-700 py-3 hover:underline">
         <div className="flex justify-between gap-2 flex-wrap">

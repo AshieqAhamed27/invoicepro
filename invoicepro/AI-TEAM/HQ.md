@@ -75,3 +75,9 @@ Coverage includes an empty database, signup boundaries, first and repeat invoice
 ## Saved figures
 
 New reviews mark the corrected totals with calculationVersion 1. Older unmarked summaries are hidden, including those created after HQ-09 but before this marker. After both services update, select Review now or wait for the next daily review. Paused accounts must resume to refresh. The panel checks the daily boundary every minute using the device clock. Reload to retrieve reviews completed elsewhere. A current version does not guarantee payment coverage. Roll back both the page and version marker together if needed.
+
+## Backend release checks
+
+The health response includes the first 12 characters of a valid RENDER_GIT_COMMIT or null. Daily checks compares the complete serving revision with the latest GitHub run on main. Refresh to request a new comparison. Saved reports never display a live match. A match covers the tested revision only. It cannot verify frontend deployment, payment delivery or database health.
+
+After publication compare the health commit with GitHub and refresh Team HQ after a daily run. Roll back the release helper, health route, report mapping and dashboard together if needed.

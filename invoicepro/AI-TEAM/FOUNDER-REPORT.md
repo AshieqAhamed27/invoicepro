@@ -59,3 +59,7 @@ The isolated database test found incorrect first-week and gross payment reportin
 ## 2026-12-16 HQ-10 local self-review
 
 Saved totals without the corrected version marker are hidden. A warning identifies paused, failed or overdue reviews. The frontend build and isolated Chrome checks passed. Two test files failed initially and passed on both sequential and parallel reruns. 29 tests passed and the MongoDB test skipped without a temporary server. Latest observed GitHub check covered Phase 8. Hosted verification remains pending.
+
+## 2026-12-16 HQ-11 local self-review
+
+Team HQ distinguishes a passing check for a different release from one for the serving backend. 30 backend tests passed. The database test skipped without its temporary server. The frontend build passed. The first browser test used obsolete fixtures. Corrected isolated Chrome checks passed for five statuses and both themes at phone and desktop widths. Live verification remains pending.

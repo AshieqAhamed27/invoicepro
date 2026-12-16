@@ -1,3 +1,4 @@
+const releaseInfo = require('./release');
 const checks = new Map([
   ['Backend regression suite', 'In a disposable checkout under invoicepro/backend, run npm ci then node --test tests/*.test.js. Check whether installation or a test failed.'],
   ['Frontend production build', 'In a disposable checkout under invoicepro/frontend, run npm ci then npm run build with CI=true. Check installation and build errors separately.'],
@@ -24,6 +25,10 @@ module.exports = async function teamRuns() {
     id: run.id, date: run.created_at, result: run.conclusion || run.status, sha: run.head_sha.slice(0, 7)
   }));
   const latest = runs[0];
+  if (latest) {
+    const release = releaseInfo(data.workflow_runs[0].head_sha);
+    if (release.commit) latest.backend = release;
+  }
   if (!failed(latest?.result) || !Number.isSafeInteger(latest.id)) return runs;
   latest.failedChecks = [];
   try {

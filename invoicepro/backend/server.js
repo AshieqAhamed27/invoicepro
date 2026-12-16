@@ -235,10 +235,13 @@ app.get('/api', (req, res) => {
 });
 
 // ✅ HEALTH CHECK
+const releaseInfo = require('./utils/release');
 app.get('/api/health', (req, res) => {
+    res.set('Cache-Control', 'no-store');
     res.json({
         status: 'OK',
-        message: 'ClientFlow AI API is running'
+        message: 'ClientFlow AI API is running',
+        commit: releaseInfo().commit
     });
 });
 
