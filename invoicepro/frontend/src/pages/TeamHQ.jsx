@@ -15,6 +15,30 @@ const repairLabels = {
   skipped: 'Skipped', cancelled: 'Cancelled', timed_out: 'Timed out'
 };
 
+function ReviewFigures({ automation, children }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const { metrics, paused, failedAt, cycle } = automation;
+  const action = paused ? 'Resume automatic assignments to request a fresh review.' : 'Select Review now to update the figures.';
+  const warning = 'my-3 rounded-xl bg-amber-50 p-3 text-amber-950 dark:bg-amber-950 dark:text-amber-100';
+  if (!metrics) return <p className={warning}>Business totals unavailable. Check the data task. {action}</p>;
+  if (metrics.calculationVersion !== 1) {
+    return <p className={warning}>Saved figures use a different calculation version and are hidden. {action}</p>;
+  }
+  // The daily cycle changes at 04:00 UTC (09:30 India time), matching cycleAt on the server.
+  const due = new Date(now - 4 * 3600000).toISOString().slice(0, 10);
+  return <>
+    {(failedAt || paused || !cycle || cycle < due) && <p className={warning}>
+      {failedAt ? 'The latest review failed.' : paused ? 'Automatic assignments are paused.' : 'A new daily review is due.'}
+      {' '}These figures are from the saved review. {action}
+    </p>}
+    {children}
+  </>;
+}
+
 function FirstWeek({ metrics }) {
   if (metrics.weekInvoice == null) return null;
   return <section className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
@@ -232,10 +256,11 @@ export default function TeamHQ() {
             </div>
           </div>
           <div role="status" className="mt-4">
-            {automation?.failedAt && <p>Review failed. The next automatic check will retry.</p>}
+            {automation?.failedAt && !automation.checkedAt && <p>The first review failed.</p>}
             {automation?.checkedAt ? <>
               <p className={subtle}>Last review · {new Date(automation.checkedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST · Checks {automation.result} · {automation.suggested} matching rules</p>
-              {metrics ? <>
+              <ReviewFigures automation={automation}>
+              {metrics && <>
                 <dl className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 my-4">
                   {Object.entries({ accounts:'Accounts', joined:'Joined · 7 days', first:'1+ invoice', repeat:'2+ invoices', checkouts:'Checkout · 7 days', expired:'Expired free access' }).map(([key,label]) =>
                     <div key={key} className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-3">
@@ -254,7 +279,8 @@ export default function TeamHQ() {
                   <p className={subtle + ' mt-2'}>Partial history from rollout. Only recorded live Razorpay plan captures. Excludes manual payments and client invoices. Refunds and fees are not deducted. Confirm totals with Razorpay.</p>
                 </div>}
                 <p className={subtle}>Counts are accounts. Invoice counts use saved invoices. Checkout means a signed-in visit, not a purchase.</p>
-              </> : <p>Business totals unavailable. Check the data task.</p>}
+              </>}
+              </ReviewFigures>
             </> : <p>Waiting for the first review.</p>}
           </div>
         </section>

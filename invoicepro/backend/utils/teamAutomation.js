@@ -88,7 +88,7 @@ async function metricsAt(now) {
     } }
   ]).option({ maxTimeMS: 8000 });
   const summary = row || { dayInvoice: 0, weekInvoice: 0, weekRepeat: 0, weekCheckout: 0, weekPaid: 0, weekCheckoutUnpaid: 0, attempts: 0, cohort: 0, converted: 0, payers: 0, INR: 0, USD: 0, accounts: 0, joined: 0, first: 0, repeat: 0, checkouts: 0, expired: 0 };
-  return { ...summary, weekAdvice: weekAdvice(summary) };
+  return { ...summary, calculationVersion: 1, weekAdvice: weekAdvice(summary) };
 }
 
 function plan(metrics, result, blocked, checks = []) {

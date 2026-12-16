@@ -55,3 +55,7 @@ The first-week panel compares signup milestones and suggests one investigation. 
 ## 2026-12-16 HQ-09 local self-review
 
 The isolated database test found incorrect first-week and gross payment reporting. Local fixes passed all 30 tests with none skipped. The daily workflow now includes a temporary database in the proposed update. After publishing, verify the GitHub run and refresh Team HQ before using these figures. This test did not process payments.
+
+## 2026-12-16 HQ-10 local self-review
+
+Saved totals without the corrected version marker are hidden. A warning identifies paused, failed or overdue reviews. The frontend build and isolated Chrome checks passed. Two test files failed initially and passed on both sequential and parallel reruns. 29 tests passed and the MongoDB test skipped without a temporary server. Latest observed GitHub check covered Phase 8. Hosted verification remains pending.

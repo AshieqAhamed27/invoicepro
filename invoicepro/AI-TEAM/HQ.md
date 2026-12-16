@@ -71,3 +71,7 @@ Before release verify in a test database with fictional accounts at 7 and 30 day
 The daily backend step uses a temporary MongoDB 8 service. The integration test connects only to 127.0.0.1 on HQ_TEST_MONGO_PORT and uses its own randomly named database. It never reads the application database URL. Without the port the local suite skips this test. For local QA provide the port of a disposable MongoDB 8 server and run node --test tests/teamMetrics.test.js from invoicepro/backend.
 
 Coverage includes an empty database, signup boundaries, first and repeat invoices, checkout duplicates, payment timing and currency totals. The records are fictional. This cannot verify real payment delivery or historic coverage. To roll back remove the daily service and test environment variable, test file and metricsAt export together.
+
+## Saved figures
+
+New reviews mark the corrected totals with calculationVersion 1. Older unmarked summaries are hidden, including those created after HQ-09 but before this marker. After both services update, select Review now or wait for the next daily review. Paused accounts must resume to refresh. The panel checks the daily boundary every minute using the device clock. Reload to retrieve reviews completed elsewhere. A current version does not guarantee payment coverage. Roll back both the page and version marker together if needed.
