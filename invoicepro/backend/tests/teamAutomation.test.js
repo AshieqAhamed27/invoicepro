@@ -55,7 +55,7 @@ test('review combines account counts and GitHub results, saves a summary and rel
     return { paused:false };
   });
   t.mock.method(Status, 'exists', async () => true);
-  t.mock.method(User, 'aggregate', () => ({ option: async () => [metrics] }));
+  t.mock.method(User, 'aggregate', () => ({ option: async () => [{...metrics,eligible:5,returned:2}] }));
   t.mock.method(global, 'fetch', async () => ({ ok:true, json: async () => ({workflow_runs:[
     { id:1, head_sha:'1234567890', conclusion:'failure', created_at:now.toISOString() }
   ]}) }));
@@ -86,4 +86,14 @@ test('first-week advice prioritizes checking evidence and handles empty groups',
   assert.match(weekAdvice(group), /paid plan/);
   group.weekPaid = 1;
   assert.match(weekAdvice(group), /next signup group/);
+});
+
+test('retention and conversion tasks distinguish incomplete data and confirmed activity', () => {
+  const rules = extra => plan({...metrics,checkouts:0,...extra},'success',false);
+  for (const retention of [null,{eligible:0,returned:0},{eligible:3,returned:3}]) {
+    assert.ok(!rules({retention}).some(item=>item.rule==='repeat'));
+  }
+  const work = rules({retention:{eligible:3,returned:1},weekCheckoutUnpaid:1});
+  assert.equal(work.filter(item=>item.rule==='repeat').length,1);
+  assert.match(work.find(item=>item.rule==='conversion').title,/test mode/);
 });

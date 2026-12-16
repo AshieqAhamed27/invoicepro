@@ -71,3 +71,7 @@ A controlled test failure produced a file-specific investigation report and pres
 ## 2026-12-16 HQ-13 local self-review
 
 Added optional account-linked feedback and founder-only counts. Corrected default five-star ratings for new reviews. The build and 35 backend tests passed. MongoDB integration skipped without a disposable server. Isolated Chrome checks with mocked responses covered retries, changing answers and empty and populated summaries at phone and desktop widths in both themes. No live submissions made.
+
+## 2026-12-16 HQ-14 local self-review
+
+Added second-week invoicing and first-week checkout overlap with follow-up tasks. All 37 tests passed using a temporary MongoDB server with fictional records. The build and isolated Chrome checks passed for missing, empty and populated results at phone and desktop widths in both themes. No live data or customer outreach. Verify a fresh review after publication.

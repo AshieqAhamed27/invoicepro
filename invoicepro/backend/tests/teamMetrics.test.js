@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const mongoose = require('mongoose');
-const { metricsAt } = require('../utils/teamAutomation');
+const { retentionAt, metricsAt } = require('../utils/teamAutomation');
 const User = require('../models/User');
 const Invoice = require('../models/Invoice');
 const Event = require('../models/ProductAnalyticsEvent');
@@ -50,6 +50,7 @@ test('first-week milestones and rolling totals use distinct accounts and correct
     receipt(0,7*day,100), receipt(1,0,200), receipt(1,day,300),
     receipt(2,day,400,'USD'), receipt(4,0,500), receipt(7,day,600)
   ]);
+  assert.deepEqual(await retentionAt(now), { eligible:1, returned:1 });
   const result = await metricsAt(now);
   const expected = {
     accounts:5, joined:2, first:4, repeat:2, cohort:3, dayInvoice:1, weekInvoice:2,
@@ -57,4 +58,14 @@ test('first-week milestones and rolling totals use distinct accounts and correct
     checkouts:2, attempts:1, payers:3, converted:3, INR:600, USD:400
   };
   for (const [key,value] of Object.entries(expected)) assert.equal(result[key],value,key);
+  const extra = [14*day,14*day,14*day-1,15*day].map(age => ({
+    _id:new mongoose.Types.ObjectId(), createdAt:new Date(+now-age)
+  }));
+  await User.collection.insertMany(extra);
+  users.push(...extra);
+  await Invoice.collection.insertMany([
+    invoice(8,0), invoice(8,1), invoice(8,14*day), invoice(9,0), invoice(9,14*day-1),
+    invoice(10,0), invoice(10,7*day), invoice(11,7*day)
+  ]);
+  assert.deepEqual(await retentionAt(now), { eligible:3, returned:2 });
 });

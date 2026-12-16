@@ -93,3 +93,9 @@ QA after publication should use a disposable repository to verify failure and re
 Signed-in customers can open Share feedback and tap a choice without writing a review. The latest answer replaces any previous one for the account. The new collection stores account ID, choice and answer time. The summary excludes answers older than 30 days. Verify the 30-day expiry index after deployment as background deletion can lag.
 
 Under Team HQ choose Freelancer feedback and View answers. A suggested investigation appears for a unique leading obstacle with at least three answers, excluding Nothing right now. This is a heuristic for volunteers only. Existing written reviews remain separate. Roll back the customer form, summary and API together, preserving stored answers.
+
+## Second-week invoicing and checkout
+
+The next founder review measures accounts created 14 to 30 days ago with a saved invoice in their first seven days. A return requires a separate saved invoice from day seven inclusive to day fourteen exclusive. Missing retention data is shown separately from a zero count. Infrequent invoicing alone cannot establish churn.
+
+The first-week checkout figure covers accounts created 7 to 30 days ago. It counts checkout visitors with a recorded plan payment in the same week, regardless of order. This is not a checkout completion rate. Review payment records before drawing conclusions. Interview questions remain unsent. Roll back the automation, brief and dashboard changes together if needed.

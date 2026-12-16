@@ -40,6 +40,26 @@ function ReviewFigures({ automation, children }) {
   </>;
 }
 
+function RetentionReview({ metrics }) {
+  const { retention, weekCheckout, weekCheckoutUnpaid } = metrics;
+  const rate = (n,total) => n + ' of ' + total + ' (' + (100*n/total).toFixed(1) + '%)';
+  return <section className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
+    <h3 className="font-bold">Did freelancers invoice again?</h3>
+    {!retention ? <p>Second-week data unavailable. Check again after the next review.</p> :
+      retention.eligible ? <>
+        <p className="mt-2">{rate(retention.returned, retention.eligible)} invoiced in both weeks.</p>
+        <p className={subtle}>Among accounts created 14–30 days ago with a saved invoice in week one. Monthly billing can explain a quiet second week.</p>
+        {retention.returned < retention.eligible && <p className="mt-2">Question for an interview · When did you next need to invoice a client, and what did you use?</p>}
+      </> : <p>No qualifying accounts with two complete weeks yet.</p>}
+    <h3 className="mt-4 font-bold">First-week checkout and payment</h3>
+    {weekCheckout ? <>
+      <p className="mt-2">{rate(weekCheckout-weekCheckoutUnpaid,weekCheckout)} accounts that opened checkout also had a recorded plan payment that week.</p>
+      <p className={subtle}>Accounts created 7–30 days ago. These counts cannot confirm the order of events or why a payment is missing.</p>
+      {weekCheckoutUnpaid > 0 && <p className="mt-2">Verify payment records first. Interview question · What happened when you looked at the plan options?</p>}
+    </> : <p>No first-week checkout visits recorded for this group.</p>}
+  </section>;
+}
+
 function FirstWeek({ metrics }) {
   if (metrics.weekInvoice == null) return null;
   return <section className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
@@ -285,6 +305,7 @@ export default function TeamHQ() {
                     </div>)}
                 </dl>
                 <FirstWeek metrics={metrics} />
+                <RetentionReview metrics={metrics} />
                 {metrics.attempts != null && <div className="my-4 rounded-xl border border-slate-200 dark:border-zinc-700 p-4">
                   <h3 className="font-bold">Subscription activity</h3>
                   <p className="mt-2">{metrics.attempts} accounts started payment in 7 days.</p>

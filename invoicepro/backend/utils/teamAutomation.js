@@ -32,6 +32,29 @@ function weekAdvice(m) {
   return 'Compare these counts with the next signup group before changing pricing.';
 }
 
+// A separate query keeps a retention outage from suppressing billing totals.
+async function retentionAt(now) {
+  const [row] = await User.aggregate([
+    { $match: { role: { $ne: 'admin' }, isDemo: { $ne: true }, isBanned: { $ne: true },
+      createdAt: { $gte: new Date(+now - 30 * day), $lte: new Date(+now - 14 * day) } } },
+    { $project: { createdAt: 1 } },
+    { $lookup: {
+      from: Invoice.collection.name, localField: '_id', foreignField: 'user',
+      let: { signup: '$createdAt', middle: { $add: ['$createdAt', 7 * day] }, end: { $add: ['$createdAt', 14 * day] } },
+      pipeline: [
+        { $match: { documentType: 'invoice', $expr: { $and: [
+          { $gte: ['$createdAt', '$$signup'] }, { $lt: ['$createdAt', '$$end'] }
+        ] } } },
+        { $group: { _id: { $cond: [{ $lt: ['$createdAt', '$$middle'] }, 1, 2] } } }
+      ], as: 'weeks'
+    } },
+    { $match: { 'weeks._id': 1 } },
+    { $group: { _id: null, eligible: { $sum: 1 },
+      returned: { $sum: { $cond: [{ $in: [2, '$weeks._id'] }, 1, 0] } } } }
+  ]).option({ maxTimeMS: 5000 });
+  return { eligible: row?.eligible ?? 0, returned: row?.returned ?? 0 };
+}
+
 async function metricsAt(now) {
   const inWeek = field => ({ $and: [
     { $gte: [field, '$$signup'] }, { $lt: [field, { $add: ['$$signup', 7 * day] }] }
@@ -108,10 +131,14 @@ function plan(metrics, result, blocked, checks = []) {
   }
   const { accounts, joined, first, repeat, checkouts, expired } = metrics;
   if (accounts > first) add('activation','product','Review the first-invoice journey for accounts with no saved invoice. Identify one step to simplify.');
-  if (first > repeat) add('repeat','data','Investigate repeat invoicing using a cohort with seven full days of history.');
+  if (metrics.retention?.eligible > metrics.retention?.returned) {
+    add('repeat','data','Check the usual billing interval before treating a quiet second week as churn. Compare invoicing across two full weeks.');
+  } else if (!('retention' in metrics) && first > repeat) add('repeat','data','Investigate repeat invoicing using a cohort with seven full days of history.');
   if (expired) add('feedback','growth','Draft one feedback question for expired free accounts. Leave it unsent for founder review.');
   else if (!joined) add('acquisition','growth','Draft a freelancer acquisition experiment. Do not publish or spend money.');
-  if (checkouts) add('conversion','chief','Compare recent checkout interest with confirmed payments before changing prices.');
+  if (metrics.weekCheckoutUnpaid > 0) {
+    add('conversion','chief','Reconcile missing first-week payments with provider records and test checkout using test mode before changing pricing.');
+  } else if (checkouts) add('conversion','chief','Compare recent checkout interest with confirmed payments before changing prices.');
   return work;
 }
 
@@ -137,10 +164,11 @@ async function review(owner, Task, force = false, now = new Date()) {
   if (!lock) return;
   const guard = { _id: owner, lease };
   try {
-    const [metrics, runs, blocked] = await Promise.all([
+    const [metrics, runs, blocked, retention] = await Promise.all([
       metricsAt(now).catch(() => null), teamRuns().catch(() => []),
-      Task.exists({ owner, state: 'Blocked' })
+      Task.exists({ owner, state: 'Blocked' }), retentionAt(now).catch(() => null)
     ]);
+    if (metrics) metrics.retention = retention;
     const latest = runs[0];
     const result = !latest ? 'unavailable' : now - new Date(latest.date) > day * 1.25 ? 'stale' : latest.result;
     const work = plan(metrics, result, blocked, latest?.failedChecks);
@@ -180,4 +208,4 @@ function start(server) {
   server.once('close', () => clearInterval(timer));
   void tick();
 }
-module.exports = { metricsAt, weekAdvice, Status, start, review, plan, assign, cycleAt };
+module.exports = { retentionAt, metricsAt, weekAdvice, Status, start, review, plan, assign, cycleAt };

@@ -21,6 +21,7 @@
 | HQ-11 | Done | developer | Identify the serving backend revision and compare it to the latest live daily run. |
 | HQ-12 | Done | developer | Retry backend failures once and suggest fixes from known test files. |
 | HQ-13 | Done | developer | Collect optional one-tap feedback and show founder-only totals without default ratings. |
+| HQ-14 | Done | developer | Measure second-week invoicing and first-week checkout overlap, with targeted follow-up tasks. |
 
 ## Progress
 
@@ -53,3 +54,5 @@
 2026-12-16 HQ-12 - Verified retry messages and a controlled failing test report locally. Hosted verification pending.
 
 2026-12-16 HQ-13 - Tested optional feedback, account-specific updates, grouped counts and explicit ratings locally.
+
+2026-12-16 HQ-14 - Local database, task, frontend build and isolated Chrome checks passed. Publication pending.

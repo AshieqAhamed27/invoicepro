@@ -6,7 +6,7 @@ const suggestions = {
   blocked: 'Chief of Staff — Identify a dependency for each blocked task and name the next decision.',
   metrics: 'Data — Check reporting availability before drawing conclusions.',
   activation: 'Product — Observe a freelancer creating a first invoice without help. Record the first point of confusion.',
-  repeat: 'Data — Compare repeat invoicing among accounts with at least seven days of history.',
+  repeat: 'Data — Compare invoicing across two full weeks and check whether monthly billing explains gaps.',
   feedback: 'Growth draft — What happened the last time you tried to invoice a client with ClientFlow?',
   acquisition: 'Growth draft — Need to send a freelance invoice? Try creating a sample and previewing it before sharing.',
   conversion: 'Chief of Staff — Compare checkout attempts with captured payments before proposing a pricing change.'
