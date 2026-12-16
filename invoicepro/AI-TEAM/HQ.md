@@ -39,3 +39,11 @@ Release checks — confirm MongoDB created the sparse unique dedupeKey index on 
 ## Failed daily checks
 
 For the latest failed main run, Reports shows local reproduction guidance for recognized steps. Daily review names those steps in the developer task and assigns QA a retest. If step details are unavailable, open the run directly. Instructions are fixed locally. No logs are imported and no code is executed by Team HQ.
+
+## Owner-approved lockfile repair
+
+After publication, open the failed daily report in GitHub. Only for a confirmed npm ci lockfile mismatch, copy the numeric run ID from the URL. In Actions > Prepare a tested lockfile repair > Run workflow, choose main, enter that ID and select backend or frontend. Running it approves one attempt and uses GitHub runner time. Team HQ brief approval remains separate.
+
+Only the personal repository owner can start this on the latest failed daily revision. Other errors, an unchanged root entry or a failed retest stop artifact publication. Download the patch within seven days. Review dependency changes and compare the revision with main before considering a separate release. No automatic commit, merge or deployment. Disable the workflow in Actions to stop future runs.
+
+QA handoff after publication: verify owner dispatch and artifact contents on a disposable repository with a deliberately stale lockfile. Never break main to test it.

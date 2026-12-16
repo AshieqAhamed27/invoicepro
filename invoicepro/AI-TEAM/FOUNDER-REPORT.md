@@ -35,3 +35,7 @@ Prioritize a correct first invoice. See [the pilot and unsent invitations](FREEL
 ## 2026-12-15 · HQ-04 ready locally
 
 Release 5463217 passed GitHub run 49607477638. The next update adds repair guidance for failed checks. All 24 backend tests and the frontend build passed locally. Simulated failures confirmed developer assignment, QA retesting and fallback when GitHub cannot return details. Publication remains pending.
+
+## 2026-12-16 HQ-05 local self-review
+
+Owner approval gates a single lockfile repair attempt in GitHub Actions. The workflow requires both project checks before offering a patch. All 26 backend tests passed. A packaged offline fixture reproduced the mismatch and installed after repair. The first directory fixture hit a Windows symlink restriction. GitHub execution and artifact delivery remain unverified. No publication or production changes.

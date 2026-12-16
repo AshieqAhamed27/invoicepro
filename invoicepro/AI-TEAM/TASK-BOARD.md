@@ -13,7 +13,11 @@
 | HQ-03 | Done | developer | Measure checkout and captured subscription payments, create daily role briefs and controlled draft reviews. |
 | HQ-04 | Done | developer | Identify failed daily checks and prepare local repair instructions. |
 
+| HQ-05 | Done | developer | Require owner approval and matching failed checks before preparing a tested dependency lockfile patch. |
+
 ## Progress
+
+2026-12-16 HQ-05 · Selected a read-only GitHub workflow with downloadable patches and no release access.
 
 2026-12-15 CF-01 · Completed event audit. See EVIDENCE.md. CF-05 unblocked. CF-06 requires approved aggregate counts.
 
@@ -22,3 +26,5 @@
 2026-12-15 HQ-02 · Implemented automatic assignment and aggregate dashboard locally. Deployment pending.
 
 2026-12-15 CF-02 to CF-06 and HQ-03 · Local checks, instrumentation, study plan, unsent drafts and first-invoice experiment prepared. HQ-02 automatic tasks seen in founder dashboard. No live changes made.
+
+2026-12-16 HQ-05 - Local implementation complete. 26 tests passed and offline mismatch repaired. GitHub execution pending publication.
