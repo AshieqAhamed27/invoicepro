@@ -6,7 +6,7 @@ const Invoice = require('../models/Invoice');
 const Event = require('../models/ProductAnalyticsEvent');
 const { isAdminEmail } = require('../middleware/auth');
 const { Receipt } = require('./teamReceipts');
-const { draftBrief } = require('./teamBrief');
+const { draftBrief, briefBudget } = require('./teamBrief');
 const teamRuns = require('./teamRuns');
 
 const day = 86400000;
@@ -14,6 +14,7 @@ const Status = mongoose.model('FounderAutomation', new mongoose.Schema({
   _id: mongoose.Schema.Types.ObjectId,
   paused: { type: Boolean, default: false },
   cycle: String, checkedAt: Date, metrics: Object, result: String,
+  aiMonth: String, aiAttempts: Number, briefBudget: Object,
   weekly: Object, alerts: [String],
   lastRuns: Array, runsAt: Date,
   brief: String, briefSource: String, decision: String, briefId: String, aiCycle: String,
@@ -178,16 +179,22 @@ async function review(owner, Task, force = false, now = new Date()) {
     if (await Status.exists({ ...guard, paused: false })) {
       await assign(Task, owner, cycle, work);
       const summary = { weekly, alerts: founderAlerts(metrics, result, blocked, weekly, latest), metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null };
+      const budget = briefBudget(cycle, lock);
+      summary.briefBudget = budget;
       if (runs.length) Object.assign(summary, { lastRuns: runs, runsAt: now });
       if (lock.cycle !== cycle || !lock.brief || (lock.decision === 'pending' && lock.briefSource === 'Rules' && lock.result !== result)) {
         const draft = await draftBrief(work, result, async () => {
+          if (budget.used >= budget.limit) return false;
+          // The review lease serializes owners. Reserve before fetch, including failed attempts.
           const claimed = await Status.updateOne({ ...guard, paused: false, aiCycle: { $ne: cycle } },
-            { $set: { aiCycle: cycle } });
-          return claimed.modifiedCount === 1;
+            { $set: { aiCycle: cycle, aiMonth: budget.month, aiAttempts: budget.used + 1 } });
+          if (claimed.modifiedCount !== 1) return false;
+          budget.used++;
+          return true;
         });
         Object.assign(summary, draft, { decision: 'pending', briefId: crypto.randomUUID() });
       }
-      await Status.updateOne(guard, { $set: summary });
+      await Status.updateOne({ ...guard, paused: false }, { $set: summary });
     }
   } catch (err) {
     await Status.updateOne(guard, { $set: { failedAt: now } });

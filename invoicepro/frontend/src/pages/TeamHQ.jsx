@@ -16,6 +16,17 @@ const repairLabels = {
   skipped: 'Skipped', cancelled: 'Cancelled', timed_out: 'Timed out'
 };
 
+function BriefUsage({ budget }) {
+  if (!budget) return null;
+  return <div className={subtle + ' mt-3 break-words'}>
+    <strong>AI brief requests · {budget.month}</strong>
+    <p>{budget.limit === 0 ? 'AI drafting off. Local rules are available.' :
+      budget.used >= budget.limit ? 'Monthly request limit reached. Local rules will continue.' :
+      'At most one request per daily review cycle.'}</p>
+    <p>{budget.used} reserved · Monthly limit {budget.limit} for this account. Failed attempts count. This is a request count, not a bill.</p>
+  </div>;
+}
+
 function FounderUpdate({ automation }) {
   if (!automation?.checkedAt) return null;
   const { alerts = [], weekly } = automation;
@@ -355,6 +366,7 @@ export default function TeamHQ() {
         </section>
         {automation?.brief && <section className={panel + ' mt-5'}>
           <h2 className="text-xl font-bold">Daily founder brief</h2>
+          <BriefUsage budget={automation.briefBudget} />
           <p className={subtle}>{automation.cycle} · {automation.briefSource} · {automation.decision}</p>
           <p className="my-4 whitespace-pre-wrap break-words">{automation.brief}</p>
           {automation.decision === 'pending' && <div className="flex flex-wrap gap-3 mb-3">

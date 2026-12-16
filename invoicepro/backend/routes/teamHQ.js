@@ -25,7 +25,7 @@ const { review, Status } = require('../utils/teamAutomation');
 const router = express.Router();
 router.use(protect, (req, res, next) => {
   res.set('Cache-Control', 'private, no-store');
-  if (req.user.role !== 'admin' || !isAdminEmail(req.user.email)) {
+  if (req.user.isDemo || req.user.isBanned || req.user.role !== 'admin' || !isAdminEmail(req.user.email)) {
     return res.status(403).json({ message: 'Founder access required.' });
   }
   next();

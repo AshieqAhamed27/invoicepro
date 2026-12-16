@@ -78,3 +78,59 @@ test('first-week milestones and rolling totals use distinct accounts and correct
   ]);
   assert.deepEqual(await retentionAt(now), { eligible:3, returned:2 });
 });
+
+test('team review uses isolated owner records, respects pause and reserves failed AI attempts once', {
+  skip: port === undefined && 'Requires a disposable local MongoDB port'
+}, async t => {
+  assert.match(port, /^[1-9][0-9]{0,4}$/);
+  const name = 'hq_fixture_' + randomUUID().replaceAll('-', '');
+  await mongoose.connect('mongodb://127.0.0.1:' + port + '/' + name, {
+    directConnection:true, autoIndex:false, autoCreate:false, serverSelectionTimeoutMS:15000
+  });
+  t.after(async()=>{
+    try {
+      assert.equal(mongoose.connection.name,name);
+      await mongoose.connection.dropDatabase();
+    } finally { await mongoose.disconnect(); }
+  });
+  const { review, Status } = require('../utils/teamAutomation');
+  require('../routes/teamHQ');
+  const Task = mongoose.model('FounderTask');
+  const owner = new mongoose.Types.ObjectId();
+  const other = new mongoose.Types.ObjectId();
+  await Status.create([{_id:owner},{_id:other,paused:true}]);
+  const config = {HQ_AI_ENABLED:'true',HQ_OPENAI_KEY:'mock',HQ_AI_MODEL:'mock',HQ_AI_MONTHLY_LIMIT:'1'};
+  for (const [key,value] of Object.entries(config)) {
+    const old = process.env[key];
+    t.after(()=>{ if(old===undefined) delete process.env[key]; else process.env[key]=old; });
+    process.env[key]=value;
+  }
+  const calls = [];
+  t.mock.method(global,'fetch', async (url,options)=>{
+    if (url.startsWith('https://api.github.com/')) return {ok:true,json:async()=>({workflow_runs:[]})};
+    calls.push(JSON.parse(options.body));
+    return {ok:false};
+  });
+  const first = new Date('2026-12-16T06:00:00Z');
+  await review(other,Task,true,first);
+  assert.equal(calls.length,0);
+  await Promise.all([review(owner,Task,true,first),review(owner,Task,true,first)]);
+  await review(owner,Task,true,first);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].max_completion_tokens,600);
+  assert.equal(await Task.countDocuments({owner:other}),0);
+  assert.equal(await Task.countDocuments({owner,rule:'checks'}),1);
+  assert.equal((await Status.findById(owner)).briefSource,'Rules (AI unavailable)');
+  await review(owner,Task,true,new Date('2026-12-17T06:00:00Z'));
+  const snapshot = await Status.findById(owner);
+  assert.deepEqual(snapshot.briefBudget,{month:'2026-12',limit:1,used:1});
+  assert.equal(snapshot.briefSource,'Rules');
+  assert.equal(calls.length,1);
+  await review(owner,Task,true,new Date('2027-01-01T06:00:00Z'));
+  assert.equal(calls.length,2);
+  assert.equal((await Status.findById(owner)).aiAttempts,1);
+  process.env.HQ_AI_MONTHLY_LIMIT='bad';
+  await review(owner,Task,true,new Date('2027-02-01T06:00:00Z'));
+  assert.equal(calls.length,2);
+  assert.equal((await Status.findById(owner)).briefBudget.limit,0);
+});

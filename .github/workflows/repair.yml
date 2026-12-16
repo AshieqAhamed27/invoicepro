@@ -22,6 +22,11 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017/tcp
     env:
       CI: 'true'
       PUPPETEER_SKIP_DOWNLOAD: 'true'
@@ -68,6 +73,8 @@ jobs:
           git diff -- "invoicepro/$TARGET/package-lock.json" > "$RUNNER_TEMP/repair.patch"
           git apply --reverse --check "$RUNNER_TEMP/repair.patch"
       - name: Backend regression suite
+        env:
+          HQ_TEST_MONGO_PORT: ${{ job.services.mongo.ports[27017] }}
         working-directory: invoicepro/backend
         run: |
           npm ci --no-audit --no-fund

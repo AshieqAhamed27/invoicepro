@@ -12,6 +12,17 @@ const suggestions = {
   conversion: 'Chief of Staff — Compare checkout attempts with captured payments before proposing a pricing change.'
 };
 
+function briefBudget(cycle, saved) {
+  const month = cycle.slice(0,7);
+  const raw = process.env.HQ_AI_MONTHLY_LIMIT ?? '31';
+  const limit = /^(0|[1-9]|[12][0-9]|3[01])$/.test(raw) ? Number(raw) : 0;
+  const enabled = Boolean(limit && process.env.HQ_AI_ENABLED === 'true' &&
+    process.env.HQ_OPENAI_KEY?.trim() && process.env.HQ_AI_MODEL?.trim());
+  const used = saved.aiMonth === month ? saved.aiAttempts || 0 :
+    (saved.aiCycle?.startsWith(month + '-') ? 1 : 0);
+  return { month, limit:enabled ? limit : 0, used };
+}
+
 async function draftBrief(work, result, claim) {
   const prompts = work.map(item => suggestions[item.rule]).filter(Boolean);
   const fallback = { brief: prompts.join('\n\n') || 'No rules triggered. Review the daily checks before release.', briefSource:'Rules' };
@@ -32,4 +43,4 @@ async function draftBrief(work, result, claim) {
     return { brief:text.slice(0,4000), briefSource:'AI draft' };
   } catch { return { ...fallback, briefSource:'Rules (AI unavailable)' }; }
 }
-module.exports = { draftBrief };
+module.exports = { draftBrief, briefBudget };

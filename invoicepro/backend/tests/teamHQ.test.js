@@ -17,7 +17,7 @@ test('HQ requires authentication and approved administrator identity', async () 
   const res = { set() {}, status(n) { this.code = n; return this; }, json() {} };
   await auth.handle({ headers: {} }, res, () => assert.fail('anonymous access'));
   assert.equal(res.code, 401);
-  for (const current of [{ ...user, role: 'user' }, { ...user, email: 'other@example.test' }]) {
+  for (const current of [{ ...user, isDemo:true }, { ...user, isBanned:true }, { ...user, role: 'user' }, { ...user, email: 'other@example.test' }]) {
     gate.handle({ user: current }, res, () => assert.fail('unapproved access'));
     assert.equal(res.code, 403);
   }
