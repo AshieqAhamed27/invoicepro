@@ -8,7 +8,9 @@ function authorize({owner, actor, triggeringActor, ref, attempt, target, sha, id
       attempt !== '1' || !steps.has(target) || !/^[1-9][0-9]*$/.test(id) ||
       !run || String(run.id) !== id || run.head_sha !== sha || run.head_branch !== 'main' ||
       run.conclusion !== 'failure' || !jobs.some(job => job.name === 'check' &&
-        job.steps?.some(step => step.name === steps.get(target) && step.conclusion === 'failure'))) {
+        job.steps?.some(step => step.name === steps.get(target) && step.conclusion === 'failure') &&
+        job.steps.some(step => step.name === (target === 'backend' ? 'Backend' : 'Frontend') +
+          ' lockfile mismatch' && step.conclusion === 'success'))) {
     throw new Error('Use a fresh owner-approved run on main for the latest failed daily check and matching component.');
   }
 }

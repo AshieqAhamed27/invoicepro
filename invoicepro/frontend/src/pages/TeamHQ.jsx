@@ -42,6 +42,12 @@ function Reports({ automation }) {
         </div>
         <span className={subtle}>View report · {run.sha} ↗</span>
       </a>
+      {!failed && run === history[0] && run.repairTargets?.length > 0 && <div className="mb-4 rounded-xl bg-indigo-50 p-4 text-sm dark:bg-indigo-950">
+        <strong>Dependency files are out of sync</strong>
+        <p className="my-2 break-words">Run ID <code className="select-all">{run.id}</code> · Component {run.repairTargets.join(' or ')}</p>
+        <p>On GitHub, choose Run workflow on main. Enter this ID and select one affected component. Only the owner can request a tested patch. It won’t publish changes.</p>
+        <a className={accent + ' inline-block mt-3 underline'} href={actions + '/workflows/repair.yml'} target="_blank" rel="noreferrer">Review repair on GitHub ↗</a>
+      </div>}
       {run.failedChecks && <div className="pb-4 text-sm space-y-2">
         {run.failedChecks.length ? <>
           <strong>Repair checklist</strong>

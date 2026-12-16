@@ -12,8 +12,8 @@
 | HQ-02 | Done | developer | Automate daily assignments from aggregate signals and QA results, preserve manual tasks and test pause and retries. |
 | HQ-03 | Done | developer | Measure checkout and captured subscription payments, create daily role briefs and controlled draft reviews. |
 | HQ-04 | Done | developer | Identify failed daily checks and prepare local repair instructions. |
-
 | HQ-05 | Done | developer | Require owner approval and matching failed checks before preparing a tested dependency lockfile patch. |
+| HQ-06 | Done | developer | Identify lockfile failures and link eligible reports to owner review. |
 
 ## Progress
 
@@ -28,3 +28,5 @@
 2026-12-15 CF-02 to CF-06 and HQ-03 · Local checks, instrumentation, study plan, unsent drafts and first-invoice experiment prepared. HQ-02 automatic tasks seen in founder dashboard. No live changes made.
 
 2026-12-16 HQ-05 - Local implementation complete. 26 tests passed and offline mismatch repaired. GitHub execution pending publication.
+
+2026-12-16 HQ-06 - Added mismatch detection and review links. Local tests passed. Hosted verification pending.

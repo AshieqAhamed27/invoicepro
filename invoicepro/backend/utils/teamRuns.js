@@ -25,7 +25,19 @@ module.exports = async function teamRuns() {
     const jobs = await fetch('https://api.github.com/repos/AshieqAhamed27/invoicepro/actions/runs/' + latest.id + '/jobs',
       { headers, redirect: 'error', signal: AbortSignal.timeout(4000) });
     if (!jobs.ok) return runs;
-    const steps = (await jobs.json()).jobs.flatMap(job => job.steps || []);
+    const details = (await jobs.json()).jobs;
+    const steps = details.flatMap(job => job.steps || []);
+    const job = details.find(item => item.name === 'check');
+    if (latest.result === 'failure' && job?.steps) {
+      const targets = [];
+      for (const [label, name] of [['Backend', 'Backend regression suite'], ['Frontend', 'Frontend production build']]) {
+        if (job.steps.some(step => step.name === name && step.conclusion === 'failure') &&
+            job.steps.some(step => step.name === label + ' lockfile mismatch' && step.conclusion === 'success')) {
+          targets.push(label.toLowerCase());
+        }
+      }
+      if (targets.length) latest.repairTargets = targets;
+    }
     latest.failedChecks = [...checks].filter(([name]) =>
       steps.some(step => step.name === name && failed(step.conclusion))
     ).map(([name, instruction]) => ({ name, instruction }));

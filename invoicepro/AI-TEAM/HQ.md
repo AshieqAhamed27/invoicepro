@@ -47,3 +47,9 @@ After publication, open the failed daily report in GitHub. Only for a confirmed 
 Only the personal repository owner can start this on the latest failed daily revision. Other errors, an unchanged root entry or a failed retest stop artifact publication. Download the patch within seven days. Review dependency changes and compare the revision with main before considering a separate release. No automatic commit, merge or deployment. Disable the workflow in Actions to stop future runs.
 
 QA handoff after publication: verify owner dispatch and artifact contents on a disposable repository with a deliberately stale lockfile. Never break main to test it.
+
+## Dependency mismatch detection
+
+New daily checks mark npm sync errors separately. Team HQ shows the affected component and run ID for the latest live failed report with a matching marker. Cached reports and older unmarked failures cannot offer repair. The owner must still approve on GitHub, which checks the revision and reproduces the failure. If main changed, run fresh daily checks first.
+
+QA after publication: verify an isolated mismatch in a disposable repository and inspect the link on mobile and desktop. Roll back the HQ-06 workflow, helper, dashboard and report changes together if necessary.

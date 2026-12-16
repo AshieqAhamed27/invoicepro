@@ -78,3 +78,17 @@ test('failed checks expose only known repair instructions and survive a jobs out
   assert.equal(fallback.result,'failure');
   assert.deepEqual(fallback.failedChecks,[]);
 });
+
+test('only a matching failed check and confirmed mismatch offer a repair', async t => {
+  const steps = [{name:'Frontend production build',conclusion:'failure'},
+    {name:'Backend lockfile mismatch',conclusion:'success'}];
+  t.mock.method(global,'fetch',async url => ({ok:true,json:async()=>url.endsWith('/jobs')
+    ? {jobs:[{name:'check',steps}]}
+    : {workflow_runs:[{id:42,head_sha:'abcdef01',conclusion:'failure'}]}}));
+  const report = async () => (await run('get','/reports')).data[0];
+  assert.equal((await report()).repairTargets,undefined);
+  steps.push({name:'Frontend lockfile mismatch',conclusion:'success'});
+  assert.deepEqual((await report()).repairTargets,['frontend']);
+  steps[2].conclusion='skipped';
+  assert.equal((await report()).repairTargets,undefined);
+});

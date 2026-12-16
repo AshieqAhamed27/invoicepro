@@ -30,15 +30,21 @@ jobs:
         id: tests
         working-directory: invoicepro/backend
         run: |
-          npm ci --no-audit --no-fund
+          bash ../../.github/install-check.sh
           node --test tests/*.test.js
+      - name: Backend lockfile mismatch
+        if: ${{ failure() && steps.tests.outputs.mismatch == 'true' }}
+        run: echo "Review the backend dependency lockfile in Team HQ." >> "$GITHUB_STEP_SUMMARY"
       - name: Frontend production build
         id: build
         if: ${{ !cancelled() }}
         working-directory: invoicepro/frontend
         run: |
-          npm ci --no-audit --no-fund
+          bash ../../.github/install-check.sh
           npm run build
+      - name: Frontend lockfile mismatch
+        if: ${{ failure() && steps.build.outputs.mismatch == 'true' }}
+        run: echo "Review the frontend dependency lockfile in Team HQ." >> "$GITHUB_STEP_SUMMARY"
       - name: Founder report
         if: always()
         env:
