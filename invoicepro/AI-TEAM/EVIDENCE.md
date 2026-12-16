@@ -29,3 +29,7 @@ Source review plus local route test with storage stub. No actual customer record
 - Admin access classification includes expired paid and expired free access. Do not use expired accounts as a count of people who never paid.
 
 For the next report use one signup cohort with a complete observation window. Request aggregate unique accounts registered, first invoice within 24 hours, second within seven days, checkout opened, attempted and verified paid by day 37. Compare paid users against all eligible signups. Report each milestone separately because steps may happen out of order. No counts supplied.
+
+## HQ-09 - Team HQ undercounted first-week activity and gross captures
+
+On publication abf02e6, run teamMetrics.test.js against disposable MongoDB 8.0.12. The day-one invoice count was zero instead of one. After fixing document and signup scope, INR was zero instead of 600 minor units. Correcting receipt scope also restored gross totals. All fixture checks passed locally, including USD. No live data examined.

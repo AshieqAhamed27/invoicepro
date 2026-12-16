@@ -34,13 +34,13 @@ function weekAdvice(m) {
 
 async function metricsAt(now) {
   const inWeek = field => ({ $and: [
-    { $gte: [field, '$signup'] }, { $lt: [field, { $add: ['$signup', 7 * day] }] }
+    { $gte: [field, '$$signup'] }, { $lt: [field, { $add: ['$$signup', 7 * day] }] }
   ] });
   const count = condition => ({ $sum: { $cond: [{ $and: ['$cohort', condition] }, 1, 0] } });
   const invoiceBy = (days, n) => ({ $gte: [{ $size: { $filter: {
     input: '$docs', as: 'doc', cond: { $and: [
-      { $gte: ['$doc.createdAt', '$createdAt'] },
-      { $lt: ['$doc.createdAt', { $add: ['$createdAt', days * day] }] }
+      { $gte: ['$$doc.createdAt', '$createdAt'] },
+      { $lt: ['$$doc.createdAt', { $add: ['$createdAt', days * day] }] }
     ] }
   } } }, n] });
   const opened = { $in: ['checkout_opened', '$checkout.week'] };
@@ -79,7 +79,7 @@ async function metricsAt(now) {
       converted: { $sum: { $cond: [{ $and: ['$cohort','$paying'] }, 1, 0] } },
       payers: { $sum: { $cond: ['$paying', 1, 0] } },
       ...Object.fromEntries(['INR','USD'].map(code => [code, { $sum: {
-        $sum: { $map: { input: '$receipts', as: 'r', in: { $cond: [{ $eq: ['$r._id',code] }, '$r.amount', 0] } } }
+        $sum: { $map: { input: '$receipts', as: 'r', in: { $cond: [{ $eq: ['$$r._id',code] }, '$$r.amount', 0] } } }
       } }])) ,
       expired: { $sum: { $cond: [{ $and: [
         { $in: ['$plan', ['free','trial','early_access']] },
@@ -180,4 +180,4 @@ function start(server) {
   server.once('close', () => clearInterval(timer));
   void tick();
 }
-module.exports = { weekAdvice, Status, start, review, plan, assign, cycleAt };
+module.exports = { metricsAt, weekAdvice, Status, start, review, plan, assign, cycleAt };

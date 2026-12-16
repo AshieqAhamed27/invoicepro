@@ -51,3 +51,7 @@ Added on-demand repair history. All 28 backend tests and frontend build passed. 
 ## 2026-12-16 HQ-08 local self-review
 
 The first-week panel compares signup milestones and suggests one investigation. All 29 backend tests and the frontend build passed. Isolated Chrome checks used fictional data for empty and populated states and both themes at 360 and 1440 pixels. MongoDB calculations still require staging verification. No customer data accessed.
+
+## 2026-12-16 HQ-09 local self-review
+
+The isolated database test found incorrect first-week and gross payment reporting. Local fixes passed all 30 tests with none skipped. The daily workflow now includes a temporary database in the proposed update. After publishing, verify the GitHub run and refresh Team HQ before using these figures. This test did not process payments.

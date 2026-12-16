@@ -16,6 +16,7 @@
 | HQ-06 | Done | developer | Identify lockfile failures and link eligible reports to owner review. |
 | HQ-07 | Done | developer | Show owner-requested repair outcomes separately from daily checks. |
 | HQ-08 | Done | developer | Compare first-week milestones for the same signup group and recommend one investigation. |
+| HQ-09 | Done | qa | Verify signup milestones and rolling totals against disposable MongoDB fixtures. |
 
 ## Progress
 
@@ -36,3 +37,7 @@
 2026-12-16 HQ-07 - Added founder-only repair history. Local API, build and isolated Chrome checks passed. Hosted verification pending.
 
 2026-12-16 HQ-08 - First-week view and recommendations implemented locally. Database validation pending in staging.
+
+2026-12-16 HQ-09 - Added isolated database test and daily check configuration. Local execution pending archive verification.
+
+2026-12-16 HQ-09 - Corrected scoped date and receipt references. All 30 tests passed against isolated MongoDB 8.0.12. Publish and refresh the review next.

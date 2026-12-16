@@ -65,3 +65,9 @@ After publication compare a report with GitHub Actions under the founder account
 The next successful founder review populates this panel. Accounts created 7 to 30 days before review have a complete first week. Each milestone is independent. Times start at signup and exclude the exact 24-hour or seven-day endpoint. Invoice counts use surviving saved documents. Checkout counts signed-in events. Payments use the recorded payment creation time on captured receipts. Missing tracking can undercount results. Recommendations are rules, not evidence of customer intent.
 
 Before release verify in a test database with fictional accounts at 7 and 30 days, duplicate checkout events, a payment without checkout, and invoices on both sides of each cutoff. Confirm existing seven-day metrics and 30-day gross totals remain unchanged. Roll back the Team HQ page and automation module together if needed. No migration required.
+
+## Database regression check
+
+The daily backend step uses a temporary MongoDB 8 service. The integration test connects only to 127.0.0.1 on HQ_TEST_MONGO_PORT and uses its own randomly named database. It never reads the application database URL. Without the port the local suite skips this test. For local QA provide the port of a disposable MongoDB 8 server and run node --test tests/teamMetrics.test.js from invoicepro/backend.
+
+Coverage includes an empty database, signup boundaries, first and repeat invoices, checkout duplicates, payment timing and currency totals. The records are fictional. This cannot verify real payment delivery or historic coverage. To roll back remove the daily service and test environment variable, test file and metricsAt export together.
