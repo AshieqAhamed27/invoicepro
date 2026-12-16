@@ -9,6 +9,48 @@ const subtle = 'text-sm text-slate-600 dark:text-zinc-300';
 const field = 'min-w-0 w-full rounded-xl border border-slate-300 px-3 py-3 dark:bg-zinc-950 dark:border-zinc-600';
 const accent = 'text-indigo-700 dark:text-indigo-200 font-semibold';
 
+const repairLabels = {
+  queued: 'Queued', waiting: 'Waiting', pending: 'Pending', in_progress: 'Running',
+  failure: 'Failed · open the log', success: 'Passed · review the patch on GitHub',
+  skipped: 'Skipped', cancelled: 'Cancelled', timed_out: 'Timed out'
+};
+
+function RepairHistory() {
+  const [runs, setRuns] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function refresh() {
+    setLoading(true);
+    setFailed(false);
+    setRuns(null);
+    try {
+      const { data } = await api.get('/team-hq/repairs');
+      if (!Array.isArray(data)) throw new Error();
+      setRuns(data);
+    } catch { setFailed(true); }
+    finally { setLoading(false); }
+  }
+  return <section className={panel}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 className="text-xl font-bold">Repair history</h2>
+      <button type="button" disabled={loading} onClick={refresh} className={accent}>
+        {loading ? 'Checking…' : failed ? 'Retry' : runs ? 'Refresh' : 'Check status'}
+      </button>
+    </div>
+    <p className={subtle + ' mt-2'}>Last five requests on main. A passed repair still needs review. GitHub keeps patches for up to seven days.</p>
+    <div aria-live="polite">
+      {failed && <p className="mt-3">Unable to load repairs. <a className={accent} href={actions + '/workflows/repair.yml'} target="_blank" rel="noreferrer">Open GitHub ↗</a></p>}
+      {runs?.length === 0 && <p className="mt-3">No repair requests yet.</p>}
+      {runs?.map(run => <a key={run.id} className="mt-3 block border-t border-slate-200 pt-3 dark:border-zinc-700 hover:underline"
+          href={actions + '/runs/' + run.id} target="_blank" rel="noreferrer">
+        <span className={subtle}>{new Date(run.date).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST · {run.sha}</span>
+        <strong className="block capitalize">{run.component || 'Dependency'} repair</strong>
+        <span className={accent}>{Object.hasOwn(repairLabels, run.result) ? repairLabels[run.result] : 'Check on GitHub'} ↗</span>
+      </a>)}
+    </div>
+  </section>;
+}
+
 function Reports({ automation }) {
   const [runs, setRuns] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -249,6 +291,7 @@ export default function TeamHQ() {
           </section>
           <div className="grid gap-5">
             <Reports automation={automation} />
+            <RepairHistory />
             <section className={panel}>
               <h2 className="font-bold text-xl">Team roles</h2>
               {roles.map(([id,[name,focus]]) => <div className="mt-4" key={id}>

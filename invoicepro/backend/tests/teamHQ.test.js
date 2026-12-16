@@ -92,3 +92,23 @@ test('only a matching failed check and confirmed mismatch offer a repair', async
   steps[2].conclusion='skipped';
   assert.equal((await report()).repairTargets,undefined);
 });
+
+test('repair history limits metadata to manual main runs and handles outage and retry', async t => {
+  const record = {id:42, created_at:'2026-12-16',head_sha:'a'.repeat(40),head_branch:'main',
+    event:'workflow_dispatch',display_title:'Repair backend lockfile',conclusion:'success',actor:'private'};
+  const stub = t.mock.method(global,'fetch', async () => ({ok:false}));
+  assert.equal((await run('get','/repairs')).code,503);
+  stub.mock.mockImplementation(async url => {
+    assert.match(url,/workflows\/repair\.yml\/runs/);
+    return {ok:true,json:async()=>({workflow_runs:[record,{...record,head_branch:'dev'},
+      {...record,event:'push'}, {...record,id:'bad'}, {...record,id:43,display_title:'private',
+        conclusion:null,status:'in_progress'}]})};
+  });
+  const base = {date:'2026-12-16',sha:'aaaaaaa'};
+  assert.deepEqual((await run('get','/repairs')).data, [
+    {...base,id:42,component:'backend',result:'success'},
+    {...base,id:43,component:null,result:'in_progress'}
+  ]);
+  stub.mock.mockImplementation(async()=>({ok:true,json:async()=>({workflow_runs:[]})}));
+  assert.deepEqual((await run('get','/repairs')).data,[]);
+});

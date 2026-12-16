@@ -43,3 +43,7 @@ Owner approval gates a single lockfile repair attempt in GitHub Actions. The wor
 ## 2026-12-16 HQ-06 local self-review
 
 Team HQ now identifies dependency mismatches and directs the owner to GitHub for approval. All 27 backend tests, frontend build and simulated success, network error and mismatch checks passed. Hosted workflow execution and browser layout remain unverified. No deployment or repair triggered.
+
+## 2026-12-16 HQ-07 local self-review
+
+Added on-demand repair history. All 28 backend tests and frontend build passed. Isolated Chrome checks with fixtures covered retry, empty and result states and checked width at 360 and 1440 pixels in both themes. Live integration remains unverified. No workflow triggered.

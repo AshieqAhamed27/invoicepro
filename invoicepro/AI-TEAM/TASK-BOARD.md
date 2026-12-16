@@ -14,6 +14,7 @@
 | HQ-04 | Done | developer | Identify failed daily checks and prepare local repair instructions. |
 | HQ-05 | Done | developer | Require owner approval and matching failed checks before preparing a tested dependency lockfile patch. |
 | HQ-06 | Done | developer | Identify lockfile failures and link eligible reports to owner review. |
+| HQ-07 | Done | developer | Show owner-requested repair outcomes separately from daily checks. |
 
 ## Progress
 
@@ -30,3 +31,5 @@
 2026-12-16 HQ-05 - Local implementation complete. 26 tests passed and offline mismatch repaired. GitHub execution pending publication.
 
 2026-12-16 HQ-06 - Added mismatch detection and review links. Local tests passed. Hosted verification pending.
+
+2026-12-16 HQ-07 - Added founder-only repair history. Local API, build and isolated Chrome checks passed. Hosted verification pending.

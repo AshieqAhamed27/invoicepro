@@ -8,9 +8,14 @@ const checks = new Map([
 ]);
 const failed = result => ['failure', 'timed_out', 'startup_failure'].includes(result);
 
-module.exports = async function teamRuns() {
+function githubHeaders() {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'ClientFlow-HQ' };
   if (process.env.HQ_GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.HQ_GITHUB_TOKEN;
+  return headers;
+}
+
+module.exports = async function teamRuns() {
+  const headers = githubHeaders();
   const response = await fetch('https://api.github.com/repos/AshieqAhamed27/invoicepro/actions/workflows/daily-health.yml/runs?branch=main&per_page=7',
     { headers, redirect: 'error', signal: AbortSignal.timeout(6000) });
   if (!response.ok) throw new Error('GitHub unavailable');
@@ -45,4 +50,19 @@ module.exports = async function teamRuns() {
     // Keep the run status even when GitHub cannot provide step details.
   }
   return runs;
+};
+
+module.exports.repairs = async function repairs() {
+  const response = await fetch('https://api.github.com/repos/AshieqAhamed27/invoicepro/actions/workflows/repair.yml/runs?branch=main&event=workflow_dispatch&per_page=5',
+    { headers: githubHeaders(), redirect: 'error', signal: AbortSignal.timeout(6000) });
+  if (!response.ok) throw new Error('GitHub unavailable');
+  const { workflow_runs } = await response.json();
+  return workflow_runs.filter(run => Number.isSafeInteger(run.id) && run.id > 0 &&
+    run.head_branch === 'main' && run.event === 'workflow_dispatch' &&
+    /^[a-f0-9]{40}$/.test(run.head_sha) && Number.isFinite(Date.parse(run.created_at))
+  ).map(run => ({
+    id: run.id, date: run.created_at, sha: run.head_sha.slice(0, 7),
+    component: /^Repair (frontend|backend) lockfile$/.exec(run.display_title)?.[1] || null,
+    result: run.conclusion || run.status
+  }));
 };

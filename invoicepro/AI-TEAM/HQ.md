@@ -53,3 +53,9 @@ QA handoff after publication: verify owner dispatch and artifact contents on a d
 New daily checks mark npm sync errors separately. Team HQ shows the affected component and run ID for the latest live failed report with a matching marker. Cached reports and older unmarked failures cannot offer repair. The owner must still approve on GitHub, which checks the revision and reproduces the failure. If main changed, run fresh daily checks first.
 
 QA after publication: verify an isolated mismatch in a disposable repository and inspect the link on mobile and desktop. Roll back the HQ-06 workflow, helper, dashboard and report changes together if necessary.
+
+## Repair history
+
+In Team HQ choose Check status under Repair history. Refresh requests the latest five manual main repair runs. Open a run to inspect its steps and available files. Older runs may omit the component. Passed describes the workflow only. Files may expire or be deleted. This view cannot approve, apply or deploy a change.
+
+After publication compare a report with GitHub Actions under the founder account. Roll back HQ-07 together if needed. No database changes.

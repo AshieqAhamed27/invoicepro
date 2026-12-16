@@ -69,6 +69,11 @@ router.get('/reports', handle(async (req, res) => {
   catch { res.status(503).json({ message: 'Check workflow publication and GitHub access.' }); }
 }));
 
+router.get('/repairs', handle(async (req, res) => {
+  try { res.json(await runs.repairs()); }
+  catch { res.status(503).json({ message: 'Repair history unavailable.' }); }
+}));
+
 router.post('/brief', handle(async (req, res) => {
   const { decision, briefId } = req.body || {};
   if (!['approved','rejected'].includes(decision) || typeof briefId !== 'string' || !briefId) {

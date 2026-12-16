@@ -1,4 +1,5 @@
 name: Prepare a tested lockfile repair
+run-name: Repair ${{ inputs.component }} lockfile
 on:
   workflow_dispatch:
     inputs:
