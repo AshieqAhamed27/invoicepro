@@ -99,3 +99,9 @@ Under Team HQ choose Freelancer feedback and View answers. A suggested investiga
 The next founder review measures accounts created 14 to 30 days ago with a saved invoice in their first seven days. A return requires a separate saved invoice from day seven inclusive to day fourteen exclusive. Missing retention data is shown separately from a zero count. Infrequent invoicing alone cannot establish churn.
 
 The first-week checkout figure covers accounts created 7 to 30 days ago. It counts checkout visitors with a recorded plan payment in the same week, regardless of order. This is not a checkout completion rate. Review payment records before drawing conclusions. Interview questions remain unsent. Roll back the automation, brief and dashboard changes together if needed.
+
+## Founder alerts and weekly business report
+
+The first successful review each week saves the last two completed Monday to Sunday periods in India time. Review now refreshes alerts but reuses the weekly snapshot until the next Monday. Late receipts or deleted documents can change the comparison when recalculated. Counts use eligible accounts and saved invoices. Recorded gross amounts include renewals and exclude refund adjustments. Confirm billing figures with the provider.
+
+Alerts are private dashboard notices, with no email, messaging or AI request. Check the saved review date and refresh after fixing an issue. If weekly data is unavailable the next review retries. After deployment verify dates and totals after a fresh review. Roll back the weekly utility, automation and Team HQ page together if needed.

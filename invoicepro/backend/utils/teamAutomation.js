@@ -1,3 +1,4 @@
+const { weeklyReport, founderAlerts } = require('./teamWeekly');
 const mongoose = require('mongoose');
 const crypto = require('node:crypto');
 const User = require('../models/User');
@@ -13,6 +14,7 @@ const Status = mongoose.model('FounderAutomation', new mongoose.Schema({
   _id: mongoose.Schema.Types.ObjectId,
   paused: { type: Boolean, default: false },
   cycle: String, checkedAt: Date, metrics: Object, result: String,
+  weekly: Object, alerts: [String],
   lastRuns: Array, runsAt: Date,
   brief: String, briefSource: String, decision: String, briefId: String, aiCycle: String,
   suggested: Number, lease: Date, failedAt: Date
@@ -164,9 +166,10 @@ async function review(owner, Task, force = false, now = new Date()) {
   if (!lock) return;
   const guard = { _id: owner, lease };
   try {
-    const [metrics, runs, blocked, retention] = await Promise.all([
+    const [metrics, runs, blocked, retention, weekly] = await Promise.all([
       metricsAt(now).catch(() => null), teamRuns().catch(() => []),
-      Task.exists({ owner, state: 'Blocked' }), retentionAt(now).catch(() => null)
+      Task.exists({ owner, state: 'Blocked' }), retentionAt(now).catch(() => null),
+      weeklyReport(now,lock.weekly).catch(() => null)
     ]);
     if (metrics) metrics.retention = retention;
     const latest = runs[0];
@@ -174,7 +177,7 @@ async function review(owner, Task, force = false, now = new Date()) {
     const work = plan(metrics, result, blocked, latest?.failedChecks);
     if (await Status.exists({ ...guard, paused: false })) {
       await assign(Task, owner, cycle, work);
-      const summary = { metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null };
+      const summary = { weekly, alerts: founderAlerts(metrics, result, blocked, weekly, latest), metrics, result, cycle, checkedAt: now, suggested: work.length, failedAt: null };
       if (runs.length) Object.assign(summary, { lastRuns: runs, runsAt: now });
       if (lock.cycle !== cycle || !lock.brief || (lock.decision === 'pending' && lock.briefSource === 'Rules' && lock.result !== result)) {
         const draft = await draftBrief(work, result, async () => {

@@ -75,3 +75,7 @@ Added optional account-linked feedback and founder-only counts. Corrected defaul
 ## 2026-12-16 HQ-14 local self-review
 
 Added second-week invoicing and first-week checkout overlap with follow-up tasks. All 37 tests passed using a temporary MongoDB server with fictional records. The build and isolated Chrome checks passed for missing, empty and populated results at phone and desktop widths in both themes. No live data or customer outreach. Verify a fresh review after publication.
+
+## 2026-12-16 HQ-15 local self-review
+
+Added private alerts and a weekly comparison for signups, invoicing, checkout, paying accounts and gross INR and USD. All 39 tests passed with temporary MongoDB fixtures. Frontend build and isolated Chrome checks passed at 360 and 1440 pixels in both themes. Live report generation remains unverified.

@@ -58,6 +58,15 @@ test('first-week milestones and rolling totals use distinct accounts and correct
     checkouts:2, attempts:1, payers:3, converted:3, INR:600, USD:400
   };
   for (const [key,value] of Object.entries(expected)) assert.equal(result[key],value,key);
+  const { weeklyReport } = require('../utils/teamWeekly');
+  const weekly = await weeklyReport(now);
+  const { start,end,...latest } = weekly.latest;
+  assert.equal(start.toISOString(),'2026-12-06T18:30:00.000Z');
+  assert.equal(end.toISOString(),'2026-12-13T18:30:00.000Z');
+  assert.deepEqual(latest,{ joined:2,invoiced:2,checkout:2,payers:0,INR:0,USD:0 });
+  assert.equal(weekly.previous.USD,400);
+  assert.equal(weekly.previous.payers,1);
+  assert.equal(await weeklyReport(now,weekly),weekly);
   const extra = [14*day,14*day,14*day-1,15*day].map(age => ({
     _id:new mongoose.Types.ObjectId(), createdAt:new Date(+now-age)
   }));

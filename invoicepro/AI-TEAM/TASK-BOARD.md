@@ -22,6 +22,7 @@
 | HQ-12 | Done | developer | Retry backend failures once and suggest fixes from known test files. |
 | HQ-13 | Done | developer | Collect optional one-tap feedback and show founder-only totals without default ratings. |
 | HQ-14 | Done | developer | Measure second-week invoicing and first-week checkout overlap, with targeted follow-up tasks. |
+| HQ-15 | Done | developer | Add private alerts and compare two completed business weeks in India time. |
 
 ## Progress
 
@@ -56,3 +57,5 @@
 2026-12-16 HQ-13 - Tested optional feedback, account-specific updates, grouped counts and explicit ratings locally.
 
 2026-12-16 HQ-14 - Local database, task, frontend build and isolated Chrome checks passed. Publication pending.
+
+2026-12-16 HQ-14 published at a94b0de. HQ-15 weekly totals and alerts passed local database and browser checks.

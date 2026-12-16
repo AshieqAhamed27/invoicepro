@@ -16,6 +16,36 @@ const repairLabels = {
   skipped: 'Skipped', cancelled: 'Cancelled', timed_out: 'Timed out'
 };
 
+function FounderUpdate({ automation }) {
+  if (!automation?.checkedAt) return null;
+  const { alerts = [], weekly } = automation;
+  const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+  const period = row => date(row.start) + ' – ' + date(new Date(row.end).getTime()-1);
+  const value = (key,n) => ['INR','USD'].includes(key)
+    ? new Intl.NumberFormat('en-IN',{style:'currency',currency:key}).format(n/100) : n;
+  return <section className={panel + ' mt-5'}>
+    <h2 className="text-xl font-bold">Founder alerts</h2>
+    <p className={subtle}>Saved review · {date(automation.checkedAt)} IST</p>
+    {alerts.length ? <ul className="my-3 list-disc space-y-2 rounded-xl bg-amber-50 pl-7 pr-3 py-3 text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+      {alerts.map(item => <li key={item}>{item}</li>)}
+    </ul> : <p>{weekly ? 'No alerts from this review.' : 'Run a new review to update alerts.'}</p>}
+    <h3 className="mt-4 font-bold">Weekly business report</h3>
+    {!weekly ? <p>Weekly figures unavailable. Try Review now after checking data access.</p> : <>
+      <p className={subtle}>Latest · {period(weekly.latest)} IST</p>
+      <p className={subtle}>Previous · {period(weekly.previous)} IST</p>
+      <table className="my-3 w-full table-fixed text-sm text-right [overflow-wrap:anywhere]">
+        <thead><tr><th className="text-left w-2/5">Measure</th><th>Latest</th><th>Previous</th></tr></thead>
+        <tbody>{Object.entries({joined:'Signups',invoiced:'Invoicing accounts',checkout:'Checkout visitors',payers:'Paying accounts',INR:'Gross INR',USD:'Gross USD'}).map(([key,label]) =>
+          <tr key={key} className="border-t border-slate-200 dark:border-zinc-700">
+            <th scope="row" className="text-left font-medium py-2">{label}</th>
+            <td>{value(key,weekly.latest[key])}</td><td>{value(key,weekly.previous[key])}</td>
+          </tr>)}</tbody>
+      </table>
+      <p className={subtle}>Distinct accounts per week. Recorded plan payments include renewals before fees and refunds. Missing events can lower totals.</p>
+    </>}
+  </section>;
+}
+
 function ReviewFigures({ automation, children }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -279,6 +309,7 @@ export default function TeamHQ() {
       {error && <div role="alert" className={panel + ' mt-4'}>{error} <button className={accent} onClick={() => setAttempt(n => n + 1)}>Refresh board</button></div>}
       {!board && !error && <p className="mt-6">Loading workspace…</p>}
       {board && <>
+        <FounderUpdate automation={automation} />
         <section className={panel + ' mt-6'}>
           <div className="flex flex-wrap justify-between items-center gap-4">
             <div>

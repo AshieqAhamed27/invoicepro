@@ -97,3 +97,23 @@ test('retention and conversion tasks distinguish incomplete data and confirmed a
   assert.equal(work.filter(item=>item.rule==='repeat').length,1);
   assert.match(work.find(item=>item.rule==='conversion').title,/test mode/);
 });
+
+test('weekly reports roll over at Monday midnight IST',()=>{
+  const { monday } = require('../utils/teamWeekly');
+  assert.equal(monday(new Date('2026-12-13T18:29:59.999Z')).toISOString(),'2026-12-06T18:30:00.000Z');
+  assert.equal(monday(new Date('2026-12-13T18:30:00Z')).toISOString(),'2026-12-13T18:30:00.000Z');
+});
+
+test('founder alerts distinguish missing data, blocked work and a recorded drop',()=>{
+  const { founderAlerts } = require('../utils/teamWeekly');
+  const weekly = {previous:{payers:1},latest:{payers:0}};
+  const normal = {retention:{eligible:0,returned:0}};
+  const outage = founderAlerts(null,'unavailable',false,null);
+  assert.equal(outage.length,3);
+  assert.ok(!outage.some(s=>s.includes('No plan payments')));
+  const alerts = founderAlerts({...normal,weekCheckoutUnpaid:1},'failure',true,weekly,{backend:{matches:false}});
+  assert.equal(alerts.length,5);
+  assert.ok(alerts.some(s=>s.includes('No plan payments')));
+  weekly.latest.payers=1;
+  assert.deepEqual(founderAlerts(normal,'success',false,weekly),[]);
+});
