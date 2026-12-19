@@ -1,3 +1,4 @@
+import PlanComparison from '../components/PlanComparison';
 import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -233,7 +234,7 @@ export default function PaymentsOverview() {
                 Choose the plan that fits your business.
               </h2>
               <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
-                Free Forever includes 3 clients and 5 invoices per month. Both Pro plans include unlimited clients and invoices, automatic reminders, recurring invoices and a custom invoice logo.
+                Start free with 3 clients and 5 invoices each month. Upgrade for unlimited invoicing and automated follow-ups.
               </p>
               {loggedIn && freeAccessState.active && (
                 <p className="mt-3 text-sm font-black text-emerald-700 dark:text-[#6EE7B7]">
@@ -242,6 +243,7 @@ export default function PaymentsOverview() {
               )}
             </div>
 
+            <PlanComparison />
             <div className="grid gap-5 lg:grid-cols-3">
               {paymentOptions.map((option) => (
                 <div key={option.id} className={`relative flex flex-col justify-between rounded-[1.75rem] border p-6 transition-all hover:-translate-y-1 ${toneClass[option.tone] || toneClass.sky}`}>

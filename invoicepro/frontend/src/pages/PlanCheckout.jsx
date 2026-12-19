@@ -1,3 +1,4 @@
+import PlanComparison from '../components/PlanComparison';
 import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState, useEffect } from 'react';
 import { useParams, useLocation, useNavigate, Navigate, Link } from 'react-router-dom';
@@ -308,6 +309,7 @@ function ActiveCheckout({ selectedPlanId }) {
             </div>
           </div>
 
+          <PlanComparison />
           {/* Plan Features */}
           <div className="mb-8">
             <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">What's Included:</h3>
