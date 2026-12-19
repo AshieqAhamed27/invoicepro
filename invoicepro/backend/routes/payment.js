@@ -182,6 +182,9 @@ const serializeUser = (user) => ({
     razorpaySubscriptionId: user.razorpaySubscriptionId,
     planStartedAt: user.planStartedAt,
     lastPaymentAt: user.lastPaymentAt,
+    freeForever: user.freeForever,
+    freeAccessStartedAt: user.freeAccessStartedAt,
+    freeAccessExpiresAt: user.freeAccessExpiresAt,
     trialStartedAt: user.trialStartedAt,
     trialUsedAt: user.trialUsedAt,
     earlyAccessStartedAt: user.earlyAccessStartedAt,
@@ -564,7 +567,7 @@ router.get('/early-access/status', protect, async(req, res) => {
         });
 
         res.json({
-            enabled: process.env.EARLY_ACCESS_ENABLED !== 'false',
+            enabled: !req.user.freeForever && process.env.EARLY_ACCESS_ENABLED !== 'false',
             days: EARLY_ACCESS_DAYS,
             seatLimit: EARLY_ACCESS_SEAT_LIMIT,
             activeSeats,
@@ -578,6 +581,7 @@ router.get('/early-access/status', protect, async(req, res) => {
 });
 
 router.post('/early-access/start', protect, async(req, res) => {
+    if (req.user.freeForever) return res.status(403).json({ message: 'Free Forever is included. Choose Pro to unlock unlimited access.' });
     try {
         if (process.env.EARLY_ACCESS_ENABLED === 'false') {
             return res.status(403).json({ message: 'Early access is currently closed.' });
@@ -630,6 +634,7 @@ router.post('/early-access/start', protect, async(req, res) => {
 });
 
 router.post('/trial/start', protect, async(req, res) => {
+    if (req.user.freeForever) return res.status(403).json({ message: 'Free Forever is included. Choose Pro to unlock unlimited access.' });
     try {
         if (req.user.trialUsedAt) {
             return res.status(400).json({ message: 'Your 7-day trial has already been used on this account.' });

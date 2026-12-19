@@ -266,11 +266,11 @@ const SimplePaymentCheckout = ({
         <section className="mx-auto max-w-5xl">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-700 dark:text-[#FCD34D]">Simple, secure subscription</p>
           <h1 className="mt-4 text-4xl font-black leading-tight text-slate-900 dark:text-[#F4F4F5] sm:text-5xl">Choose a plan. Pay securely. Start working.</h1>
-          <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-slate-600 dark:text-[#C4C4CC]">You do not need to pay to try ClientFlow AI. New users get 30 days of free access. When you are ready, choose one plan below and complete payment with Razorpay.</p>
+          <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-slate-600 dark:text-[#C4C4CC]">You do not need to pay to try ClientFlow AI. Free Forever includes 3 clients and 5 invoices per month. When you are ready, choose one plan below and complete payment with Razorpay.</p>
 
           <ol className="mt-8 grid gap-3 sm:grid-cols-3">
             {[
-              ['1', 'Try free first', 'Use the complete workflow for 30 days.'],
+              ['1', 'Try free first', 'Download PDFs and track payments for free.'],
               ['2', 'Choose your plan', 'Choose monthly or yearly billing.'],
               ['3', 'Pay with Razorpay', 'Use UPI, cards, netbanking, or supported global cards.']
             ].map(([number, title, text]) => <li key={number} className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-300 text-sm font-black text-slate-950 dark:text-[#F4F4F5]">{number}</span><h2 className="mt-4 text-lg font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{text}</p></li>)}
@@ -278,9 +278,9 @@ const SimplePaymentCheckout = ({
 
           {freeAccessActive && <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-300/[0.08] p-6"><p className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-[#6EE7B7]">Your free access is active</p><h2 className="mt-2 text-2xl font-black">You have {freeAccessState.daysLeft || 30} days left — no payment needed today.</h2><p className="mt-2 text-sm font-medium text-slate-700 dark:text-[#C4C4CC]">Keep using ClientFlow AI. You can return here when you are ready to subscribe.</p><Link to="/client-flow" className="mt-5 inline-flex rounded-xl bg-emerald-300 px-5 py-3 text-sm font-black uppercase text-slate-950 dark:text-[#F4F4F5]">Open workspace</Link></div>}
 
-          <section className="mt-10 rounded-3xl border border-slate-200 dark:border-[#38383F] bg-[#0d1119] p-5 sm:p-8">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE]">Step 2 of 3</p><h2 className="mt-2 text-2xl font-black">Choose software access</h2><p className="mt-2 text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">All plans include the same core client-to-payment workflow. Choose how long you want access.</p></div><div className="flex rounded-xl border border-slate-200 dark:border-[#38383F] p-1 text-xs font-black"><button type="button" onClick={() => onSelectMarket('india')} className={`rounded-lg px-3 py-2 ${market === 'india' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>India (₹)</button><button type="button" onClick={() => onSelectMarket('global')} className={`rounded-lg px-3 py-2 ${market === 'global' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>International ($)</button></div></div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950 dark:text-[#F4F4F5]">SELECTED</span>}</div><p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p><p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
+          <section className="mt-10 rounded-3xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#0d1119] p-5 sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE]">Step 2 of 3</p><h2 className="mt-2 text-2xl font-black">Choose software access</h2><p className="mt-2 text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">Both Pro plans include unlimited clients and invoices, recurring invoices, automatic reminders and a custom invoice logo.</p></div><div className="flex rounded-xl border border-slate-200 dark:border-[#38383F] p-1 text-xs font-black"><button type="button" onClick={() => onSelectMarket('india')} className={`rounded-lg px-3 py-2 ${market === 'india' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>India (₹)</button><button type="button" onClick={() => onSelectMarket('global')} className={`rounded-lg px-3 py-2 ${market === 'global' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>International ($)</button></div></div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950">SELECTED</span>}</div><p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p><p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
           </section>
 
           <section className="mt-6 grid gap-6 rounded-3xl border border-amber-200 bg-yellow-300/[0.06] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -442,8 +442,8 @@ export default function Payment() {
   const earlyAccessAlreadyUsed = Boolean(accountUser?.earlyAccessUsedAt);
   const earlyAccessClosed = earlyAccessStatus?.enabled === false || Number(earlyAccessStatus?.seatsRemaining || 0) <= 0;
   const activePlanLabel = getPlanLabel(accountUser);
-  const earlyAccessDisabled = freeAccessActive || earlyAccessLoading || loading || hasProAccess(accountUser) || earlyAccessAlreadyUsed || earlyAccessClosed;
-  const earlyAccessButtonLabel = freeAccessActive
+  const earlyAccessDisabled = accountUser?.freeForever || freeAccessActive || earlyAccessLoading || loading || hasProAccess(accountUser) || earlyAccessAlreadyUsed || earlyAccessClosed;
+  const earlyAccessButtonLabel = accountUser?.freeForever && !hasProAccess(accountUser) ? 'Free Forever included' : freeAccessActive
     ? `${freeAccessState.daysLeft || 30} Days Left`
     : hasProAccess(accountUser)
     ? `${activePlanLabel} Active`
@@ -977,7 +977,7 @@ export default function Payment() {
                 Pro Software Plans
               </h2>
               <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
-                All new accounts get 30 days of free unlimited access. Choose Pro Monthly or Pro Annual to lock in zero-escrow direct UPI and foreign payout features.
+                Free Forever includes 3 clients and 5 invoices per month. Both Pro plans include unlimited clients and invoices, recurring billing, automatic reminders and custom logos.
               </p>
             </div>
 
@@ -1015,7 +1015,7 @@ export default function Payment() {
                     {current.label} for {pricingLoading ? 'live price check' : formatMoney(current.amount, current.currency)}
                   </h2>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">
-                    Free software access lasts 30 days. After that, users can choose a paid software checkout plan without changing the product workflow.
+                    Free Forever includes PDFs and payment tracking. Upgrade when you need more.
                   </p>
                   {market === 'global' && (
                     <p className="mt-3 text-xs font-bold leading-relaxed text-indigo-700 dark:text-[#C7D2FE]/80">
@@ -1080,13 +1080,13 @@ export default function Payment() {
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-700 dark:text-[#6EE7B7]">
-                    Early-user free access
+                    Free Forever
                   </p>
                   <h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">
-                    Full software access is open for 30 days after signup.
+                    3 clients and 5 invoices per month.
                   </h2>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-emerald-50/70">
-                    No card needed. Use the full workflow, then share honest feedback so ClientFlow AI can improve for real freelancers.
+                    Download PDFs and track payments without a card.
                   </p>
                 </div>
                 <div className="shrink-0">
@@ -1102,7 +1102,7 @@ export default function Payment() {
                   >
                     {earlyAccessButtonLabel}
                   </button>
-                  {earlyAccessStatus && (
+                  {!accountUser?.freeForever && earlyAccessStatus && (
                     <p className="mt-3 text-center text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-[#6EE7B7]/60">
                       {Math.max(0, Number(earlyAccessStatus.seatsRemaining || 0))} seats left
                     </p>
@@ -1321,7 +1321,7 @@ export default function Payment() {
 
              <div className="mt-8 p-8 rounded-[2rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619]">
                 <p className="text-[10px] font-bold text-slate-500 dark:text-[#A1A1AA] leading-relaxed uppercase tracking-widest text-center">
-                  Try the full workflow during free access, then choose monthly or yearly billing.
+                  Stay on Free Forever or choose monthly or annual Pro.
                 </p>
              </div>
           </aside>

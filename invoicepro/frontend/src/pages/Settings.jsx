@@ -593,10 +593,10 @@ export default function Settings() {
 
               <div>
                 <label className="text-xs font-bold text-slate-800 dark:text-[#F4F4F5] uppercase tracking-wider mb-2 block">
-                  Logo Dynamic URL
+                  {currentUser?.freeForever && !isPro ? 'Custom logo · Upgrade to Pro' : 'Logo URL'}
                 </label>
                 <input
-                  name="logo"
+                  name="logo" disabled={Boolean(currentUser?.freeForever && !isPro)}
                   value={form.logo}
                   onChange={handleChange}
                   placeholder="/logo.svg or https://cloud.com/your-logo.png"

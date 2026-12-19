@@ -1,3 +1,4 @@
+const { saveLimited } = require('../utils/freePlan');
 const express = require('express');
 const mongoose = require('mongoose');
 const Invoice = require('../models/Invoice');
@@ -25,7 +26,7 @@ const {
     sendInvoiceWhatsAppAlert
 } = require('../utils/whatsappCloud');
 
-const FREE_PLAN_LIMIT = 2;
+
 const DEFAULT_COMPANY_NAME = 'ClientFlow AI';
 
 const isProposalDocument = (value) => String(value || 'invoice').toLowerCase() === 'proposal';
@@ -104,7 +105,7 @@ const buildBusinessSnapshot = (user, details = {}) => ({
     address: user.address || '',
     gstNumber: details.gst || user.gstNumber || '',
     upiId: details.upiId || user.upiId || '',
-    logo: user.logo || '/logo.svg',
+    logo: user.freeForever && !hasPaidPlan(user) ? '/logo.svg' : user.logo || '/logo.svg',
     bankName: details.bankName || user.bankName || '',
     accountNumber: details.accountNumber || user.accountNumber || '',
     ifscCode: details.ifscCode || user.ifscCode || '',
@@ -551,17 +552,6 @@ router.post('/', protect, async(req, res) => {
             });
         }
 
-        const count = await Invoice.countDocuments({
-            user: user._id
-        });
-
-        if (!isPaidPlan(user) && count >= FREE_PLAN_LIMIT) {
-            return res.status(403).json({
-                message: 'Free plan limit reached',
-                limitReached: true
-            });
-        }
-
         const {
             documentType,
             clientName,
@@ -646,7 +636,7 @@ router.post('/', protect, async(req, res) => {
 
         const netPayable = Math.max(0, totalAmount - (tdsData.enabled ? tdsData.amount : 0));
 
-        const invoice = await Invoice.create({
+        const invoice = await saveLimited(user, {email:clientEmail,phone:clientPhone,invoice:true}, () => Invoice.create({
             documentType: normalizedDocumentType,
             clientName,
             clientEmail,
@@ -658,7 +648,7 @@ router.post('/', protect, async(req, res) => {
             dueDate: normalizedDocumentType === 'invoice' ? (dueDate || null) : null,
             validUntil: normalizedDocumentType === 'proposal' ? (validUntil || null) : null,
             notes: notes || '',
-            logo: logo || null,
+            logo: user.freeForever && !isPaidPlan(user) ? null : logo || null,
             items: items || [],
             gst: gst || '',
             cgst: Number(cgst) || 0,
@@ -684,7 +674,7 @@ router.post('/', protect, async(req, res) => {
             // ✅ FIXED STATUS SYSTEM
             status: 'pending',
             paidAt: null
-        });
+        }));
 
         if (sourceLead && normalizedDocumentType === 'proposal') {
             sourceLead.status = 'proposal_sent';
@@ -749,6 +739,7 @@ router.post('/', protect, async(req, res) => {
         });
 
     } catch (err) {
+        if (err.planStatus) return res.status(err.planStatus).json({message:err.message,limitReached:true});
         console.error('CREATE INVOICE ERROR:', err);
 
         res.status(500).json({
@@ -813,7 +804,7 @@ router.post('/:id/convert', protect, async(req, res) => {
             proposalSnapshot.logo
         );
         const finalUpiId = proposal.upiId || proposalSnapshot.upiId || req.user.upiId || '';
-        const invoice = await Invoice.create({
+        const invoice = await saveLimited(user, {email:proposal.clientEmail,phone:proposal.clientPhone,invoice:true}, () => Invoice.create({
             documentType: 'invoice',
             clientName: proposal.clientName,
             clientEmail: proposal.clientEmail,
@@ -846,7 +837,7 @@ router.post('/:id/convert', protect, async(req, res) => {
             sourceProposalId: proposal._id,
             sourceLeadId: proposal.sourceLeadId || null,
             scopeAgreement: proposal.scopeAgreement || normalizeScopeAgreement()
-        });
+        }));
 
         proposal.convertedToInvoiceId = invoice._id;
         proposal.convertedAt = new Date();
@@ -858,6 +849,7 @@ router.post('/:id/convert', protect, async(req, res) => {
             proposal
         });
     } catch (err) {
+        if (err.planStatus) return res.status(err.planStatus).json({message:err.message,limitReached:true});
         console.error('CONVERT PROPOSAL ERROR:', err);
 
         res.status(500).json({

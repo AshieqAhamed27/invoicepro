@@ -73,6 +73,7 @@ const userSchema = new mongoose.Schema({
     },
 
     // 🔥 UPDATED PLAN SYSTEM
+    freeForever: { type: Boolean, immutable: true },
     plan: {
         type: String,
         enum: ['free', 'pro', 'monthly', 'yearly', 'founder90', 'trial', 'early_access'],
@@ -328,6 +329,7 @@ const userSchema = new mongoose.Schema({
 // HASH PASSWORD
 // ==========================
 userSchema.pre('save', async function(next) {
+    if (this.isNew && !this.isDemo) this.freeForever = true;
     if (!this.isModified('password')) {
         return next();
     }

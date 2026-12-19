@@ -8,6 +8,7 @@ const sendEmail = require('../utils/sendEmail');
 const { sendMobileWelcome, normalizePhone, sendUserWelcomeEmail } = require('../utils/sendMobileWelcome');
 const { getJwtSecret, normalizeUrl } = require('../utils/env');
 const {
+    hasPaidPlan,
     ensureFreeAccessWindow,
     getFreeAccessState,
     protect,
@@ -499,6 +500,7 @@ const serializeUser = (user) => {
         lastPaymentAt: user.lastPaymentAt,
         trialStartedAt: user.trialStartedAt,
         trialUsedAt: user.trialUsedAt,
+        freeForever: user.freeForever,
         freeAccessStartedAt: user.freeAccessStartedAt,
         freeAccessExpiresAt: user.freeAccessExpiresAt,
         freeAccess,
@@ -1171,7 +1173,7 @@ router.put(
                 address ||
                 req.user.address;
 
-            if (logo !== undefined) {
+            if (logo !== undefined && (!req.user.freeForever || hasPaidPlan(req.user))) {
                 req.user.logo = normalizeLogoUrl(logo);
             }
 

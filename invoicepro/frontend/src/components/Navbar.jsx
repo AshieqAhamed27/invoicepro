@@ -128,7 +128,7 @@ export default function Navbar() {
             onClick={() => navigate('/signup')}
             className="bg-white dark:bg-[#1A1A1E] text-indigo-950 px-3 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider hover:bg-zinc-100 transition shadow-sm"
           >
-            Start Your 30-Day Free Trial →
+            Start Free Forever →
           </button>
         </div>
       )}
@@ -175,7 +175,7 @@ export default function Navbar() {
                 Login
               </NavLink>
               <button type="button" onClick={openStartFree} className="btn btn-primary py-2 px-4 text-xs uppercase tracking-wider">
-                Start 30 Days Free
+                Start Free Forever
               </button>
             </>
           ) : (

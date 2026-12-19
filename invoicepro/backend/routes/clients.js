@@ -1,3 +1,4 @@
+const { saveLimited } = require('../utils/freePlan');
 const express = require('express');
 const Client = require('../models/Client');
 const { protect } = require('../middleware/auth');
@@ -26,17 +27,18 @@ router.post('/', protect, async(req, res) => {
             return res.status(400).json({ message: 'Name and email are required' });
         }
 
-        const client = await Client.create({
+        const client = await saveLimited(req.user, { email }, () => Client.create({
             user: req.user._id,
             name,
             email,
             companyName,
             address,
             gst
-        });
+        }));
 
         res.status(201).json(client);
     } catch (err) {
+        if (err.planStatus) return res.status(err.planStatus).json({ message: err.message, limitReached: true });
         res.status(500).json({ message: 'Server error' });
     }
 });

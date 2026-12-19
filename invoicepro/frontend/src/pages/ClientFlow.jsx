@@ -360,7 +360,7 @@ export default function ClientFlow() {
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200 mt-1">
-                    Track overdue invoices, prepare payment reminders and draft proposals.
+                    Get unlimited clients and invoices, recurring invoices, automatic reminders and custom branding.
                   </p>
                 </div>
               </div>

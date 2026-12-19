@@ -6,7 +6,7 @@ const User = require('../models/User');
 const NotificationLog = require('../models/NotificationLog');
 const sendEmail = require('../utils/sendEmail');
 const { invoiceReminder, proposalReminder, userDailyDigest, planExpiredNotification } = require('../utils/emailTemplates');
-const { protect } = require('../middleware/auth');
+const { protect, hasPaidPlan } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -239,12 +239,13 @@ router.post('/automation/run', async(req, res) => {
             clientEmail: { $nin: [null, ''] },
             dueDate: { $ne: null }
         })
-            .populate('user', 'companyName name email')
+            .populate('user', 'companyName name email freeForever plan planExpiresAt role freeAccessStartedAt freeAccessExpiresAt')
             .sort({ dueDate: 1 })
             .limit(limit)
             .lean();
 
         for (const invoice of candidateInvoices.filter(isInvoiceReminderDay)) {
+            if (!invoice.user || (invoice.user.freeForever && !hasPaidPlan(invoice.user))) continue;
             result.processed += 1;
 
             const recipientEmail = cleanEmail(invoice.clientEmail);
@@ -289,12 +290,13 @@ router.post('/automation/run', async(req, res) => {
             clientEmail: { $nin: [null, ''] },
             validUntil: { $ne: null }
         })
-            .populate('user', 'companyName name email')
+            .populate('user', 'companyName name email freeForever plan planExpiresAt role freeAccessStartedAt freeAccessExpiresAt')
             .sort({ validUntil: 1 })
             .limit(limit)
             .lean();
 
         for (const proposal of candidateProposals.filter(isProposalReminderDay)) {
+            if (!proposal.user || (proposal.user.freeForever && !hasPaidPlan(proposal.user))) continue;
             result.processed += 1;
 
             const recipientEmail = cleanEmail(proposal.clientEmail);
@@ -448,6 +450,7 @@ const isUserPlanExpired = (user, now = new Date()) => {
         return { expired: false, daysExpired: 0, planLabel: plan, isFreeAccess: false };
     }
 
+    if (user.freeForever) return { expired: false, daysExpired: 0, planLabel: plan, isFreeAccess: false };
     // 2. 30-Day Free access check
     const FREE_ACCESS_DAYS = 30;
     const startedAt = user.freeAccessStartedAt ? new Date(user.freeAccessStartedAt) : (user.createdAt ? new Date(user.createdAt) : null);
@@ -480,13 +483,13 @@ router.post('/notify-plan-expired', protect, async(req, res) => {
 
         if (userId) {
             const user = await User.findById(userId)
-                .select('name email plan planExpiresAt freeAccessStartedAt freeAccessExpiresAt isDemo role createdAt')
+                .select('name email plan planExpiresAt freeForever freeAccessStartedAt freeAccessExpiresAt isDemo role createdAt')
                 .lean();
             if (!user) return res.status(404).json({ message: 'User not found' });
             targetUsers = [user];
         } else if (allExpired) {
             targetUsers = await User.find({ role: { $ne: 'admin' }, email: { $nin: [null, ''] } })
-                .select('name email plan planExpiresAt freeAccessStartedAt freeAccessExpiresAt isDemo role createdAt')
+                .select('name email plan planExpiresAt freeForever freeAccessStartedAt freeAccessExpiresAt isDemo role createdAt')
                 .lean();
         } else {
             return res.status(400).json({ message: 'Specify userId or allExpired: true' });

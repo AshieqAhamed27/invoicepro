@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../utils/api';
 import Navbar from '../components/Navbar';
-import { getUser } from '../utils/auth';
+import { getUser, hasProAccess } from '../utils/auth';
 import { trackEvent } from '../utils/analytics';
 
 const currencyOptions = [
@@ -460,6 +460,7 @@ export default function CreateInvoice() {
                     </select>
                   )}
                 </div>
+{!hasProAccess(user) && <p className="mb-3 text-sm">Free Forever · 5 invoices per month. Resets on the 1st (India time). <button type="button" className="underline" onClick={() => navigate('/payments')}>Compare plans</button></p>}
 <p className="mb-3 text-sm">Enter an email or WhatsApp number. Recurring invoices require email.</p>
 {contactsIncomplete && <p role="status">Some saved contacts are unavailable. You can enter details manually.</p>}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -709,11 +710,11 @@ export default function CreateInvoice() {
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={isRecurring}
+                        disabled={!hasProAccess(user)} checked={isRecurring}
                         onChange={(e) => setIsRecurring(e.target.checked)}
                         className="rounded border-slate-300 dark:border-[#71717A] text-indigo-600 focus:ring-indigo-500 h-4 w-4"
                       />
-                      <span className="text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">🔄 Make this a Recurring Retainer Schedule</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">🔄 Make this a Recurring Retainer Schedule (Pro)</span>
                     </label>
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-500 dark:text-[#A1A1AA]">

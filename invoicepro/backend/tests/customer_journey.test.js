@@ -46,6 +46,8 @@ test('signup, email handoff, duplicate rejection and login through real model ho
     const result = await call(auth, '/signup', body);
     assert.equal(result.code, 201);
     assert.ok(result.data.token);
+    assert.equal(result.data.user.freeForever,true);
+    assert.equal(result.data.user.freeAccess.active,false);
     assert.notEqual(record.password, body.password);
     assert.equal(result.data.user.password, undefined);
     await new Promise(resolve => setImmediate(resolve));

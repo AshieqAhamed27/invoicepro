@@ -11,7 +11,7 @@ const proBenefits = [
 
 export default function ProFeatureGate({
   title = 'This feature needs active access',
-  description = 'New users get 30 days of full access after signup. After that window ends, choose a paid software plan to keep these workflow tools active.'
+  description = 'Free Forever includes 3 clients and 5 invoices each month. Choose monthly or annual Pro to unlock this tool.'
 }) {
   const location = useLocation();
   const redirectPath = `${location.pathname}${location.search || ''}${location.hash || ''}`;
@@ -23,7 +23,7 @@ export default function ProFeatureGate({
         <section className="mx-auto grid w-full max-w-5xl gap-8">
           <div className="premium-panel p-6 sm:p-10">
             <div className="mb-5 inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1">
-              <span className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-700 dark:text-[#FCD34D]">30-Day Free Access</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-700 dark:text-[#FCD34D]">Free Forever</span>
             </div>
             <h1 className="max-w-3xl text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-[#F4F4F5] sm:text-5xl">
               {title}
@@ -60,7 +60,7 @@ export default function ProFeatureGate({
               ))}
             </div>
             <p className="mt-6 text-xs font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
-              Software access is free for 30 days after signup. Paid setup services remain optional for users who want hands-on help.
+              Keep your free plan for as long as you need. Paid setup services remain optional for users who want hands-on help.
             </p>
           </aside>
         </section>

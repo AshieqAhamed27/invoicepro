@@ -180,7 +180,7 @@ export default function Signup() {
                 Create Account.
               </h2>
               <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
-                Start your 30-day trial. No credit card required.
+                Free Forever includes 3 clients and 5 invoices per month. No card required.
               </p>
             </div>
 

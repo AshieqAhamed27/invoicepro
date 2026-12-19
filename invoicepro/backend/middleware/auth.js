@@ -66,7 +66,7 @@ const getFreeAccessState = (user) => {
 };
 
 const ensureFreeAccessWindow = async (user) => {
-  if (!FREE_FULL_ACCESS_ENABLED || !user || user.role === 'admin' || hasCurrentPaidPlan(user)) {
+  if (!FREE_FULL_ACCESS_ENABLED || !user || user.freeForever || user.role === 'admin' || hasCurrentPaidPlan(user)) {
     return user;
   }
 

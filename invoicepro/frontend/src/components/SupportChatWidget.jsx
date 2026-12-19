@@ -357,7 +357,7 @@ const routeGuides = [
   {
     match: (pathname) => pathname.startsWith('/payment'),
     label: 'Plan Guide',
-    starter: 'You are checking plans. Software access is free for 30 days after signup. Pay only after that, or if you want Agency Setup or Enterprise Team Setup help.',
+    starter: 'You are checking plans. Free Forever includes 3 clients and 5 invoices per month. Pro includes unlimited clients and invoices, recurring billing, automatic reminders and custom logos.',
     questions: [
       'What is free now?',
       'What setup services are paid?',

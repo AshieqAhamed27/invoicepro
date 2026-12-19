@@ -63,19 +63,11 @@ const getWelcomeMessageText = (name) => {
     const firstName = String(name || 'there').trim().split(' ')[0];
     return `👋 Hi ${firstName}, welcome to ClientFlow AI!
 
-We built ClientFlow AI to solve the 3 biggest headaches Indian freelancers face every month:
+Free Forever includes 3 clients, 5 invoices per month, PDF downloads and payment tracking. No card required.
 
-1️⃣ Awkward Payment Chasing: Tired of clients delaying payments? ClientFlow sends automated WhatsApp & Email reminders with direct Razorpay UPI links so you never have to ask "Sir, payment update?" again.
+Pro Monthly and Pro Annual include unlimited clients and invoices, recurring invoices, automatic reminders and a custom logo.
 
-2️⃣ Lost Proposals: AI drafts high-converting, professional project proposals in 60 seconds with scope boundaries and payment milestones that clients can sign right on their phone.
-
-3️⃣ Tax & TDS Confusion: Automatically calculates 10% TDS (Section 194J) / 2% (194C) and exports 1-click reports for your CA at tax time.
-
-💡 Why do freelancers pay for Pro (₹499/mo)?
-Because recovering just ONE ₹20,000 late invoice pays for ClientFlow AI for 3+ years. No more ghosted proposals. No more unpaid work.
-
-🚀 Get started in 60 seconds:
-👉 Create your first invoice or proposal here:
+Create your first invoice here:
 https://www.clientflowai.in/client-flow
 
 Need help setting up your payment links? Just reply directly to this message!`;
@@ -100,7 +92,7 @@ const sendUserWelcomeEmail = async (user) => {
       Hi <strong>${firstName}</strong>,
     </p>
     <p style="font-size: 15px; line-height: 1.6; color: #d4d4d8;">
-      Welcome to ClientFlow AI! Your <strong>30-day all-inclusive free workspace</strong> is now officially active.
+      Welcome to ClientFlow AI! Your <strong>Free Forever workspace</strong> is ready. Manage 3 clients, create 5 invoices a month, download PDFs and track payments.
     </p>
     <p style="font-size: 15px; line-height: 1.6; color: #d4d4d8;">
       ClientFlow AI is built India-first to solve the 3 biggest problems freelancers face every month:
@@ -115,14 +107,14 @@ const sendUserWelcomeEmail = async (user) => {
       </div>
 
       <div style="margin-bottom: 18px; padding-left: 12px; border-left: 3px solid #38bdf8;">
-        <strong style="color: #38bdf8; font-size: 15px;">2. AI Proposal Generator:</strong>
+        <strong style="color: #38bdf8; font-size: 15px;">2. Pro AI Proposal Generator:</strong>
         <p style="margin: 4px 0 0; font-size: 14px; color: #a1a1aa; line-height: 1.5;">
           Draft high-converting client proposals in under 60 seconds with clear scope boundaries and payment milestones so you never get stuck doing free revisions.
         </p>
       </div>
 
       <div style="margin-bottom: 18px; padding-left: 12px; border-left: 3px solid #34d399;">
-        <strong style="color: #34d399; font-size: 15px;">3. Calm Payment Follow-Ups:</strong>
+        <strong style="color: #34d399; font-size: 15px;">3. Pro Payment Follow-Ups:</strong>
         <p style="margin: 4px 0 0; font-size: 14px; color: #a1a1aa; line-height: 1.5;">
           Keep due dates visible and generate polite, professional WhatsApp and Email payment reminders so you never have to make awkward collection calls.
         </p>
@@ -155,7 +147,7 @@ const sendUserWelcomeEmail = async (user) => {
 
     const text = `Hi ${firstName},
 
-Welcome to ClientFlow AI! Your 30-day all-inclusive free workspace is now officially active.
+Welcome to ClientFlow AI! Your Free Forever workspace is ready. Manage 3 clients, create 5 invoices a month, download PDFs and track payments.
 
 ClientFlow AI is built India-first to solve the 3 biggest problems freelancers face every month:
 1. Professional Invoices with Direct UPI QR (GST compliant, HSN/SAC codes, CGST/SGST splits)
@@ -170,7 +162,7 @@ I am Ashieq, builder of ClientFlow AI. Reply directly to this email or chat with
 
 ClientFlow AI · UDYAM-TN-37-0055272 · support@clientflowai.in`;
 
-    return sendEmail(user.email, '👋 Welcome to ClientFlow AI – Your 30-Day Free Workspace is Ready', { html, text });
+    return sendEmail(user.email, '👋 Welcome to ClientFlow AI – Your Free Forever workspace is ready', { html, text });
 };
 
 /**

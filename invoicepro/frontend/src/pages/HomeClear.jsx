@@ -76,7 +76,7 @@ const faqs = [
   ['How do US, UK, and foreign clients pay?', 'They pay in USD, EUR, or GBP via credit/debit card, Wise, PayPal, or direct SWIFT international bank wire. Under Section 16 of the IGST Act, cross-border freelance service export is 100% zero-rated under LUT.'],
   ['How does the 1-Click Payment Tracker work?', 'When a client pays, toggle "Mark as Paid" with 1 click. ClientFlow AI instantly flags the invoice as paid, automatically pauses all pending WhatsApp/email payment chasers, and updates your monthly revenue analytics in real time.'],
   ['Does ClientFlow AI hold or escrow my money?', 'Never. We never touch, hold, or deduct any fees from your client money. When clients pay via UPI QR, Wise, or Bank Transfer, 100% of the funds go straight into your personal bank account. We only make money when you subscribe to our software Pro plan.'],
-  ['What happens to my data if my trial ends?', 'Your data is protected with HTTPS encryption in transit, hashed passwords, and JWT-based authentication. You retain full access to view, download, and export all your past invoices and client history to Excel anytime.']
+  ['Can I keep my invoices on Free Forever?', 'Your data is protected with HTTPS encryption in transit, hashed passwords, and JWT-based authentication. You retain full access to view, download, and export all your past invoices and client history to Excel anytime.']
 ];
 
 const trustBadges = [
@@ -176,12 +176,12 @@ export default function HomeClear() {
   };
 
   const accessMessage = !loggedIn
-    ? '30 days full access. No card required.'
+    ? 'Free Forever · 3 clients · 5 invoices per month'
     : isPro
       ? `${getPlanLabel(user)} is active.`
       : freeAccess.active
         ? `${freeAccess.daysLeft} day${freeAccess.daysLeft === 1 ? '' : 's'} left in your free access.`
-        : 'Your free access has ended. Review plans when you are ready.';
+        : 'Free Forever includes 5 invoices per month.';
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
@@ -232,7 +232,7 @@ export default function HomeClear() {
                     onClick={() => startWorkspace('hero_cta_bright')}
                     className="btn btn-primary py-4 px-8 rounded-xl text-sm font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-xl shadow-indigo-600/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                   >
-                    <span>{loggedIn ? 'Open Workspace' : 'Start 30 Days Free →'}</span>
+                    <span>{loggedIn ? 'Open Workspace' : 'Start Free Forever →'}</span>
                   </button>
 
                   {!loggedIn && (
@@ -263,7 +263,7 @@ export default function HomeClear() {
 
                 {/* Micro-trust copy */}
                 <p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#A1A1AA]">
-                  {accessMessage} · No credit card required · Free 30-day trial · Cancel anytime
+                  {accessMessage} · No credit card required · Upgrade anytime
                 </p>
                 {/* Quick Trust Highlights */}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
@@ -301,8 +301,8 @@ export default function HomeClear() {
                 {/* Stats Row - Perfect 2x2 grid on mobile, 4 across on desktop */}
                 <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 border-t border-slate-200/80 pt-6">
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
-                    <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">30 Days</p>
-                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">Full Free Trial</p>
+                    <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0</p>
+                    <p className="text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">Free Forever</p>
                   </div>
                   <div className="bg-white/60 dark:bg-[#1A1A1E] sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200/60">
                     <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0 / $0</p>
@@ -674,10 +674,10 @@ export default function HomeClear() {
                 onClick={() => startWorkspace('feature_grid_bright')}
                 className="btn btn-primary py-4 px-8 rounded-xl text-sm font-black uppercase tracking-wider"
               >
-                Start Free 30-Day Trial →
+                Start Free Forever →
               </button>
               <Link to="/payments" className="btn btn-secondary py-4 px-6 rounded-xl text-sm font-bold">
-                See Paid Plans After Trial
+                Compare Pro plans
               </Link>
             </div>
           </div>
@@ -726,27 +726,25 @@ export default function HomeClear() {
                 Try everything free. Pay only when it makes you money.
               </h2>
               <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-[#C4C4CC] leading-relaxed">
-                Zero commission on your client invoices. No card required for the 30-day free trial.
+                Zero commission on your client invoices. Start free without a card.
               </p>
             </div>
 
             <div className="mt-12 grid gap-8 md:grid-cols-2 max-w-4xl">
-              {/* Free Trial Card */}
+              {/* Free Forever Card */}
               <div className="rounded-3xl border border-slate-200 dark:border-[#38383F] bg-[#fbfbfe] dark:bg-[#1A1A1E] p-8 shadow-sm flex flex-col justify-between">
                 <div>
                   <span className="px-3 py-1 rounded-full bg-slate-200 dark:bg-[#242429] text-slate-700 dark:text-[#C4C4CC] text-[10px] font-black uppercase tracking-wider">
-                    Free Trial
+                    Free Forever
                   </span>
                   <h3 className="mt-4 text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0</h3>
-                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">Full 30-Day Unlocked Access · No Card Needed</p>
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">No expiry · No card needed</p>
 
                   <ul className="mt-6 space-y-3 text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
-                    <li className="flex items-center gap-2">✓ Plain English AI invoice creator (1 sec)</li>
-                    <li className="flex items-center gap-2">✓ Direct UPI QR (on web & PDF) — 0% cut</li>
-                    <li className="flex items-center gap-2">✓ International Wise / SWIFT wire rails</li>
-                    <li className="flex items-center gap-2">✓ Automatic WhatsApp & Email reminders</li>
-                    <li className="flex items-center gap-2">✓ 1-Click Legal Demand Notice generator</li>
-                    <li className="flex items-center gap-2">✓ 1-Click Excel / CA tax report export</li>
+                    <li className="flex items-center gap-2">✓ Up to 3 clients</li>
+                    <li>✓ 5 invoices per month</li>
+                    <li>✓ PDF downloads</li>
+                    <li>✓ Payment tracking</li>
                   </ul>
                 </div>
 
@@ -756,7 +754,7 @@ export default function HomeClear() {
                     onClick={() => startWorkspace('pricing_free_trial')}
                     className="w-full btn btn-secondary py-4 rounded-xl text-xs font-black uppercase tracking-wider"
                   >
-                    Start 30 Days Free →
+                    Start Free Forever →
                   </button>
                 </div>
               </div>
@@ -778,7 +776,8 @@ export default function HomeClear() {
                   <p className="text-xs font-bold text-slate-600 dark:text-[#A1A1AA] mt-1">Invoicing, payment tracking and proposals</p>
 
                   <ul className="mt-6 space-y-3 text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
-                    <li className="flex items-center gap-2">✓ Unlimited AI invoices & proposal contracts</li>
+                    <li className="flex items-center gap-2">✓ Unlimited clients and invoices</li>
+                    <li>✓ Recurring invoices and custom logos</li>
                     <li className="flex items-center gap-2">✓ Direct UPI QR & Wise foreign payout rails</li>
                     <li className="flex items-center gap-2">✓ 1-Click WhatsApp overdue chasers & escalation notices</li>
                     <li className="flex items-center gap-2">✓ 1-Click Legal Demand Notice generator</li>
@@ -852,7 +851,7 @@ export default function HomeClear() {
                   onClick={() => startWorkspace('final_cta_bright')}
                   className="w-full sm:w-auto btn btn-primary py-4 px-9 rounded-xl text-sm font-black uppercase tracking-wider"
                 >
-                  {loggedIn ? 'Open Workspace' : 'Start 30 Days Free →'}
+                  {loggedIn ? 'Open Workspace' : 'Start Free Forever →'}
                 </button>
                 <Link
                   to="/how-to-use"

@@ -48,7 +48,7 @@ const pages = {
     ],
     workflow: ['Enter client', 'Add service items', 'Preview total', 'Share invoice'],
     faqs: [
-      ['Is ClientFlow AI free to start?', 'Yes. Current launch access gives logged-in users the full software workflow free for 30 days.'],
+      ['Is ClientFlow AI free to start?', 'Yes. Free Forever includes 3 clients, 5 monthly invoices, PDF downloads and payment tracking.'],
       ['Can clients open invoices without login?', 'Yes. Public invoice links open in a normal browser.'],
       ['Can I use it on mobile?', 'Yes. The website is responsive for desktop and mobile screens.']
     ]

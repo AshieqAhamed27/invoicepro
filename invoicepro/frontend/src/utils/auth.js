@@ -176,8 +176,8 @@ export const hasProAccess = (user = getUser()) => {
 export const getPlanLabel = (user = getUser()) => {
   if (user?.role === 'admin') return 'Admin';
   if (getFreeAccessState(user).active) return `${FREE_FULL_ACCESS_DAYS}-Day Free Access`;
-  if (getFreeAccessState(user).expired) return 'Free Access Expired';
-  if (!user?.plan || user.plan === 'free') return 'Free';
+  if (getFreeAccessState(user).expired) return 'Free Forever';
+  if (!user?.plan || user.plan === 'free') return 'Free Forever';
   if (user.plan === 'trial') return 'Pro Trial';
   if (user.plan === 'early_access') return 'Early Access';
   if (user.plan === 'monthly') return 'Pro Monthly';

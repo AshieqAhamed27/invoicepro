@@ -1,3 +1,4 @@
+const { saveLimited } = require('../utils/freePlan');
 /**
  * Feature 4: Lead-to-Client Automation
  * Mount at: /api/leads/automation
@@ -165,7 +166,7 @@ router.post('/convert', protect, async (req, res) => {
       gst: gst || '',
     });
 
-    const savedClient = await newClient.save();
+    const savedClient = await saveLimited(req.user, {email: newClient.email}, () => newClient.save());
 
     // ── 4. Update Lead ───────────────────────────────────────────────────────
     const updatedLead = await Lead.findByIdAndUpdate(
@@ -184,6 +185,7 @@ router.post('/convert', protect, async (req, res) => {
       message: 'Lead successfully converted to client',
     });
   } catch (err) {
+    if (err.planStatus) return res.status(err.planStatus).json({message:err.message,limitReached:true});
     console.error('[POST /api/leads/automation/convert] Error:', err);
     return res.status(500).json({ message: 'Failed to convert lead to client', error: err.message });
   }

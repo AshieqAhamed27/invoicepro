@@ -26,19 +26,12 @@ const loadRazorpayScript = () => {
 const planData = {
   free: {
     id: 'free',
-    label: 'Free 30-Day Access',
-    badge: '30 Days Free Trial',
-    period: 'Full access for 30 days',
-    description: 'Experience the entire ClientFlow AI client-to-cash workspace completely free for 30 days. No credit card required.',
-    features: [
-      '30 days of full software access',
-      'AI Proposal Writer',
-      'GST Invoice Generator with Razorpay link creation',
-      'Client Finder',
-      'Profit Tracker',
-      'No auto-debit or hidden fees'
-    ],
-    ctaText: 'Start 30-Day Free Trial',
+    label: 'Free Forever',
+    badge: 'No expiry',
+    period: 'No subscription required',
+    description: 'Manage up to 3 clients and create 5 invoices per month without a card.',
+    features: ['3 clients', '5 invoices each month', 'Invoice PDFs', 'Payment tracking'],
+    ctaText: 'Open workspace',
     checkoutType: 'free'
   },
   monthly: {
@@ -51,7 +44,7 @@ const planData = {
       'Unlimited GST Invoices & Payment Links',
       'AI proposal writer',
       'Automated Payment Reminders',
-      'Client directory',
+      'Unlimited clients, recurring invoices and custom logos',
       'Outstanding and overdue invoice tracking',
       'Invoice PDF downloads'
     ],
@@ -67,9 +60,9 @@ const planData = {
     features: [
       'Everything included in Pro Monthly for 12 months',
       'One annual billing cycle',
-      'Priority Support via Email & WhatsApp',
-      'Dedicated Workroom templates',
-      'Early access to new AI feature releases'
+      'Unlimited clients and invoices',
+      'Recurring invoices and automatic reminders',
+      'Custom invoice logo'
     ],
     ctaText: 'Continue to payment',
     checkoutType: 'subscription'
@@ -132,12 +125,12 @@ function ActiveCheckout({ selectedPlanId }) {
       try {
         setLoading(true);
         trackEvent('start_free_trial', { plan: 'free' });
-        setSuccess('30-Day Free Trial Active! Redirecting to workspace...');
+        setSuccess('Opening your workspace...');
         setTimeout(() => {
           navigate('/client-flow');
         }, 1500);
       } catch (err) {
-        setError('Unable to activate free trial. Please try again.');
+        setError('Unable to open workspace. Please try again.');
       } finally {
         setLoading(false);
       }

@@ -1,3 +1,4 @@
+import { getUser, hasProAccess } from '../utils/auth';
 import { clientDirectory } from '../utils/clientDirectory';
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
@@ -38,7 +39,7 @@ export default function Clients() {
       setClients(list => [data, ...list]);
       form.reset();
       setMessage('Client saved. Choose this client when creating an invoice.');
-    } catch { setMessage('Could not save the client. Check your connection and retry.'); }
+    } catch (err) { setMessage(err.response?.data?.message || 'Could not save the client. Check your connection and retry.'); }
     finally { setSaving(false); }
   }
 
@@ -58,6 +59,7 @@ export default function Clients() {
             </h1>
             <p className="text-lg text-slate-600 dark:text-[#C4C4CC] font-medium leading-relaxed">
               Saved contacts and clients you have invoiced.
+              {getUser()?.freeForever && !hasProAccess() && <span className="block mt-2">Free Forever includes 3 clients across your directory and invoices. <Link className="underline" to="/payments">Compare plans</Link></span>}
             </p>
           </div>
           

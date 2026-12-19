@@ -34,17 +34,17 @@ const getSafeMarket = (value) => (
 const paymentOptions = [
   {
     id: 'free',
-    label: 'Free Trial',
-    badge: '30 DAYS FREE',
-    title: '30 days full software access',
-    detail: 'Try the complete lead-to-payment workflow, create GST invoices, and test AI tools on real client work for 30 days after login.',
+    label: 'Free Forever',
+    badge: 'NO EXPIRY',
+    title: 'Manage your first 3 clients',
+    detail: 'Save 3 clients, create 5 invoices each month, download PDFs and track payments.',
     bestFor: 'New users testing ClientFlow AI before committing to a paid software plan.',
-    cta: 'Start Free Access',
+    cta: 'Start Free Forever',
     tone: 'sky',
     points: [
-      'Full software access for 30 days — no credit card needed',
-      'GST invoicing, Razorpay links & AI proposal generator',
-      'Data is never locked — free read-only access & export anytime'
+      '5 invoices per calendar month',
+      'Download invoice PDFs',
+      'Track payments and outstanding balances'
     ]
   },
   {
@@ -52,14 +52,14 @@ const paymentOptions = [
     label: 'Pro Monthly',
     badge: 'POPULAR',
     title: 'Monthly flexible access',
-    detail: 'Full monthly access to all freelancer tools, GST invoicing, payment follow-up, and AI client workspace.',
+    detail: 'Unlimited clients and invoices, recurring invoices, automated reminders and custom branding.',
     bestFor: 'Active freelancers who want complete flexibility with monthly billing.',
     cta: 'Get Pro Monthly',
     tone: 'yellow',
     points: [
       'AI proposal writer and invoice tools',
       'Unlimited GST invoices, Razorpay links & payment reminders',
-      'Cancel or pause your subscription anytime from settings'
+      'Recurring invoices and your own invoice logo'
     ]
   },
   {
@@ -67,7 +67,7 @@ const paymentOptions = [
     label: 'Pro Annual',
     badge: 'ANNUAL',
     title: 'Yearly stable workflow',
-    detail: 'Full Pro access billed annually.',
+    detail: 'All Pro Monthly features, billed annually.',
     bestFor: 'Established freelancers and small studios managing recurring retainers.',
     cta: 'Get Pro Annual',
     tone: 'emerald',
@@ -87,10 +87,10 @@ const whyPay = [
 ];
 
 const checkoutSteps = [
-  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly or Pro Annual.'],
+  ['Choose payment type', 'Free Forever, Pro Monthly or Pro Annual.'],
   ['Login or signup', 'A workspace account is required so access can be attached to the correct user.'],
   ['Pay securely', 'Checkout runs through configured payment providers such as Razorpay.'],
-  ['Use the workflow', 'New users get 30 days free. After that, paid Pro software plans can be used when needed.']
+  ['Use the workflow', 'Stay free or upgrade for unlimited clients, unlimited invoices and automation.']
 ];
 
 const toneClass = {
@@ -104,7 +104,7 @@ const checkoutTypes = [
   {
     title: 'Freelance Workflow',
     label: 'Software subscription',
-    detail: 'Free 30-Day Trial, Pro Monthly, and Pro Annual software access.',
+    detail: 'Free Forever, Pro Monthly, and Pro Annual software access.',
     path: '/payments/freelance-workflow',
     cta: 'Open Workflow Payment',
     tone: 'yellow'
@@ -124,10 +124,12 @@ export default function PaymentsOverview() {
     return getSafeMarket(queryMarket || localStorage.getItem('billingMarket'));
   });
   const { plans, retry } = usePlanPrices(market);
+  const savings = plans?.monthly && plans?.yearly && plans.monthly.currency === plans.yearly.currency
+    ? Math.round(100 * (1 - plans.yearly.amount / (12 * plans.monthly.amount))) : 0;
 
   useDocumentMeta({
     title: `${COMPANY_NAME} Payment Center`,
-    description: 'Simple and transparent pricing for Indian freelancers. 30 days free access, Pro monthly and annual plans.',
+    description: 'Simple and transparent pricing for Indian freelancers. Free Forever, Pro monthly and annual plans.',
     path: '/payments'
   });
 
@@ -188,11 +190,11 @@ export default function PaymentsOverview() {
                 Transparent plans. Zero hidden fees.
               </h1>
               <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
-                Start with 30 days of full software access — no credit card required. Pick a software plan when you're ready to power your freelance career.
+                Start with Free Forever — no credit card required. Pick a software plan when you're ready to power your freelance career.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" onClick={startFree} className="btn btn-primary px-7 py-4 text-sm">
-                  {loggedIn ? 'Open Workspace' : 'Start 30 Days Free →'}
+                  {loggedIn ? 'Open Workspace' : 'Start Free Forever →'}
                 </button>
                 <a href="#software-plans" className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-7 py-4 text-center text-sm font-black uppercase tracking-widest text-slate-900 dark:text-[#F4F4F5] transition hover:bg-slate-50 dark:bg-[#161619]">
                   View Pro Plans ↓
@@ -210,7 +212,7 @@ export default function PaymentsOverview() {
                     onClick={() => updateMarket(id)}
                     className={`rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 ${
                       market === id
-                        ? 'border-yellow-300/45 bg-amber-50 text-slate-900 dark:text-[#F4F4F5]'
+                        ? 'border-yellow-300/45 bg-amber-50 dark:bg-amber-950 text-slate-900 dark:text-[#F4F4F5]'
                         : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-600 dark:text-[#C4C4CC] hover:border-slate-200 dark:border-[#38383F] hover:bg-slate-50 dark:bg-[#161619] hover:text-indigo-700 dark:text-[#C7D2FE]'
                     }`}
                   >
@@ -231,7 +233,7 @@ export default function PaymentsOverview() {
                 Choose the plan that fits your business.
               </h2>
               <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
-                All plans include full software capabilities: GST invoicing, Razorpay payment links, AI proposal writer, client deal rooms, and payment reminders.
+                Free Forever includes 3 clients and 5 invoices per month. Both Pro plans include unlimited clients and invoices, automatic reminders, recurring invoices and a custom invoice logo.
               </p>
               {loggedIn && freeAccessState.active && (
                 <p className="mt-3 text-sm font-black text-emerald-700 dark:text-[#6EE7B7]">
@@ -240,15 +242,15 @@ export default function PaymentsOverview() {
               )}
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 lg:grid-cols-3">
               {paymentOptions.map((option) => (
                 <div key={option.id} className={`relative flex flex-col justify-between rounded-[1.75rem] border p-6 transition-all hover:-translate-y-1 ${toneClass[option.tone] || toneClass.sky}`}>
                   <div>
                     <div className="flex items-center justify-between">
                       <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-600 dark:text-[#C4C4CC]">{option.label}</p>
                       {option.badge && (
-                        <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">
-                          {option.badge}
+                        <span className="rounded-full bg-amber-50 dark:bg-amber-950 border border-amber-200 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">
+                          {option.id === 'yearly' && savings > 0 ? 'SAVE ' + savings + '%' : option.badge}
                         </span>
                       )}
                     </div>
@@ -257,7 +259,7 @@ export default function PaymentsOverview() {
                     {plans && !plans[option.id] && option.id !== 'free' && <button type="button" onClick={retry} className="underline">Retry price check</button>}
                     <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{option.detail}</p>
                     <p className="mt-4 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-3 text-xs font-bold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">
-                      {option.bestFor}
+                      {option.id === 'yearly' && savings > 0 ? 'Save ' + savings + '% compared with 12 monthly payments.' : option.bestFor}
                     </p>
                     <div className="mt-5 grid gap-2">
                       {option.points.map((point) => (
