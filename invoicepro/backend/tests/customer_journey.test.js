@@ -47,7 +47,9 @@ test('signup, email handoff, duplicate rejection and login through real model ho
     assert.equal(result.code, 201);
     assert.ok(result.data.token);
     assert.equal(result.data.user.freeForever,true);
-    assert.equal(result.data.user.freeAccess.active,false);
+    assert.equal(result.data.user.freeAccess.active, true);
+    assert.equal(result.data.user.freeAccess.daysLeft, 30);
+    assert.equal(result.data.user.plan, 'free');
     assert.notEqual(record.password, body.password);
     assert.equal(result.data.user.password, undefined);
     await new Promise(resolve => setImmediate(resolve));
@@ -58,6 +60,7 @@ test('signup, email handoff, duplicate rejection and login through real model ho
     const login = await call(auth, '/login', body);
     assert.equal(login.code, 200);
     assert.ok(login.data.token);
+    assert.equal(+new Date(login.data.user.freeAccessExpiresAt), +new Date(result.data.user.freeAccessExpiresAt));
     User.collection.findOne.mock.mockImplementation(async () => { throw new Error('Simulated database outage'); });
     assert.equal((await call(auth, '/login', body)).code, 500);
     assert.equal(mail.length, 1);

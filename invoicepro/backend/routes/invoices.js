@@ -1222,7 +1222,7 @@ router.post('/recurring/run', async(req, res) => {
         processed += 1;
 
         try {
-            const user = await User.findById(schedule.user).select('plan planExpiresAt role freeAccessStartedAt freeAccessExpiresAt companyName name email address gstNumber upiId logo');
+            const user = await User.findById(schedule.user).select('plan planExpiresAt role freeForever freeAccessStartedAt freeAccessExpiresAt companyName name email address gstNumber upiId logo');
             if (!user) {
                 schedule.status = 'paused';
                 schedule.pauseReason = 'user_missing';

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import api from '../utils/api';
-import { getFreeAccessState, getPlanLabel, getUser, hasProAccess, isFreeFullAccessEnabled } from '../utils/auth';
+import { getFreeAccessState, getPlanLabel, getUser, hasProAccess } from '../utils/auth';
 import { COMPANY_SHORT_NAME, SUPPORT_EMAIL } from '../utils/company';
 import { trackEvent } from '../utils/analytics';
 
@@ -433,9 +433,8 @@ export default function Payment() {
   }, []);
 
   const fallbackPlanDetails = getFallbackPlanDetails(market);
-  const freeFullAccessEnabled = isFreeFullAccessEnabled();
   const freeAccessState = getFreeAccessState(accountUser);
-  const freeAccessActive = Boolean(freeFullAccessEnabled && freeAccessState.active);
+  const freeAccessActive = freeAccessState.active;
   const alternateMarket = market === 'global' ? 'india' : 'global';
   const alternatePlanDetails = getFallbackPlanDetails(alternateMarket);
   const current = serverPlanDetails[getSafePlan(plan)] || fallbackPlanDetails[getSafePlan(plan)];

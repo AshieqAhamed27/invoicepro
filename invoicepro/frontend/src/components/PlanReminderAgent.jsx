@@ -56,6 +56,8 @@ const getExpiryState = (user) => {
 
   // 2. 30-Day Free access check
   const freeAccess = getFreeAccessState(user);
+  // Free Forever is an active plan, so do not send daily renewal alerts after the trial.
+  if (user?.freeForever && freeAccess.expired) return { expired: false, expiringSoon: false };
   if (freeAccess?.expiresAt) {
     const expiresAt = new Date(freeAccess.expiresAt);
     const daysLeft = freeAccess.daysLeft ?? Math.ceil((expiresAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
@@ -79,6 +81,13 @@ const getExpiryState = (user) => {
 };
 
 const getReminderCopy = (user, expiryState) => {
+  if (user?.freeForever && expiryState.isFreeAccess) {
+    return {
+      title: 'Your Pro trial ends on ' + formatDate(expiryState.expiresAt),
+      body: 'You’ll switch to Free Forever automatically. Your records stay saved and you won’t be charged.',
+      tone: 'warning'
+    };
+  }
   const planLabel = expiryState.isFreeAccess ? '30-Day Free Access' : getPlanLabel(user);
 
   if (expiryState.expired) {
@@ -214,7 +223,7 @@ export default function PlanReminderAgent() {
             to="/payment"
             className="rounded-2xl bg-white dark:bg-[#1A1A1E] px-4 py-3 text-center text-xs font-black uppercase tracking-widest text-slate-950 dark:text-[#F4F4F5] transition hover:bg-zinc-100"
           >
-            Renew Pro
+            {user?.freeForever && expiryState.isFreeAccess ? 'Upgrade to Pro' : 'Renew Pro'}
           </Link>
           {notificationState === 'default' ? (
             <button

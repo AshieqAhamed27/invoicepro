@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { getFreeAccessState, getUser, hasProAccess, isFreeFullAccessEnabled, isLoggedIn, setPostLoginRedirect } from '../utils/auth';
+import { getFreeAccessState, getUser, hasProAccess, isLoggedIn, setPostLoginRedirect } from '../utils/auth';
 import useDocumentMeta from '../utils/useDocumentMeta';
 import { COMPANY_NAME, SUPPORT_EMAIL } from '../utils/company';
 import { trackCtaClick } from '../utils/analytics';
@@ -118,7 +118,6 @@ export default function PaymentsOverview() {
   const loggedIn = isLoggedIn();
   const user = loggedIn ? getUser() : null;
   const isPro = hasProAccess(user);
-  const freeFullAccessEnabled = isFreeFullAccessEnabled();
   const freeAccessState = getFreeAccessState(user);
   const [market, setMarket] = useState(() => {
     const queryMarket = new URLSearchParams(location.search).get('market');
@@ -191,11 +190,11 @@ export default function PaymentsOverview() {
                 Transparent plans. Zero hidden fees.
               </h1>
               <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
-                Start with Free Forever — no credit card required. Pick a software plan when you're ready to power your freelance career.
+                New accounts get 30 days of Pro free, then Free Forever. No credit card required.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" onClick={startFree} className="btn btn-primary px-7 py-4 text-sm">
-                  {loggedIn ? 'Open Workspace' : 'Start Free Forever →'}
+                  {loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}
                 </button>
                 <a href="#software-plans" className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] px-7 py-4 text-center text-sm font-black uppercase tracking-widest text-slate-900 dark:text-[#F4F4F5] transition hover:bg-slate-50 dark:bg-[#161619]">
                   View Pro Plans ↓
@@ -234,9 +233,9 @@ export default function PaymentsOverview() {
                 Choose the plan that fits your business.
               </h2>
               <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC] sm:text-base">
-                Start free with 3 clients and 5 invoices each month. Upgrade for unlimited invoicing and automated follow-ups.
+                Free Forever includes 3 clients and 5 invoices each month. Upgrade for unlimited invoicing and automated follow-ups.
               </p>
-              {loggedIn && freeAccessState.active && (
+              {loggedIn && !user?.freeForever && freeAccessState.active && (
                 <p className="mt-3 text-sm font-black text-emerald-700 dark:text-[#6EE7B7]">
                   Your free trial has {freeAccessState.daysLeft} day{freeAccessState.daysLeft === 1 ? '' : 's'} remaining.
                 </p>
@@ -274,16 +273,16 @@ export default function PaymentsOverview() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => startCheckout(option.id)}
+                    onClick={() => option.id === 'free' ? startFree() : startCheckout(option.id)}
                     className={`mt-6 w-full rounded-2xl px-5 py-4 text-sm font-black transition-all active:scale-95 ${
                       option.id === 'monthly'
                         ? 'bg-yellow-400 text-black hover:bg-yellow-300 shadow-lg shadow-yellow-400/10'
                         : 'border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-900 dark:text-[#F4F4F5] hover:bg-slate-100 dark:bg-[#242429]'
                     }`}
                   >
-                    {freeFullAccessEnabled && option.id !== 'free' && freeAccessState.active
-                      ? 'Free Window Active'
-                      : option.id === 'monthly' && isPro
+                    {option.id === 'free'
+                      ? (loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial')
+                      : option.id === 'monthly' && isPro && !freeAccessState.active
                         ? 'Open Workspace'
                         : option.cta}
                   </button>

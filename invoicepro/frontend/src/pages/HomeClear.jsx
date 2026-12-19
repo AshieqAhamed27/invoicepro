@@ -176,8 +176,8 @@ export default function HomeClear() {
   };
 
   const accessMessage = !loggedIn
-    ? 'Free Forever · 3 clients · 5 invoices per month'
-    : isPro
+    ? '30 days of Pro free · Then Free Forever · No card required'
+    : isPro && !freeAccess.active
       ? `${getPlanLabel(user)} is active.`
       : freeAccess.active
         ? `${freeAccess.daysLeft} day${freeAccess.daysLeft === 1 ? '' : 's'} left in your free access.`
@@ -232,7 +232,7 @@ export default function HomeClear() {
                     onClick={() => startWorkspace('hero_cta_bright')}
                     className="btn btn-primary py-4 px-8 rounded-xl text-sm font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-xl shadow-indigo-600/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                   >
-                    <span>{loggedIn ? 'Open Workspace' : 'Start Free Forever →'}</span>
+                    <span>{loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}</span>
                   </button>
 
                   {!loggedIn && (
@@ -674,7 +674,7 @@ export default function HomeClear() {
                 onClick={() => startWorkspace('feature_grid_bright')}
                 className="btn btn-primary py-4 px-8 rounded-xl text-sm font-black uppercase tracking-wider"
               >
-                Start Free Forever →
+                {loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}
               </button>
               <Link to="/payments" className="btn btn-secondary py-4 px-6 rounded-xl text-sm font-bold">
                 Compare Pro plans
@@ -738,7 +738,7 @@ export default function HomeClear() {
                     Free Forever
                   </span>
                   <h3 className="mt-4 text-4xl font-black text-slate-900 dark:text-[#F4F4F5]">₹0</h3>
-                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">No expiry · No card needed</p>
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">New accounts get Pro free for 30 days, then these limits apply. No card needed.</p>
 
                   <ul className="mt-6 space-y-3 text-xs font-bold text-slate-700 dark:text-[#C4C4CC]">
                     <li className="flex items-center gap-2">✓ Up to 3 clients</li>
@@ -754,7 +754,7 @@ export default function HomeClear() {
                     onClick={() => startWorkspace('pricing_free_trial')}
                     className="w-full btn btn-secondary py-4 rounded-xl text-xs font-black uppercase tracking-wider"
                   >
-                    Start Free Forever →
+                    {loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}
                   </button>
                 </div>
               </div>
@@ -851,7 +851,7 @@ export default function HomeClear() {
                   onClick={() => startWorkspace('final_cta_bright')}
                   className="w-full sm:w-auto btn btn-primary py-4 px-9 rounded-xl text-sm font-black uppercase tracking-wider"
                 >
-                  {loggedIn ? 'Open Workspace' : 'Start Free Forever →'}
+                  {loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}
                 </button>
                 <Link
                   to="/how-to-use"

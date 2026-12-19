@@ -329,7 +329,14 @@ const userSchema = new mongoose.Schema({
 // HASH PASSWORD
 // ==========================
 userSchema.pre('save', async function(next) {
-    if (this.isNew && !this.isDemo) this.freeForever = true;
+    if (this.isNew && !this.isDemo) {
+        this.freeForever = true;
+        // A one-time Pro window on the free plan. No billing or expiry job required.
+        if (this.plan === 'free' && this.role !== 'admin' && !this.freeAccessStartedAt && !this.freeAccessExpiresAt) {
+            this.freeAccessStartedAt = new Date();
+            this.freeAccessExpiresAt = new Date(this.freeAccessStartedAt.getTime() + 30 * 86400000);
+        }
+    }
     if (!this.isModified('password')) {
         return next();
     }

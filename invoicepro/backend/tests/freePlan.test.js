@@ -30,6 +30,16 @@ test('Free Forever limits, isolation, rollback, renewal and legacy records', {sk
   t.after(async()=>{try{assert.equal(mongoose.connection.name,db);await mongoose.connection.dropDatabase();}finally{await mongoose.disconnect();}});
   const owner=await User.create({name:'Example',email:'one@example.test',password:'test-only-secret'});
   assert.equal(owner.freeForever,true);
+  assert.equal(owner.freeAccessExpiresAt - owner.freeAccessStartedAt, 30 * 86400000);
+  assert.equal(hasPaidPlan(owner), true);
+  await saveLimited(owner, {invoice:true}, async()=>true);
+  owner.freeAccessStartedAt = new Date(Date.now() - 30 * 86400000);
+  owner.freeAccessExpiresAt = new Date();
+  await owner.save();
+  const expired = await User.findById(owner._id);
+  await ensureFreeAccessWindow(expired);
+  assert.equal(hasPaidPlan(expired), false);
+  assert.equal(hasPaidPlan({...expired.toObject(), plan:'yearly', planExpiresAt:new Date(Date.now()+86400000)}), true);
   const oldId=new mongoose.Types.ObjectId();
   await User.collection.insertOne({_id:oldId,plan:'free',name:'Existing',email:'old@example.test'});
   const legacy=await User.findById(oldId);

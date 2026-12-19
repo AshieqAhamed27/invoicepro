@@ -180,7 +180,7 @@ export default function Signup() {
                 Create Account.
               </h2>
               <p className="text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">
-                Free Forever includes 3 clients and 5 invoices per month. No card required.
+                Try Pro free for 30 days. Then switch automatically to Free Forever with 3 clients and 5 invoices per month. No card or automatic charge.
               </p>
             </div>
 

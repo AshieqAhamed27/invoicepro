@@ -44,23 +44,27 @@ const hasCurrentPaidPlan = (user) => {
 };
 
 const getFreeAccessState = (user) => {
+  // The legacy configurable window is independent of the 30-day signup trial.
+  const signupTrial = Boolean(user?.freeForever && user.freeAccessStartedAt && user.freeAccessExpiresAt);
+  const enabled = signupTrial || FREE_FULL_ACCESS_ENABLED;
+  const days = signupTrial ? 30 : FREE_FULL_ACCESS_DAYS;
   const startedAt = user?.freeAccessStartedAt ? new Date(user.freeAccessStartedAt) : null;
   const configuredExpiry = user?.freeAccessExpiresAt ? new Date(user.freeAccessExpiresAt) : null;
   const validStart = startedAt && !Number.isNaN(startedAt.getTime()) ? startedAt : null;
   const expiresAt = configuredExpiry && !Number.isNaN(configuredExpiry.getTime())
     ? configuredExpiry
     : validStart
-      ? new Date(validStart.getTime() + FREE_FULL_ACCESS_DAYS * DAY_MS)
+      ? new Date(validStart.getTime() + days * DAY_MS)
       : null;
   const daysLeft = expiresAt ? Math.ceil((expiresAt.getTime() - Date.now()) / DAY_MS) : 0;
 
   return {
-    enabled: FREE_FULL_ACCESS_ENABLED,
-    days: FREE_FULL_ACCESS_DAYS,
+    enabled,
+    days,
     startedAt: validStart,
     expiresAt,
-    active: Boolean(FREE_FULL_ACCESS_ENABLED && validStart && expiresAt && expiresAt > new Date()),
-    expired: Boolean(FREE_FULL_ACCESS_ENABLED && expiresAt && expiresAt <= new Date()),
+    active: Boolean(enabled && validStart && expiresAt && expiresAt > new Date()),
+    expired: Boolean(enabled && expiresAt && expiresAt <= new Date()),
     daysLeft: Math.max(daysLeft, 0)
   };
 };

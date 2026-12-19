@@ -44,8 +44,8 @@ export default function StickyTrialBar() {
         }}
       >
         <div className="min-w-0">
-          <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5] truncate">Start Free Forever</p>
-          <p className="text-xs font-medium text-slate-600 dark:text-[#C4C4CC] truncate">3 clients · 5 invoices per month</p>
+          <p className="text-sm font-black text-slate-900 dark:text-[#F4F4F5] truncate">Try Pro free for 30 days</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-[#C4C4CC] truncate">Then Free Forever</p>
         </div>
         <button
           type="button"

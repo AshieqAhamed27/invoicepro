@@ -131,13 +131,17 @@ export const getFreeAccessState = (user = getUser()) => {
     };
   }
 
+  // The legacy configurable window is independent of the 30-day signup trial.
+  const signupTrial = Boolean(user?.freeForever && user.freeAccessStartedAt && user.freeAccessExpiresAt);
+  const enabled = signupTrial || FREE_FULL_ACCESS_ENABLED;
+  const days = signupTrial ? 30 : FREE_FULL_ACCESS_DAYS;
   const startedAt = parseDate(user?.freeAccessStartedAt);
   const configuredExpiry = parseDate(user?.freeAccessExpiresAt);
   const provisional = false;
-  const expiresAt = configuredExpiry || (startedAt ? new Date(startedAt.getTime() + FREE_FULL_ACCESS_DAYS * DAY_MS) : null);
-  const daysLeft = expiresAt ? Math.ceil((expiresAt.getTime() - Date.now()) / DAY_MS) : FREE_FULL_ACCESS_DAYS;
+  const expiresAt = configuredExpiry || (startedAt ? new Date(startedAt.getTime() + days * DAY_MS) : null);
+  const daysLeft = expiresAt ? Math.ceil((expiresAt.getTime() - Date.now()) / DAY_MS) : days;
   const active = Boolean(
-    FREE_FULL_ACCESS_ENABLED &&
+    enabled &&
     user &&
     (
       provisional ||
@@ -146,13 +150,13 @@ export const getFreeAccessState = (user = getUser()) => {
   );
 
   return {
-    enabled: FREE_FULL_ACCESS_ENABLED,
-    days: FREE_FULL_ACCESS_DAYS,
+    enabled,
+    days,
     startedAt,
     expiresAt,
     provisional,
     active,
-    expired: Boolean(FREE_FULL_ACCESS_ENABLED && user && expiresAt && expiresAt <= new Date()),
+    expired: Boolean(enabled && user && expiresAt && expiresAt <= new Date()),
     daysLeft: Math.max(daysLeft, 0)
   };
 };
@@ -175,6 +179,7 @@ export const hasProAccess = (user = getUser()) => {
 
 export const getPlanLabel = (user = getUser()) => {
   if (user?.role === 'admin') return 'Admin';
+  if (user?.freeForever && getFreeAccessState(user).active) return '30-day Pro trial';
   if (getFreeAccessState(user).active) return `${FREE_FULL_ACCESS_DAYS}-Day Free Access`;
   if (getFreeAccessState(user).expired) return 'Free Forever';
   if (!user?.plan || user.plan === 'free') return 'Free Forever';

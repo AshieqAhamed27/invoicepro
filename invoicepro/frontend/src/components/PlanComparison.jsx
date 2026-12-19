@@ -1,4 +1,5 @@
 import React from 'react';
+import { getUser, getFreeAccessState, isLoggedIn } from '../utils/auth';
 
 const features = [
   ['Clients', '3', 'Unlimited'],
@@ -21,8 +22,16 @@ function valueLabel(value) {
 }
 
 export default function PlanComparison() {
+  const user = isLoggedIn() ? getUser() : null;
+  const trial = getFreeAccessState(user);
   return (
     <div className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+      {(!user || (user.freeForever && trial.active)) && (
+        <div className="bg-emerald-50 p-4 text-left text-sm text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+          <strong>{user ? 'Pro trial · ' + trial.daysLeft + (trial.daysLeft === 1 ? ' day left' : ' days left') : '30-day free Pro trial for new accounts'}</strong>
+          <p className="mt-1">All Pro features are included. Unless you upgrade, you switch automatically to Free Forever. Your records stay saved. No card required and no automatic charge.</p>
+        </div>
+      )}
       <table className="w-full table-fixed text-center text-[11px] leading-snug sm:text-sm">
         <caption className="p-4 text-left text-base font-bold">Compare plan features</caption>
         <thead className="bg-slate-100 dark:bg-slate-800">

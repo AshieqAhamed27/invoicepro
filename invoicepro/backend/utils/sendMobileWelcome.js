@@ -63,7 +63,7 @@ const getWelcomeMessageText = (name) => {
     const firstName = String(name || 'there').trim().split(' ')[0];
     return `👋 Hi ${firstName}, welcome to ClientFlow AI!
 
-Free Forever includes 3 clients, 5 invoices per month, PDF downloads and payment tracking. No card required.
+Try Pro free for 30 days. Then you switch automatically to Free Forever with 3 clients, 5 invoices per month, PDF downloads and payment tracking. No card required.
 
 Pro Monthly and Pro Annual include unlimited clients and invoices, recurring invoices, automatic reminders and a custom logo.
 
@@ -92,7 +92,7 @@ const sendUserWelcomeEmail = async (user) => {
       Hi <strong>${firstName}</strong>,
     </p>
     <p style="font-size: 15px; line-height: 1.6; color: #d4d4d8;">
-      Welcome to ClientFlow AI! Your <strong>Free Forever workspace</strong> is ready. Manage 3 clients, create 5 invoices a month, download PDFs and track payments.
+      Welcome to ClientFlow AI! Your 30-day Pro trial is active. Unless you upgrade, your account switches automatically to Free Forever with 3 clients and 5 invoices a month. Your records stay saved and you won’t be charged.
     </p>
     <p style="font-size: 15px; line-height: 1.6; color: #d4d4d8;">
       ClientFlow AI is built India-first to solve the 3 biggest problems freelancers face every month:
@@ -147,7 +147,7 @@ const sendUserWelcomeEmail = async (user) => {
 
     const text = `Hi ${firstName},
 
-Welcome to ClientFlow AI! Your Free Forever workspace is ready. Manage 3 clients, create 5 invoices a month, download PDFs and track payments.
+Welcome to ClientFlow AI! Your 30-day Pro trial is active. Unless you upgrade, your account switches automatically to Free Forever with 3 clients and 5 invoices a month. Your records stay saved and you won’t be charged.
 
 ClientFlow AI is built India-first to solve the 3 biggest problems freelancers face every month:
 1. Professional Invoices with Direct UPI QR (GST compliant, HSN/SAC codes, CGST/SGST splits)
@@ -162,7 +162,7 @@ I am Ashieq, builder of ClientFlow AI. Reply directly to this email or chat with
 
 ClientFlow AI · UDYAM-TN-37-0055272 · support@clientflowai.in`;
 
-    return sendEmail(user.email, '👋 Welcome to ClientFlow AI – Your Free Forever workspace is ready', { html, text });
+    return sendEmail(user.email, '👋 Welcome to ClientFlow AI – Your 30-day Pro trial is ready', { html, text });
 };
 
 /**
