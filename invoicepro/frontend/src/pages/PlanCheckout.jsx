@@ -1,6 +1,6 @@
 import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState, useEffect } from 'react';
-import { useParams, useLocation, useNavigate, Link } from 'react-router-dom';
+import { useParams, useLocation, useNavigate, Navigate, Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import api from '../utils/api';
@@ -73,21 +73,6 @@ const planData = {
     ],
     ctaText: 'Continue to payment',
     checkoutType: 'subscription'
-  },
-  founder90: {
-    id: 'founder90',
-    label: 'Founder 90-Day Pass',
-    badge: '90 DAYS',
-    period: 'one-time payment (90 days access)',
-    description: 'Exclusive 90-day access for early adopters. Enjoy 3 full months of full workspace capabilities with a single low payment.',
-    features: [
-      'Full Pro workspace access for 90 days',
-      'One-time payment — NO auto-recurring monthly subscription',
-      'Includes all AI tools, GST invoice generator & payment tracking',
-      'One-time checkout for 3 months of full Pro access'
-    ],
-    ctaText: 'Claim Founder Pass',
-    checkoutType: 'one_time'
   }
 };
 
@@ -95,13 +80,17 @@ const getSafeMarket = (value) => (String(value || '').toLowerCase() === 'global'
 
 export default function PlanCheckout() {
   const { planId } = useParams();
+  if (!Object.hasOwn(planData, planId)) return <Navigate replace to="/payments" />;
+  return <ActiveCheckout selectedPlanId={planId} />;
+}
+
+function ActiveCheckout({ selectedPlanId }) {
   const location = useLocation();
   const navigate = useNavigate();
   const loggedIn = isLoggedIn();
   const user = loggedIn ? getUser() : null;
   const isPro = hasProAccess(user);
 
-  const selectedPlanId = Object.hasOwn(planData, planId) ? planId : 'monthly';
   const plan = planData[selectedPlanId];
 
   const [market, setMarket] = useState(() => {
@@ -126,7 +115,7 @@ export default function PlanCheckout() {
   const unavailable = quote?.subscriptionReady === false;
   const priceDisplay = free ? 'Free' : quote?.display || (plans ? 'Price unavailable' : 'Checking price…');
   const oneTime = quote?.checkoutType === 'one_time';
-  const singlePeriod = oneTime && selectedPlanId !== 'founder90';
+  const singlePeriod = oneTime;
 
   const handleCheckout = async () => {
     setError('');

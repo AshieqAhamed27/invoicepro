@@ -34,18 +34,9 @@ const planDetails = {
     amount: 1999,
     currency: "INR",
     label: "Pro Annual",
-    note: "1 full year of Pro workspace access for just ₹1,999 (~₹166/month) — save over 67% vs paying monthly.",
+    note: "Full Pro workspace access for one year, billed annually.",
     duration: "Billed every 365 days",
     amountSource: "fallback"
-  },
-  founder90: {
-    amount: 799,
-    currency: "INR",
-    label: "Founder 90 Days",
-    note: "90 days of full Pro access — one-time payment with zero auto-recurring renewals. Best deal for freelancers starting out.",
-    duration: "Valid for 90 days · One-time payment",
-    amountSource: "fallback",
-    checkoutType: "one_time"
   }
 };
 
@@ -61,17 +52,10 @@ const globalPlanDetails = {
     amount: 89,
     currency: "USD",
     amountSource: "fallback"
-  },
-  founder90: {
-    ...planDetails.founder90,
-    amount: 19,
-    currency: "USD",
-    amountSource: "fallback",
-    checkoutType: "one_time"
   }
 };
 
-const getSafePlan = (value) => (planDetails[value] ? value : 'monthly');
+const getSafePlan = (value) => (Object.hasOwn(planDetails, value) ? value : 'monthly');
 const getSafeMarket = (value) => (String(value || '').toLowerCase() === 'global' ? 'global' : 'india');
 
 const getMarketFromSearch = (search = '') => {
@@ -114,14 +98,13 @@ const getDurationLabel = (durationDays = 30, checkoutType = 'subscription') => {
   const days = Number(durationDays || 30);
   if (checkoutType === 'one_time') return `Valid for ${days} days`;
   if (days === 365) return "Billed every 365 days";
-  if (days === 90) return "Valid for 90 days";
   if (days === 7) return "Valid for 7 days";
   return "Billed every 30 days";
 };
 
 const mapPlansById = (plans = [], fallbackPlans = planDetails) =>
   plans.reduce((acc, plan) => {
-    if (plan?.id) {
+    if (plan?.id && Object.hasOwn(fallbackPlans, plan.id)) {
       acc[plan.id] = {
         ...fallbackPlans[plan.id],
         amount: Number(plan.amount || 0),
@@ -181,15 +164,6 @@ const planFeatureDetails = {
       'Better value than paying monthly for the whole year',
       'Useful for repeat clients, retainers, long projects, and stable income tracking',
       'Keeps the same client-to-payment system active without monthly decision pressure'
-    ]
-  },
-  founder90: {
-    title: 'Founder access includes',
-    fit: 'Best when you want a short paid test before monthly or yearly.',
-    features: [
-      'Full workflow access for 90 days',
-      'One-time checkout instead of recurring billing',
-      'Enough time to test the workflow with real client work'
     ]
   }
 };
@@ -297,7 +271,7 @@ const SimplePaymentCheckout = ({
           <ol className="mt-8 grid gap-3 sm:grid-cols-3">
             {[
               ['1', 'Try free first', 'Use the complete workflow for 30 days.'],
-              ['2', 'Choose your plan', 'Pick monthly, yearly, or the 90-day offer.'],
+              ['2', 'Choose your plan', 'Choose monthly or yearly billing.'],
               ['3', 'Pay with Razorpay', 'Use UPI, cards, netbanking, or supported global cards.']
             ].map(([number, title, text]) => <li key={number} className="rounded-2xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-5"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-300 text-sm font-black text-slate-950 dark:text-[#F4F4F5]">{number}</span><h2 className="mt-4 text-lg font-black text-slate-900 dark:text-[#F4F4F5]">{title}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{text}</p></li>)}
           </ol>
@@ -306,7 +280,7 @@ const SimplePaymentCheckout = ({
 
           <section className="mt-10 rounded-3xl border border-slate-200 dark:border-[#38383F] bg-[#0d1119] p-5 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE]">Step 2 of 3</p><h2 className="mt-2 text-2xl font-black">Choose software access</h2><p className="mt-2 text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">All plans include the same core client-to-payment workflow. Choose how long you want access.</p></div><div className="flex rounded-xl border border-slate-200 dark:border-[#38383F] p-1 text-xs font-black"><button type="button" onClick={() => onSelectMarket('india')} className={`rounded-lg px-3 py-2 ${market === 'india' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>India (₹)</button><button type="button" onClick={() => onSelectMarket('global')} className={`rounded-lg px-3 py-2 ${market === 'global' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>International ($)</button></div></div>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950 dark:text-[#F4F4F5]">SELECTED</span>}</div><p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p><p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950 dark:text-[#F4F4F5]">SELECTED</span>}</div><p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p><p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
           </section>
 
           <section className="mt-6 grid gap-6 rounded-3xl border border-amber-200 bg-yellow-300/[0.06] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -717,7 +691,7 @@ export default function Payment() {
           localStorage.setItem('user', JSON.stringify(verifyRes.data.user));
         }
 
-        alert('Founder offer activated');
+        alert('Plan activated');
         window.location.href = '/client-flow';
         return;
       }
@@ -767,7 +741,7 @@ export default function Payment() {
               checkout_type: 'one_time'
             });
 
-            alert('Founder offer activated');
+            alert('Plan activated');
             window.location.href = '/client-flow';
           } catch (verifyErr) {
             alert(verifyErr?.response?.data?.message || 'Payment verification failed');
@@ -1347,7 +1321,7 @@ export default function Payment() {
 
              <div className="mt-8 p-8 rounded-[2rem] border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619]">
                 <p className="text-[10px] font-bold text-slate-500 dark:text-[#A1A1AA] leading-relaxed uppercase tracking-widest text-center">
-                  Use early access to test the full workflow, the founder offer for 90-day paid access, or monthly billing for repeat subscribers.
+                  Try the full workflow during free access, then choose monthly or yearly billing.
                 </p>
              </div>
           </aside>

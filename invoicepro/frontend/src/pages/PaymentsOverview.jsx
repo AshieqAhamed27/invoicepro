@@ -63,21 +63,6 @@ const paymentOptions = [
     ]
   },
   {
-    id: 'founder90',
-    label: 'Founder 90-Day Pass',
-    badge: 'ONE-TIME PASS',
-    title: '90 days of access',
-    detail: 'Get 90 days of full Pro software access. One-time checkout with zero auto-recurring renewals.',
-    bestFor: 'Freelancers testing the full workflow across multiple project cycles.',
-    cta: 'Claim Founder Pass',
-    tone: 'purple',
-    points: [
-      '90 days of full Pro workspace access',
-      'Single payment at checkout',
-      'No automatic renewal'
-    ]
-  },
-  {
     id: 'yearly',
     label: 'Pro Annual',
     badge: 'ANNUAL',
@@ -102,7 +87,7 @@ const whyPay = [
 ];
 
 const checkoutSteps = [
-  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly, Founder 90-Day Pass or Pro Annual.'],
+  ['Choose payment type', 'Free 30-Day Trial, Pro Monthly or Pro Annual.'],
   ['Login or signup', 'A workspace account is required so access can be attached to the correct user.'],
   ['Pay securely', 'Checkout runs through configured payment providers such as Razorpay.'],
   ['Use the workflow', 'New users get 30 days free. After that, paid Pro software plans can be used when needed.']
@@ -187,7 +172,6 @@ export default function PaymentsOverview() {
     if (!quote) return plans ? 'Price unavailable' : 'Checking price…';
     if (option.id === 'monthly') return quote.display + '/month';
     if (option.id === 'yearly') return quote.display + '/year';
-    if (option.id === 'founder90') return quote.display + '/90 days';
     return '';
   };
 
@@ -256,7 +240,7 @@ export default function PaymentsOverview() {
               )}
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-5 md:grid-cols-3">
               {paymentOptions.map((option) => (
                 <div key={option.id} className={`relative flex flex-col justify-between rounded-[1.75rem] border p-6 transition-all hover:-translate-y-1 ${toneClass[option.tone] || toneClass.sky}`}>
                   <div>
@@ -288,7 +272,7 @@ export default function PaymentsOverview() {
                     type="button"
                     onClick={() => startCheckout(option.id)}
                     className={`mt-6 w-full rounded-2xl px-5 py-4 text-sm font-black transition-all active:scale-95 ${
-                      option.id === 'monthly' || option.id === 'founder90'
+                      option.id === 'monthly'
                         ? 'bg-yellow-400 text-black hover:bg-yellow-300 shadow-lg shadow-yellow-400/10'
                         : 'border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] text-slate-900 dark:text-[#F4F4F5] hover:bg-slate-100 dark:bg-[#242429]'
                     }`}

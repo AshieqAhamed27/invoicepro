@@ -102,7 +102,7 @@ const planDetails = {
 
 const normalizePlan = (plan) => {
     const safePlan = String(plan || '').toLowerCase();
-    return planDetails[safePlan] ? safePlan : null;
+    return Object.hasOwn(planDetails, safePlan) ? safePlan : null;
 };
 
 const getPlanAmount = (plan, fallbackAmount = 0, market = 'india') => {
@@ -378,8 +378,10 @@ const resolvePlanPricing = async(normalizedPlan, options = {}) => {
     });
 };
 
+// Retain retired plan metadata for existing payments, webhooks and reports.
+const availablePlans = ['monthly', 'yearly'];
 const resolveAllPlanPricing = async(market = 'india') => Promise.all(
-    Object.keys(planDetails).map((id) => resolvePlanPricing(id, { market }))
+    availablePlans.map((id) => resolvePlanPricing(id, { market }))
 );
 
 const mapSubscriptionEntity = (entity = {}) => ({
@@ -669,6 +671,9 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
         const { plan } = req.body;
         const market = normalizeMarket(req.body?.market);
         const normalizedPlan = normalizePlan(plan);
+        if (normalizedPlan && !availablePlans.includes(normalizedPlan)) {
+            return res.status(410).json({ message: 'This plan is no longer available. Choose Monthly or Yearly.' });
+        }
         if (!normalizedPlan) return res.status(400).json({ message: 'Invalid plan' });
         if (planDetails[normalizedPlan].checkoutType === 'one_time') {
             return res.status(400).json({ message: 'This plan uses one-time checkout, not subscription checkout.' });
@@ -994,6 +999,9 @@ router.post('/razorpay/order', protect, async(req, res) => {
         const { plan } = req.body;
         const market = normalizeMarket(req.body?.market);
         const normalizedPlan = normalizePlan(plan);
+        if (normalizedPlan && !availablePlans.includes(normalizedPlan)) {
+            return res.status(410).json({ message: 'This plan is no longer available. Choose Monthly or Yearly.' });
+        }
         if (!normalizedPlan) return res.status(400).json({ message: 'Invalid plan' });
         let selectedPlan;
         try {
@@ -1244,6 +1252,7 @@ router.post('/razorpay/verify', protect, async(req, res) => {
         const { plan, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
         const normalizedPlan = normalizePlan(plan);
         if (!normalizedPlan) return res.status(400).json({ message: 'Invalid plan' });
+        if (process.env.PAYMENT_SIMULATION === 'true' && !availablePlans.includes(normalizedPlan)) return res.status(410).json({ message: 'This plan is no longer available.' });
         if (!razorpay_payment_id) return res.status(400).json({ message: 'Payment ID is required' });
 
         // Atomic replay prevention across users: check globally first
@@ -1346,6 +1355,9 @@ router.post('/request', protect, upload.single('screenshot'), async(req, res) =>
     try {
         const { plan } = req.body;
         const normalizedPlan = normalizePlan(plan);
+        if (normalizedPlan && !availablePlans.includes(normalizedPlan)) {
+            return res.status(410).json({ message: 'This plan is no longer available. Choose Monthly or Yearly.' });
+        }
         if (!req.file) return res.status(400).json({ message: 'File required' });
         if (!normalizedPlan) return res.status(400).json({ message: 'Invalid plan' });
 

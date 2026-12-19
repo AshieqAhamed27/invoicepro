@@ -170,3 +170,24 @@ test('monthly and annual subscription verification keep the purchased term', asy
         assert.ok(user.planExpiresAt > Date.now() + (plan === 'monthly' ? 29 : 364) * 86400000);
     }
 });
+
+test('retired Founder plan rejects new orders, subscriptions and manual requests', async () => {
+    for (const path of ['/razorpay/order', '/razorpay/subscription', '/request']) {
+        for (const market of ['india','global']) {
+            const res = await call(payment,path,{plan:'Founder90',market},{});
+            assert.equal(res.code,410);
+        }
+    }
+});
+
+test('public plan list shows only monthly and yearly in both markets', async t => {
+    const previous = process.env.PAYMENT_SIMULATION;
+    process.env.PAYMENT_SIMULATION = 'true';
+    t.after(() => { process.env.PAYMENT_SIMULATION = previous; });
+    const route = payment.stack.find(layer => layer.route?.path === '/plans').route;
+    for (const market of ['india', 'global']) {
+        let result;
+        await route.stack.at(-1).handle({ query: { market } }, { json(data) { result = data; } });
+        assert.deepEqual(result.plans.map(item => item.id), ['monthly','yearly']);
+    }
+});
