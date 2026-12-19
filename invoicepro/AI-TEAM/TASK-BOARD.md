@@ -24,6 +24,7 @@
 | HQ-14 | Done | developer | Measure second-week invoicing and first-week checkout overlap, with targeted follow-up tasks. |
 | HQ-15 | Done | developer | Add private alerts and compare two completed business weeks in India time. |
 | HQ-16 | Done | developer | Bound AI brief attempts and verify owner access, review retries, database integration and release checks. |
+| HQ-17 | Done | developer | Email the founder one private summary per daily review cycle. |
 
 ## Progress
 
@@ -62,3 +63,5 @@
 2026-12-16 HQ-14 published at a94b0de. HQ-15 weekly totals and alerts passed local database and browser checks.
 
 2026-12-16 HQ-15 published at 478a72d. HQ-16 local checks passed, including concurrent reviews and budget rollover.
+
+2026-12-19 HQ-17 - Founder delivery and duplicate checks passed with a simulated provider. Verify Gmail after deployment.

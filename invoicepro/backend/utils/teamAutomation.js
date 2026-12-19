@@ -1,3 +1,4 @@
+const { deliverReport } = require('./teamReport');
 const { weeklyReport, founderAlerts } = require('./teamWeekly');
 const mongoose = require('mongoose');
 const crypto = require('node:crypto');
@@ -15,6 +16,7 @@ const Status = mongoose.model('FounderAutomation', new mongoose.Schema({
   paused: { type: Boolean, default: false },
   cycle: String, checkedAt: Date, metrics: Object, result: String,
   aiMonth: String, aiAttempts: Number, briefBudget: Object,
+  emailCycle: String, emailState: String, emailUpdatedAt: Date,
   weekly: Object, alerts: [String],
   lastRuns: Array, runsAt: Date,
   brief: String, briefSource: String, decision: String, briefId: String, aiCycle: String,
@@ -209,7 +211,12 @@ function start(server) {
     try {
       const owners = await User.find({ role:'admin', isBanned: { $ne:true }, isDemo: { $ne:true } }).select('email').lean();
       for (const owner of owners) {
-        if (isAdminEmail(owner.email)) await review(owner._id, mongoose.model('FounderTask'));
+        if (!isAdminEmail(owner.email)) continue;
+        try {
+          const now = new Date();
+          await review(owner._id, mongoose.model('FounderTask'), false, now);
+          await deliverReport(Status, owner, cycleAt(now));
+        } catch { console.warn('Team HQ owner review or report failed.'); }
       }
     } catch { console.warn('Team HQ review failed. Will retry on next check.'); }
   }

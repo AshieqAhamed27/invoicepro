@@ -160,6 +160,7 @@ module.exports = {
   requirePro,
   hasPaidPlan,
   isAdminEmail,
+  isPrimaryFounder: email => normalizeEmail(email) === DEFAULT_ADMIN_EMAILS[0],
   isFreeFullAccessEnabled,
   syncAdminRole
 };

@@ -83,3 +83,7 @@ Added private alerts and a weekly comparison for signups, invoicing, checkout, p
 ## 2026-12-16 HQ-16 local self-review
 
 All 40 backend tests passed including MongoDB, owner separation, simultaneous reviews, failed provider attempts and monthly reset. Frontend build and isolated Chrome checks passed in both themes at phone and desktop widths. Providers were mocked. No paid calls or live payments. The last observed hosted check covered Phase 8. Confirm the new revision separately after release.
+
+## 2026-12-19 HQ-17 local self-review
+
+Added daily founder-only delivery through the existing mail service. 40 backend tests passed, including simulated provider failure and duplicate scheduling. Two MongoDB tests skipped without a disposable server. No additional AI requests.
