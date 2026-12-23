@@ -1,3 +1,4 @@
+import FestiveCountdown from '../components/FestiveCountdown';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -195,6 +196,7 @@ export default function HomeClear() {
       <Navbar />
 
       <main className="relative z-10">
+        <FestiveCountdown />
         {/* ═════════════════════════════════════════════
             HERO SECTION WITH PARALLAX & LIVE SIMULATOR
         ═════════════════════════════════════════════ */}

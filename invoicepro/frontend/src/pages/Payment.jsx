@@ -1,3 +1,4 @@
+import FestiveMethod, { useFestiveMethod } from '../components/FestiveMethod';
 import FestivePrice from '../components/FestivePrice';
 import PlanComparison from '../components/PlanComparison';
 import React, { useState, useEffect } from 'react';
@@ -240,6 +241,7 @@ const SimplePaymentCheckout = ({
   market,
   plans,
   current,
+  choice,
   pricingLoading,
   pricingWarning,
   pricingBlocked,
@@ -261,7 +263,7 @@ const SimplePaymentCheckout = ({
       ? 'Opening checkout…'
       : current.checkoutType === 'one_time'
         ? `Pay ${formatMoney(current.amount, current.currency)} once`
-        : `Pay securely with Razorpay`;
+        : current.offer ? 'Continue with UPI' : choice.regular ? 'Continue at regular price' : 'Pay securely with Razorpay';
 
   return (
     <div className="premium-page min-h-screen">
@@ -288,8 +290,9 @@ const SimplePaymentCheckout = ({
             <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950">SELECTED</span>}</div>{details.offer ? <FestivePrice plan={details} /> : <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p>}<p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.offer ? 'Recurring subscription' : details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
           </section>
 
+          <FestiveMethod choice={choice} disabled={loading || pricingLoading} />
           <section className="mt-6 grid gap-6 rounded-3xl border border-amber-200 bg-yellow-300/[0.06] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div><p className="text-xs font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">Step 3 of 3</p><h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">Pay for {current.label}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-700 dark:text-[#C4C4CC]">{pricingLoading ? 'We are checking the current price.' : current.offer ? 'First payment ' + formatMoney(current.offer.firstAmount, current.currency) + ', then ' + formatMoney(current.amount, current.currency) + (plan === 'monthly' ? '/month.' : '/year.') : `${formatMoney(current.amount, current.currency)} · ${current.duration}.`} After payment, your Pro access starts immediately.</p><p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">Secure checkout by Razorpay. You can use UPI, cards, and netbanking in India. You can manage or cancel an active subscription from this page.</p></div>
+            <div><p className="text-xs font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">Step 3 of 3</p><h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">Pay for {current.label}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-700 dark:text-[#C4C4CC]">{pricingLoading ? 'We are checking the current price.' : current.offer ? 'First payment ' + formatMoney(current.offer.firstAmount, current.currency) + ', then ' + formatMoney(current.amount, current.currency) + (plan === 'monthly' ? '/month.' : '/year.') : `${formatMoney(current.amount, current.currency)} · ${current.duration}.`} After payment, your Pro access starts immediately.</p><p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">Secure checkout by Razorpay. {current.offer ? 'This discount requires UPI.' : 'Choose a supported payment method in Razorpay.'} You can manage or cancel an active subscription from this page.</p></div>
             <button type="button" onClick={onCheckout} disabled={checkoutDisabled} className="rounded-xl bg-yellow-300 px-7 py-4 text-sm font-black uppercase tracking-wide text-slate-950 dark:text-[#F4F4F5] transition hover:bg-yellow-200 disabled:cursor-not-allowed disabled:opacity-60">{checkoutLabel}</button>
           </section>
 
@@ -440,7 +443,8 @@ export default function Payment() {
   const freeAccessActive = freeAccessState.active;
   const alternateMarket = market === 'global' ? 'india' : 'global';
   const alternatePlanDetails = getFallbackPlanDetails(alternateMarket);
-  const current = serverPlanDetails[getSafePlan(plan)] || fallbackPlanDetails[getSafePlan(plan)];
+  const choice = useFestiveMethod(serverPlanDetails[getSafePlan(plan)] || fallbackPlanDetails[getSafePlan(plan)]);
+  const current = choice.price;
   const currentPlanReady = current.checkoutType === 'one_time' || current.subscriptionReady;
   const checkoutDisabled = loading || pricingLoading || pricingBlocked || !currentPlanReady;
   const earlyAccessAlreadyUsed = Boolean(accountUser?.earlyAccessUsedAt);
@@ -787,8 +791,7 @@ export default function Payment() {
       });
 
       const subscriptionRes = await api.post('/payment/razorpay/subscription', {
-        offerCode: current.offer?.code,
-        firstAmount: current.offer?.firstAmount,
+        ...choice.fields,
         plan: selectedPlan,
         market
       });
@@ -798,7 +801,7 @@ export default function Payment() {
       const simulation = Boolean(subscriptionRes.data?.simulation);
       const serverPlan = subscriptionRes.data?.plan;
 
-      if (serverPlan?.offer?.firstAmount !== current.offer?.firstAmount) throw new Error('Price changed. Refresh to review pricing.');
+      if (serverPlan?.amount !== current.amount || serverPlan?.currency !== current.currency || serverPlan?.offer?.firstAmount !== current.offer?.firstAmount) throw new Error('Price changed. Refresh to review pricing.');
       if (!subscription?.id) {
         throw new Error("Invalid subscription response");
       }
@@ -842,6 +845,7 @@ export default function Payment() {
         key: keyId,
         name: COMPANY_SHORT_NAME,
         description: `${serverPlan?.label || 'Pro'} Subscription`,
+        ...choice.options,
         subscription_id: subscription.id,
         prefill: {
           name: getUser()?.name || '',
@@ -928,6 +932,7 @@ export default function Payment() {
     market={market}
     plans={serverPlanDetails}
     current={current}
+    choice={choice}
     pricingLoading={pricingLoading}
     pricingWarning={pricingWarning}
     pricingBlocked={pricingBlocked}

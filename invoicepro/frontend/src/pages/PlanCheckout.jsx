@@ -1,3 +1,4 @@
+import FestiveMethod, { useFestiveMethod } from '../components/FestiveMethod';
 import FestivePrice from '../components/FestivePrice';
 import PlanComparison from '../components/PlanComparison';
 import { usePlanPrices } from '../utils/usePlanPrices';
@@ -105,7 +106,8 @@ function ActiveCheckout({ selectedPlanId }) {
 
   useEffect(() => { trackEvent('checkout_opened', { plan: selectedPlanId, market }); }, [selectedPlanId, market]);
   const { plans, retry } = usePlanPrices(market);
-  const quote = plans?.[selectedPlanId];
+  const choice = useFestiveMethod(plans?.[selectedPlanId]);
+  const quote = choice.price;
   const free = plan.checkoutType === 'free';
   const unavailable = quote?.subscriptionReady === false;
   const priceDisplay = free ? 'Free' : quote?.display || (plans ? 'Price unavailable' : 'Checking price…');
@@ -154,8 +156,7 @@ function ActiveCheckout({ selectedPlanId }) {
 
       const res = await api.post(endpoint, {
         plan: selectedPlanId,
-        offerCode: quote.offer?.code,
-        firstAmount: quote.offer?.firstAmount,
+        ...choice.fields,
         market
       });
 
@@ -187,6 +188,7 @@ function ActiveCheckout({ selectedPlanId }) {
       }
 
       const razorpayOptions = {
+        ...choice.options,
         key: keyId,
         name: COMPANY_SHORT_NAME,
         description: plan.label,
@@ -339,6 +341,7 @@ function ActiveCheckout({ selectedPlanId }) {
             </div>
           )}
 
+          <FestiveMethod choice={choice} disabled={loading} />
           {/* Action Button */}
           <div className="flex flex-col gap-3">
             <button
@@ -352,7 +355,7 @@ function ActiveCheckout({ selectedPlanId }) {
                   <span>Processing...</span>
                 </>
               ) : (
-                <span>{plan.ctaText}</span>
+                <span>{choice.regular ? 'Continue at regular price' : quote?.offer ? 'Continue with UPI' : plan.ctaText}</span>
               )}
             </button>
             <p className="text-center text-xs text-slate-500">

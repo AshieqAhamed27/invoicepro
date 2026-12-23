@@ -703,7 +703,12 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
             });
         }
 
-        const offer = festiveOffer(selectedPlan, req.user);
+        // Explicit regular checkout never carries an offer or its UPI restriction.
+        const standard = req.body.paymentChoice === 'standard';
+        if (standard && (req.body.regularAmount !== selectedPlan.amount || req.body.offerCode || req.body.firstAmount != null)) {
+            return res.status(409).json({ message: 'Refresh and confirm the regular price before paying.' });
+        }
+        const offer = standard ? null : festiveOffer(selectedPlan, req.user);
         if ((req.body.offerCode || null) !== (offer?.quote.code || null) ||
             (offer && req.body.firstAmount !== offer.quote.firstAmount)) {
             return res.status(409).json({ message: 'The offer changed. Refresh to review the current price before paying.' });

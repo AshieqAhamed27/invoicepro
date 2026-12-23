@@ -74,6 +74,16 @@ test('checkout binds confirmed Razorpay offer to existing plan and rejects stale
     assert.equal(sent.plan_id,'plan_month');
     assert.equal(saved.firstCycleAmount,149);
     assert.equal(saved.amount,299);
+    const regular = {plan:'monthly',market:'india',paymentChoice:'standard',regularAmount:299};
+    assert.equal((await call(path,{...regular,regularAmount:149})).code,409);
+    assert.equal((await call(path,{...regular,...body})).code,409);
+    const card = await call(path,regular);
+    assert.equal(card.code,200);
+    assert.equal(card.data.plan.offer,undefined);
+    assert.equal(sent.offer_id,undefined);
+    assert.equal(sent.expire_by,undefined);
+    assert.equal(saved.firstCycleAmount,undefined);
+    assert.equal(saved.amount,299);
     confirm=false;
     assert.equal((await call(path,body)).code,502);
     Date.now.mock.mockImplementation(()=>end);

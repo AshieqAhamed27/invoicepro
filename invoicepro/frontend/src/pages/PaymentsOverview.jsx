@@ -195,7 +195,7 @@ export default function PaymentsOverview() {
               </p>
               {(plans?.monthly?.offer || plans?.yearly?.offer) && (
                 <a href="#software-plans" className="mt-5 block rounded-xl bg-emerald-100 px-4 py-3 font-bold text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
-                  Christmas &amp; New Year offer · Save on your first Pro payment through 5 Jan 2027 (IST). View offer ↓
+                  Christmas &amp; New Year offer · Save on your first Pro payment with UPI only through 5 Jan 2027 (IST). View offer ↓
                 </a>
               )}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
