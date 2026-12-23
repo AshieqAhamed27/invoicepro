@@ -1,3 +1,4 @@
+import FestivePrice from '../components/FestivePrice';
 import PlanComparison from '../components/PlanComparison';
 import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState } from 'react';
@@ -124,7 +125,7 @@ export default function PaymentsOverview() {
     return getSafeMarket(queryMarket || localStorage.getItem('billingMarket'));
   });
   const { plans, retry } = usePlanPrices(market);
-  const savings = plans?.monthly && plans?.yearly && plans.monthly.currency === plans.yearly.currency
+  const savings = !plans?.monthly?.offer && !plans?.yearly?.offer && plans?.monthly && plans?.yearly && plans.monthly.currency === plans.yearly.currency
     ? Math.round(100 * (1 - plans.yearly.amount / (12 * plans.monthly.amount))) : 0;
 
   useDocumentMeta({
@@ -192,6 +193,11 @@ export default function PaymentsOverview() {
               <p className="mt-5 max-w-2xl text-base font-semibold leading-relaxed text-slate-600 dark:text-[#C4C4CC]">
                 New accounts get 30 days of Pro free, then Free Forever. No credit card required.
               </p>
+              {(plans?.monthly?.offer || plans?.yearly?.offer) && (
+                <a href="#software-plans" className="mt-5 block rounded-xl bg-emerald-100 px-4 py-3 font-bold text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+                  Christmas &amp; New Year offer · Save on your first Pro payment through 5 Jan 2027 (IST). View offer ↓
+                </a>
+              )}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" onClick={startFree} className="btn btn-primary px-7 py-4 text-sm">
                   {loggedIn ? 'Open Workspace' : 'Start 30-day Pro trial →'}
@@ -256,7 +262,7 @@ export default function PaymentsOverview() {
                       )}
                     </div>
                     <h3 className="mt-3 text-xl font-black leading-tight text-slate-900 dark:text-[#F4F4F5]">{option.title}</h3>
-                    <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{priceFor(option)}</p>
+                    {plans?.[option.id]?.offer ? <FestivePrice plan={plans[option.id]} /> : <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{priceFor(option)}</p>}
                     {plans && !plans[option.id] && option.id !== 'free' && <button type="button" onClick={retry} className="underline">Retry price check</button>}
                     <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">{option.detail}</p>
                     <p className="mt-4 rounded-xl border border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] p-3 text-xs font-bold leading-relaxed text-slate-700 dark:text-[#C4C4CC]">

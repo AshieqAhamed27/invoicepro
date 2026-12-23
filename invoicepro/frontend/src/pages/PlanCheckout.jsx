@@ -1,3 +1,4 @@
+import FestivePrice from '../components/FestivePrice';
 import PlanComparison from '../components/PlanComparison';
 import { usePlanPrices } from '../utils/usePlanPrices';
 import React, { useState, useEffect } from 'react';
@@ -153,13 +154,15 @@ function ActiveCheckout({ selectedPlanId }) {
 
       const res = await api.post(endpoint, {
         plan: selectedPlanId,
+        offerCode: quote.offer?.code,
+        firstAmount: quote.offer?.firstAmount,
         market
       });
 
       const { keyId, order, subscription, simulation } = res.data || {};
       const confirmed = res.data.plan;
       const changedPlan = confirmed && (confirmed.id !== selectedPlanId ||
-        confirmed.currency !== quote.currency || Number(confirmed.amount) !== Number(quote.amount));
+        confirmed.offer?.firstAmount !== quote.offer?.firstAmount || confirmed.currency !== quote.currency || Number(confirmed.amount) !== Number(quote.amount));
       if (changedPlan || (order && (order.currency !== quote.currency || Number(order.amount) !== Math.round(quote.amount * 100)))) {
         retry();
         throw new Error('The price changed. Review the updated amount before continuing.');
@@ -301,11 +304,11 @@ function ActiveCheckout({ selectedPlanId }) {
               <p className="text-slate-300 text-sm mt-1.5 leading-relaxed">{singlePeriod ? 'Full Pro access for the selected period.' : plan.description}</p>
             </div>
             <div className="text-left sm:text-right">
-              <div className="text-3xl sm:text-4xl font-black text-yellow-400">{priceDisplay}</div>
+              {quote?.offer ? <FestivePrice plan={quote} /> : <div className="text-3xl sm:text-4xl font-black text-yellow-400">{priceDisplay}</div>}
               {unavailable && <p role="alert">This plan is temporarily unavailable. Please choose another plan.</p>}
               {!free && plans && !quote && <button type="button" className="underline" onClick={retry}>Retry price check</button>}
               {oneTime && <p>One-time payment. No automatic renewal.</p>}
-              <div className="text-xs font-semibold text-slate-300 mt-1">{singlePeriod && quote.durationDays ? quote.durationDays + ' days' : plan.period}</div>
+              <div className="text-xs font-semibold text-slate-300 mt-1">{quote?.offer ? '' : singlePeriod && quote.durationDays ? quote.durationDays + ' days' : plan.period}</div>
             </div>
           </div>
 

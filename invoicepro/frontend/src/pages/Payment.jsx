@@ -1,3 +1,4 @@
+import FestivePrice from '../components/FestivePrice';
 import PlanComparison from '../components/PlanComparison';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -108,6 +109,8 @@ const mapPlansById = (plans = [], fallbackPlans = planDetails) =>
     if (plan?.id && Object.hasOwn(fallbackPlans, plan.id)) {
       acc[plan.id] = {
         ...fallbackPlans[plan.id],
+        id: plan.id,
+        offer: plan.offer,
         amount: Number(plan.amount || 0),
         currency: plan.currency || fallbackPlans[plan.id]?.currency || "INR",
         label: plan.label || plan.id,
@@ -282,11 +285,11 @@ const SimplePaymentCheckout = ({
           <section className="mt-10 rounded-3xl border border-slate-200 dark:border-[#38383F] bg-white dark:bg-[#0d1119] p-5 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-[#C7D2FE]">Step 2 of 3</p><h2 className="mt-2 text-2xl font-black">Choose software access</h2><p className="mt-2 text-sm font-medium text-slate-600 dark:text-[#C4C4CC]">Both Pro plans include unlimited clients and invoices, recurring invoices, automatic reminders and a custom invoice logo.</p></div><div className="flex rounded-xl border border-slate-200 dark:border-[#38383F] p-1 text-xs font-black"><button type="button" onClick={() => onSelectMarket('india')} className={`rounded-lg px-3 py-2 ${market === 'india' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>India (₹)</button><button type="button" onClick={() => onSelectMarket('global')} className={`rounded-lg px-3 py-2 ${market === 'global' ? 'bg-white dark:bg-[#1A1A1E] text-slate-950 dark:text-[#F4F4F5]' : 'text-slate-600 dark:text-[#C4C4CC]'}`}>International ($)</button></div></div>
             <PlanComparison />
-            <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950">SELECTED</span>}</div><p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p><p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(plans).map(([id, details]) => <button key={id} type="button" onClick={() => onSelectPlan(id)} className={`rounded-2xl border p-5 text-left transition ${plan === id ? 'border-yellow-300 bg-yellow-300/[0.09] ring-1 ring-yellow-300/50' : 'border-slate-200 dark:border-[#38383F] bg-slate-50 dark:bg-[#161619] hover:border-slate-200 dark:border-[#38383F]'}`}><div className="flex items-start justify-between gap-3"><p className="text-base font-black text-slate-900 dark:text-[#F4F4F5]">{details.label}</p>{plan === id && <span className="rounded-full bg-yellow-300 px-2 py-1 text-[10px] font-black text-slate-950">SELECTED</span>}</div>{details.offer ? <FestivePrice plan={details} /> : <p className="mt-4 text-3xl font-black text-slate-900 dark:text-[#F4F4F5]">{pricingLoading ? '…' : formatMoney(details.amount, details.currency)}</p>}<p className="mt-2 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">{details.offer ? 'Recurring subscription' : details.duration}</p><p className="mt-4 text-sm font-medium leading-6 text-slate-600 dark:text-[#C4C4CC]">{planFeatureDetails[id]?.fit || details.note}</p></button>)}</div>
           </section>
 
           <section className="mt-6 grid gap-6 rounded-3xl border border-amber-200 bg-yellow-300/[0.06] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div><p className="text-xs font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">Step 3 of 3</p><h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">Pay for {current.label}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-700 dark:text-[#C4C4CC]">{pricingLoading ? 'We are checking the current price.' : `${formatMoney(current.amount, current.currency)} · ${current.duration}.`} After payment, your Pro access starts immediately.</p><p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">Secure checkout by Razorpay. You can use UPI, cards, and netbanking in India. You can manage or cancel an active subscription from this page.</p></div>
+            <div><p className="text-xs font-black uppercase tracking-widest text-amber-700 dark:text-[#FCD34D]">Step 3 of 3</p><h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F4F4F5]">Pay for {current.label}</h2><p className="mt-2 text-sm font-medium leading-6 text-slate-700 dark:text-[#C4C4CC]">{pricingLoading ? 'We are checking the current price.' : current.offer ? 'First payment ' + formatMoney(current.offer.firstAmount, current.currency) + ', then ' + formatMoney(current.amount, current.currency) + (plan === 'monthly' ? '/month.' : '/year.') : `${formatMoney(current.amount, current.currency)} · ${current.duration}.`} After payment, your Pro access starts immediately.</p><p className="mt-4 text-xs font-bold text-slate-600 dark:text-[#C4C4CC]">Secure checkout by Razorpay. You can use UPI, cards, and netbanking in India. You can manage or cancel an active subscription from this page.</p></div>
             <button type="button" onClick={onCheckout} disabled={checkoutDisabled} className="rounded-xl bg-yellow-300 px-7 py-4 text-sm font-black uppercase tracking-wide text-slate-950 dark:text-[#F4F4F5] transition hover:bg-yellow-200 disabled:cursor-not-allowed disabled:opacity-60">{checkoutLabel}</button>
           </section>
 
@@ -737,7 +740,7 @@ export default function Payment() {
               transaction_id: response.razorpay_payment_id,
               plan: selectedPlan,
               market,
-              value: Number(serverPlan?.amount || current.amount || 0),
+              value: Number(serverPlan?.offer?.firstAmount || serverPlan?.amount || current.amount || 0),
               currency: serverPlan?.currency || current.currency || 'INR',
               checkout_type: 'one_time'
             });
@@ -784,6 +787,8 @@ export default function Payment() {
       });
 
       const subscriptionRes = await api.post('/payment/razorpay/subscription', {
+        offerCode: current.offer?.code,
+        firstAmount: current.offer?.firstAmount,
         plan: selectedPlan,
         market
       });
@@ -793,6 +798,7 @@ export default function Payment() {
       const simulation = Boolean(subscriptionRes.data?.simulation);
       const serverPlan = subscriptionRes.data?.plan;
 
+      if (serverPlan?.offer?.firstAmount !== current.offer?.firstAmount) throw new Error('Price changed. Refresh to review pricing.');
       if (!subscription?.id) {
         throw new Error("Invalid subscription response");
       }
@@ -818,7 +824,7 @@ export default function Payment() {
           transaction_id: subscription.id,
           plan: selectedPlan,
           market,
-          value: Number(serverPlan?.amount || current.amount || 0),
+          value: Number(serverPlan?.offer?.firstAmount || serverPlan?.amount || current.amount || 0),
           currency: serverPlan?.currency || current.currency || 'INR'
         });
         window.location.href = "/client-flow";
@@ -864,7 +870,7 @@ export default function Payment() {
               transaction_id: response.razorpay_payment_id,
               plan: selectedPlan,
               market,
-              value: Number(serverPlan?.amount || current.amount || 0),
+              value: Number(serverPlan?.offer?.firstAmount || serverPlan?.amount || current.amount || 0),
               currency: serverPlan?.currency || current.currency || 'INR'
             });
             window.location.href = "/client-flow";

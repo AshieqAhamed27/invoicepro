@@ -527,10 +527,17 @@ const getRazorpayErrorMessage = (body) => {
         'Failed to create Razorpay order';
 };
 
-router.get('/plans', async(req, res) => {
+const { festiveOffer } = require('../utils/festiveOffer');
+const optionalAccount = (req, res, next) => req.headers.authorization ? protect(req, res, next) : next();
+router.get('/plans', optionalAccount, async(req, res) => {
     try {
         const market = normalizeMarket(req.query?.market);
         const plans = await resolveAllPlanPricing(market);
+        res.set('Cache-Control', 'private, no-store');
+        for (const plan of plans) {
+            const offer = festiveOffer(plan, req.user);
+            if (offer) plan.offer = offer.quote;
+        }
         res.json({
             pricingVersion: PRICING_VERSION,
             market,
@@ -696,6 +703,12 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
             });
         }
 
+        const offer = festiveOffer(selectedPlan, req.user);
+        if ((req.body.offerCode || null) !== (offer?.quote.code || null) ||
+            (offer && req.body.firstAmount !== offer.quote.firstAmount)) {
+            return res.status(409).json({ message: 'The offer changed. Refresh to review the current price before paying.' });
+        }
+        if (offer) selectedPlan.offer = offer.quote;
         const providerPlanId = getRazorpaySubscriptionPlanId(normalizedPlan, market);
         const authHeader = getRazorpayAuthHeader();
 
@@ -708,6 +721,7 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
                 providerSubscriptionId: subscriptionId,
                 providerPlanId: 'simulation',
                 amount: selectedPlan.amount,
+                ...(offer && { firstCycleAmount: offer.quote.firstAmount }),
                 currency: selectedPlan.currency,
                 status: 'active',
                 currentStart: new Date(),
@@ -757,7 +771,8 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
             authHeader,
             payload: {
                 plan_id: providerPlanId,
-            total_count: planDetails[normalizedPlan].subscriptionCycles,
+                total_count: planDetails[normalizedPlan].subscriptionCycles,
+                ...offer?.provider,
                 quantity: 1,
                 customer_notify: true,
                 notes: {
@@ -776,6 +791,10 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
             });
         }
 
+        if (offer && (razorpayRes.body.offer_id !== offer.provider.offer_id ||
+            razorpayRes.body.plan_id !== providerPlanId)) {
+            return res.status(502).json({ message: 'Razorpay did not confirm the festive offer. Checkout stopped. Please retry later.' });
+        }
         await BillingSubscription.findOneAndUpdate({
             providerSubscriptionId: razorpayRes.body.id
         }, {
@@ -784,6 +803,7 @@ router.post('/razorpay/subscription', protect, async(req, res) => {
             provider: 'razorpay',
             providerSubscriptionId: razorpayRes.body.id,
             amount: selectedPlan.amount,
+            ...(offer && { firstCycleAmount: offer.quote.firstAmount }),
             currency: selectedPlan.currency,
             latestEvent: 'subscription.created',
             ...mapSubscriptionEntity(razorpayRes.body)
@@ -1464,7 +1484,7 @@ router.get('/admin/revenue', protect, async(req, res) => {
                 status: { $in: activeSubscriptionStatuses }
             }).select('plan amount currency status currentEnd providerSubscriptionId updatedAt').lean(),
             BillingSubscription.find()
-                .select('user plan amount currency status paidCount lastPaymentId latestEvent currentEnd updatedAt createdAt')
+                .select('user plan amount firstCycleAmount currency status paidCount lastPaymentId latestEvent currentEnd updatedAt createdAt')
                 .lean(),
             PaymentRequest.find({ status: 'approved' })
                 .select('user plan amount currency status approvedAt updatedAt createdAt')
@@ -1524,7 +1544,10 @@ router.get('/admin/revenue', protect, async(req, res) => {
         }, 0);
         const subscriptionRevenue = billingSubscriptions.reduce((sum, subscription) => {
             const planInr = toInr(getPlanAmount(subscription.plan, subscription.amount), subscription.currency || 'INR');
-            return sum + (planInr * getSubscriptionPaidCycles(subscription));
+            const cycles = getSubscriptionPaidCycles(subscription);
+            const discount = cycles && subscription.firstCycleAmount
+                ? toInr(subscription.amount - subscription.firstCycleAmount, subscription.currency) : 0;
+            return sum + planInr * cycles - discount;
         }, 0);
         const manualRevenue = manualPaymentRequests.reduce((sum, request) => {
             const planInr = toInr(getPlanAmount(request.plan, request.amount), request.currency || 'INR');

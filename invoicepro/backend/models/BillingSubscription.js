@@ -8,6 +8,8 @@ const billingSubscriptionSchema = new mongoose.Schema({
         index: true
     },
 
+    firstCycleAmount: Number,
+
     provider: {
         type: String,
         enum: ['razorpay'],

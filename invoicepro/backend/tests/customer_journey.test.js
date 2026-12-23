@@ -192,7 +192,12 @@ test('public plan list shows only monthly and yearly in both markets', async t =
     const route = payment.stack.find(layer => layer.route?.path === '/plans').route;
     for (const market of ['india', 'global']) {
         let result;
-        await route.stack.at(-1).handle({ query: { market } }, { json(data) { result = data; } });
+        let cache;
+        await route.stack.at(-1).handle({ query: { market } }, {
+            set(name, value) { if (name === 'Cache-Control') cache = value; },
+            json(data) { result = data; }
+        });
+        assert.equal(cache, 'private, no-store');
         assert.deepEqual(result.plans.map(item => item.id), ['monthly','yearly']);
     }
 });
