@@ -8,14 +8,17 @@ const END = Date.parse('2027-01-06T00:00:00+05:30');
 function ActiveOffer({ now }) {
   const { plans } = usePlanPrices('india');
   const eligible = [plans?.monthly, plans?.yearly].filter(p => p?.offer && Date.parse(p.offer.endsAt) > now);
-  if (!eligible.length) return null;
+  // The clock follows the public campaign dates. Only show a discount with a valid quote.
+  if (!eligible.length) {
+    return <OfferBanner now={now} deadline={END} headline="First-payment discounts for eligible accounts" />;
+  }
   const prices = eligible.map(p =>
     '₹' + p.offer.firstAmount.toLocaleString('en-IN') + ' for the first ' + (p.id === 'monthly' ? 'month' : 'year'));
   const deadline = Math.min(END, ...eligible.map(p => Date.parse(p.offer.endsAt)));
-  return <OfferBanner now={now} deadline={deadline} headline={prices.join(' or ')} />;
+  return <OfferBanner now={now} deadline={deadline} headline={prices.join(' or ')} hasOffer />;
 }
 
-function OfferBanner({ now, deadline, headline, upcoming = false }) {
+function OfferBanner({ now, deadline, headline, upcoming = false, hasOffer = false }) {
   const left = Math.ceil((deadline - now) / 1000);
   const label = upcoming ? 'Offer starts in' : 'Offer ends in';
   const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
@@ -38,7 +41,7 @@ function OfferBanner({ now, deadline, headline, upcoming = false }) {
             ))}
           </div>
         </div>
-        {!upcoming && <Link to="/payments?market=india#software-plans" className="rounded-xl bg-amber-300 px-5 py-3 text-center text-sm font-bold text-slate-950 hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-white">View UPI offer →</Link>}
+        {!upcoming && <Link to="/payments?market=india#software-plans" className="rounded-xl bg-amber-300 px-5 py-3 text-center text-sm font-bold text-slate-950 hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-white">{hasOffer ? 'View UPI offer →' : 'View plans →'}</Link>}
       </div>
     </aside>
   );
